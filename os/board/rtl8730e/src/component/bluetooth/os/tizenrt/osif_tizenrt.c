@@ -5,7 +5,7 @@
 #include <fcntl.h>
 #include <tinyara/kthread.h>
 #include <osif.h>
-#include <osdep_service.h>
+#include <os_wrapper.h>
 #include <tinyara/mqueue.h>
 #include <tinyara/fs/fs.h>
 #include "../kernel/mqueue/mqueue.h"
