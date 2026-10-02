@@ -745,7 +745,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 					conn_ind->conn_handle, role, le_addr);
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
-			uint8_t conn_id;
+			uint8_t conn_id = 0;
 			rtk_bt_le_gap_get_conn_id(conn_ind->conn_handle, &conn_id);
 			conn_link[conn_id].role = conn_ind->role;
 			if (RTK_BT_LE_ROLE_MASTER == conn_ind->role) {
@@ -834,7 +834,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 					disconn_ind->reason, disconn_ind->conn_handle, role, le_addr);
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
-		uint8_t conn_id;
+		uint8_t conn_id = 0;
 		rtk_bt_le_gap_get_conn_id(disconn_ind->conn_handle, &conn_id);
 
 		if (ble_client_connect_is_running) {
