@@ -1473,6 +1473,8 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 		} else {
 			ble_tizenrt_dummy_callback();
 		}
+		osif_mem_free(read_result.data);
+		read_result.data = NULL;
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 		break;
 	}
