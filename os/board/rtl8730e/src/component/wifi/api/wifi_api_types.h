@@ -506,6 +506,7 @@ enum rtw_scan_type {
 	/* TizenRT customization: scan multiple SSIDs */
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 	RTW_SCAN_ALL			= 0x40,  /**< Scan specific AP and also report other APs responding to NULL probe req */
+	RTW_SCAN_MULTI			= 0x80,  /**< Internal marker set by the multi-SSID scan API */
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 };
 
