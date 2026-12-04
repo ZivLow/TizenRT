@@ -138,35 +138,26 @@ rtos_task_t rtos_task_handle_get(void)
 
 uint32_t rtos_task_priority_get(rtos_task_t p_handle)
 {
-	if (!p_handle) {
-		dbg("p_handle is NULL\n");
+	struct sched_param param;
+	pid_t pid = (pid_t)(uint32_t)p_handle;
+
+	if (sched_getparam(pid, &param) != OK) {
+		dbg("pid %d not found\n", pid);
 		return 0;
 	}
 
-	pid_t pid = (*(pid_t *)p_handle);
-	struct tcb_s *p_tcb = sched_gettcb(pid);
-
-	if (!p_tcb) {
-		dbg("p_tcb is NULL\n");
-		return 0;
-	}
-
-	uint32_t priority = p_tcb->sched_priority - SCHED_PRIORITY_DEFAULT;
-
-	return priority;
+	return param.sched_priority - SCHED_PRIORITY_DEFAULT;
 }
 
 int rtos_task_priority_set(rtos_task_t p_handle, uint16_t priority)
 {
-	struct tcb_s *p_tcb;
-	pid_t pid = (*(pid_t *)p_handle);
-
 	if (!p_handle) {
-		dbg("p_handle is NULL\n");
-		return FAIL;
+		p_handle = rtos_task_handle_get();
 	}
 
-	p_tcb = sched_gettcb(pid);
+	pid_t pid = (pid_t)(uint32_t)p_handle;
+	struct tcb_s *p_tcb = sched_gettcb(pid);
+
 	if (!p_tcb) {
 		dbg("pid %d tcb is NULL\n", pid);
 		return FAIL;
