@@ -424,7 +424,7 @@ bool rtk_bt_pre_enable(void)
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 #ifdef CONFIG_PM
-	rtk_tizenrt_bt_pm_suspend(0);	/* Perform PM suspend */
+	rtk_tizenrt_bt_pm_suspend(0xFFFFUL);	/* Perform PM suspend */
 #endif //#ifdef CONFIG_PM
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 	return true;

@@ -47,7 +47,7 @@ void rtk_tizenrt_bt_pm_resume(void)
 		return;
 	}
 
-	if (pm_resume(rtk_ble_domain) != 0) {
+	if (pm_timedsuspend(rtk_ble_domain, 0) != 0) {
 		BT_LOGE("Unable to perform PM resume for BLE domain  \r\n");
 	}
 }
