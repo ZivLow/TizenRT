@@ -15,6 +15,12 @@
  */
 typedef void *rtos_timer_t;
 
+enum os_wrapper_timer_state {
+	TIMER_STATE_IDLE = 0x00,
+	TIMER_STATE_HDL_RUNNING = BIT(0),
+	TIMER_STATE_DELAYED_DELETE = BIT(1),
+};
+
 struct os_wrapper_timer_list {
 	struct os_wrapper_timer_list *prev, *next;
 	_timerHandle timer_hdl;
@@ -24,6 +30,7 @@ struct os_wrapper_timer_list {
 	uint32_t timeout;
 	uint32_t reload;
 	uint32_t live;
+	uint8_t timer_state;
 	void (*function)(void *);
 	void *data;
 };

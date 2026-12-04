@@ -34,6 +34,7 @@ void os_wrapper_timer_wrapper(void *timer)
 	void (*function)(void *) = NULL;
 	uint32_t reload = 0;
 	uint32_t timeout = 0;
+	uint8_t timer_state = TIMER_STATE_IDLE;
 	struct work_s *work_hdl = NULL;
 
 	rtos_mutex_take(_rtw_timer_mutex, 0xFFFFFFFF);
@@ -41,11 +42,15 @@ void os_wrapper_timer_wrapper(void *timer)
 	while ((rtw_end_of_queue_search(&os_wrapper_timer_table, plist)) == FALSE) {
 		timer_entry = LIST_CONTAINOR(plist, struct os_wrapper_timer_entry, list);
 		if (timer_entry->timer == timer) {
-			function = timer_entry->timer->function;
-			reload = timer_entry->timer->reload;
-			timeout = timer_entry->timer->timeout;
-			work_hdl = timer_entry->timer->work_hdl;
 			timer_list = timer_entry->timer;
+			timer_state = timer_list->timer_state;
+			if (!(timer_state & TIMER_STATE_DELAYED_DELETE)) {
+				timer_list->timer_state |= TIMER_STATE_HDL_RUNNING;
+				function = timer_list->function;
+				reload = timer_list->reload;
+				timeout = timer_list->timeout;
+				work_hdl = timer_list->work_hdl;
+			}
 			break;
 		}
 		plist = get_next(plist);
@@ -54,6 +59,11 @@ void os_wrapper_timer_wrapper(void *timer)
 
 	if (plist == &os_wrapper_timer_table) {
 		dbg("find timer_entry fail\n");
+		return;
+	}
+
+	if (timer_state & TIMER_STATE_DELAYED_DELETE) {
+		vdbg("timer %p is pending delete\n", timer);
 		return;
 	}
 
@@ -68,6 +78,15 @@ void os_wrapper_timer_wrapper(void *timer)
 
 	if (function) {
 		function((void *)timer_list);
+	}
+
+	rtos_mutex_take(_rtw_timer_mutex, 0xFFFFFFFF);
+	timer_list->timer_state &= ~TIMER_STATE_HDL_RUNNING;
+	timer_state = timer_list->timer_state;
+	rtos_mutex_give(_rtw_timer_mutex);
+
+	if (timer_state & TIMER_STATE_DELAYED_DELETE) {
+		rtos_timer_delete((rtos_timer_t)timer_list, RTOS_TIMER_MAX_DELAY);
 	}
 }
 
@@ -114,6 +133,7 @@ int rtos_timer_create(rtos_timer_t *pp_handle, const char *p_timer_name, uint32_
 	timer->timeout = interval_ms;
 	timer->reload = reload;
 	timer->live = 0;
+	timer->timer_state = TIMER_STATE_IDLE;
 	timer->function = p_timer_callback;
 
 	*pp_handle = timer;
@@ -154,6 +174,7 @@ int rtos_timer_delete(rtos_timer_t p_handle, uint32_t wait_ms)
 	_list *plist;
 	struct os_wrapper_timer_list *timer;
 	struct os_wrapper_timer_entry *timer_entry;
+	uint8_t timer_state = TIMER_STATE_IDLE;
 
 	if (p_handle == NULL) {
 		dbg("p_handle is NULL\n");
@@ -171,8 +192,14 @@ int rtos_timer_delete(rtos_timer_t p_handle, uint32_t wait_ms)
 	while ((rtw_end_of_queue_search(&os_wrapper_timer_table, plist)) == FALSE) {
 		timer_entry = LIST_CONTAINOR(plist, struct os_wrapper_timer_entry, list);
 		if (timer_entry->timer == timer) {
-			rtw_list_delete(plist);
-			kmm_free(timer_entry);
+			if (timer->timer_state & TIMER_STATE_HDL_RUNNING) {
+				timer->timer_state |= TIMER_STATE_DELAYED_DELETE;
+				timer->live = 0;
+			} else {
+				rtw_list_delete(plist);
+				kmm_free(timer_entry);
+			}
+			timer_state = timer->timer_state;
 			break;
 		}
 		plist = get_next(plist);
@@ -184,9 +211,15 @@ int rtos_timer_delete(rtos_timer_t p_handle, uint32_t wait_ms)
 		return FAIL;
 	}
 
+	if (timer_state & TIMER_STATE_HDL_RUNNING) {
+		vdbg("timer %p is running, set delayed delete\n", timer->timer_hdl);
+		return SUCCESS;
+	}
+
 	timer->data = NULL;
 	timer->function = NULL;
 	timer->live = 0;
+	timer->timer_state = TIMER_STATE_IDLE;
 	timer->reload = 0;
 	timer->timeout = 0;
 	timer->timer_id = 0;
@@ -210,6 +243,11 @@ int rtos_timer_start(rtos_timer_t p_handle, uint32_t wait_ms)
 	}
 
 	timer = (struct os_wrapper_timer_list *)p_handle;
+	if (timer->timer_state & TIMER_STATE_DELAYED_DELETE) {
+		vdbg("timer %p is pending delete\n", timer->timer_hdl);
+		return FAIL;
+	}
+
 	ret = work_queue(LPWORK, timer->work_hdl, os_wrapper_timer_wrapper, (void *)timer, (timer->timeout * TICK_PER_SEC / 1000L));
 	if (ret == -EALREADY) {
 		if (work_cancel(LPWORK, timer->work_hdl) != OK) {
@@ -241,6 +279,11 @@ int rtos_timer_stop(rtos_timer_t p_handle, uint32_t wait_ms)
 	}
 
 	timer = (struct os_wrapper_timer_list *)p_handle;
+	if (timer->timer_state & TIMER_STATE_DELAYED_DELETE) {
+		vdbg("timer %p is pending delete\n", timer->timer_hdl);
+		return FAIL;
+	}
+
 	if (work_cancel(LPWORK, timer->work_hdl) != OK) {
 		dbg("work cancel fail\n");
 		return FAIL;
@@ -262,6 +305,11 @@ int rtos_timer_change_period(rtos_timer_t p_handle, uint32_t interval_ms, uint32
 	}
 
 	timer = (struct os_wrapper_timer_list *)p_handle;
+	if (timer->timer_state & TIMER_STATE_DELAYED_DELETE) {
+		vdbg("timer %p is pending delete\n", timer->timer_hdl);
+		return FAIL;
+	}
+
 	ret = work_queue(LPWORK, timer->work_hdl, os_wrapper_timer_wrapper, (void *)timer, (interval_ms * TICK_PER_SEC / 1000L));
 	if (ret == -EALREADY) {
 		if (work_cancel(LPWORK, timer->work_hdl) != OK) {
