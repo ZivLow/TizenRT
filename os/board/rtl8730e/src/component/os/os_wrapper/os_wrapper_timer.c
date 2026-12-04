@@ -12,6 +12,13 @@ struct os_wrapper_timer_entry {
 	struct os_wrapper_timer_list *timer;
 };
 
+struct os_wrapper_timer_pend_func {
+	struct work_s work;
+	void (*p_func)(void *, uint32_t);
+	void *pv_parameter1;
+	uint32_t ul_parameter2;
+};
+
 static _list os_wrapper_timer_table;
 static rtos_mutex_t _rtw_timer_mutex = NULL;
 
@@ -358,5 +365,56 @@ uint32_t rtos_timer_get_id(rtos_timer_t p_handle)
 	timer = (struct os_wrapper_timer_list *)p_handle;
 
 	return timer->timer_id;
+}
+
+static void os_wrapper_timer_pend_func_wrapper(void *arg)
+{
+	struct os_wrapper_timer_pend_func *pend = (struct os_wrapper_timer_pend_func *)arg;
+
+	if (pend == NULL) {
+		dbg("pend is NULL\n");
+		return;
+	}
+
+	if (pend->p_func) {
+		pend->p_func(pend->pv_parameter1, pend->ul_parameter2);
+	}
+
+	kmm_free(pend);
+}
+
+int rtos_timer_pend_function_call(void (*p_func)(void *, uint32_t),
+								  void *pv_parameter1,
+								  uint32_t ul_parameter2,
+								  uint32_t wait_ms)
+{
+	(void)wait_ms;
+
+	if (p_func == NULL) {
+		dbg("p_func is NULL\n");
+		return FAIL;
+	}
+
+	struct os_wrapper_timer_pend_func *pend = (struct os_wrapper_timer_pend_func *)kmm_zalloc(sizeof(struct os_wrapper_timer_pend_func));
+	if (pend == NULL) {
+		dbg("alloc os_wrapper_timer_pend_func fail\n");
+		return FAIL;
+	}
+
+#ifdef CONFIG_DEBUG_MM_HEAPINFO
+	DEBUG_SET_CALLER_ADDR(pend);
+#endif
+
+	pend->p_func = p_func;
+	pend->pv_parameter1 = pv_parameter1;
+	pend->ul_parameter2 = ul_parameter2;
+
+	if (work_queue(LPWORK, &pend->work, os_wrapper_timer_pend_func_wrapper, (void *)pend, 0) != OK) {
+		dbg("work queue fail\n");
+		kmm_free(pend);
+		return FAIL;
+	}
+
+	return SUCCESS;
 }
 

@@ -135,4 +135,20 @@ uint32_t rtos_timer_is_timer_active(rtos_timer_t p_handle);
  */
 uint32_t rtos_timer_get_id(rtos_timer_t p_handle);
 
+/**
+ * @brief  Defer a function call to a work queue context
+ * @note   Runs p_func(pv_parameter1, ul_parameter2) asynchronously on the LPWORK
+ *         thread to avoid use-after-free with a still-running timer callback.
+ * @param  p_func: The function to invoke asynchronously.
+ * @param  pv_parameter1: First argument passed to p_func.
+ * @param  ul_parameter2: Second argument passed to p_func.
+ * @param  wait_ms: Reserved; ignored since work_queue never blocks.
+ * @retval SUCCESS if the deferred call was queued.
+ * @retval FAIL if p_func is NULL or allocation/queuing fails.
+ */
+int rtos_timer_pend_function_call(void (*p_func)(void *, uint32_t),
+								  void *pv_parameter1,
+								  uint32_t ul_parameter2,
+								  uint32_t wait_ms);
+
 #endif
