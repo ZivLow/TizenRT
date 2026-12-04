@@ -1,5 +1,5 @@
 
-/home/ameba-rtos/build_RTL8730E/build/project_hp/image/target_img2.axf:     file format elf32-littlearm
+/home/zivlow/dev/gerrit/samsung_ameba-rtos/build_RTL8730E/build/project_hp/image/target_img2.axf:     file format elf32-littlearm
 
 
 Disassembly of section .xip_image2.text:
@@ -687,7 +687,7 @@ Disassembly of section .xip_image2.text:
  d0006d2:	d1df      	bne.n	d000694 <CmdTickPS+0x3c>
  d0006d4:	2001      	movs	r0, #1
  d0006d6:	e7de      	b.n	d000696 <CmdTickPS+0x3e>
- d0006d8:	0d059304 	.word	0x0d059304
+ d0006d8:	0d059308 	.word	0x0d059308
  d0006dc:	00027ba5 	.word	0x00027ba5
  d0006e0:	0d04d11a 	.word	0x0d04d11a
  d0006e4:	0d047c1e 	.word	0x0d047c1e
@@ -877,7 +877,7 @@ Disassembly of section .xip_image2.text:
  d0008a8:	0d047cd8 	.word	0x0d047cd8
  d0008ac:	0d047cf8 	.word	0x0d047cf8
  d0008b0:	0d047c7c 	.word	0x0d047c7c
- d0008b4:	0d058c7a 	.word	0x0d058c7a
+ d0008b4:	0d058c7c 	.word	0x0d058c7c
  d0008b8:	0d047d4c 	.word	0x0d047d4c
  d0008bc:	0d047d56 	.word	0x0d047d56
  d0008c0:	0d047d80 	.word	0x0d047d80
@@ -1256,8 +1256,8 @@ Disassembly of section .xip_image2.text:
  d000c66:	f04f 0a01 	mov.w	sl, #1
  d000c6a:	f04f 0b08 	mov.w	fp, #8
  d000c6e:	e7bb      	b.n	d000be8 <ipc_table_init+0x4c>
- d000c70:	0d059d28 	.word	0x0d059d28
- d000c74:	0d059db4 	.word	0x0d059db4
+ d000c70:	0d059d30 	.word	0x0d059d30
+ d000c74:	0d059dbc 	.word	0x0d059dbc
  d000c78:	41000500 	.word	0x41000500
  d000c7c:	41000580 	.word	0x41000580
  d000c80:	42008600 	.word	0x42008600
@@ -11772,7 +11772,7 @@ Disassembly of section .xip_image2.text:
  d0070a2:	bf00      	nop
  d0070a4:	0d049353 	.word	0x0d049353
  d0070a8:	0d04937f 	.word	0x0d04937f
- d0070ac:	0d058c7a 	.word	0x0d058c7a
+ d0070ac:	0d058c7c 	.word	0x0d058c7c
  d0070b0:	0d047943 	.word	0x0d047943
  d0070b4:	0d04938b 	.word	0x0d04938b
  d0070b8:	0d0493ce 	.word	0x0d0493ce
@@ -11839,7 +11839,7 @@ Disassembly of section .xip_image2.text:
  d007154:	0d047943 	.word	0x0d047943
  d007158:	0d049420 	.word	0x0d049420
  d00715c:	0d04937f 	.word	0x0d04937f
- d007160:	0d058c7a 	.word	0x0d058c7a
+ d007160:	0d058c7c 	.word	0x0d058c7c
  d007164:	0d049384 	.word	0x0d049384
 
 0d007168 <rtk_coex_wl_chip_set_w2b_scbd>:
@@ -17548,7 +17548,7 @@ Disassembly of section .xip_image2.text:
  d00ad24:	600032cc 	.word	0x600032cc
  d00ad28:	0d04ac52 	.word	0x0d04ac52
  d00ad2c:	0d04937f 	.word	0x0d04937f
- d00ad30:	0d058c7a 	.word	0x0d058c7a
+ d00ad30:	0d058c7c 	.word	0x0d058c7c
  d00ad34:	0d047943 	.word	0x0d047943
  d00ad38:	0d04ac73 	.word	0x0d04ac73
  d00ad3c:	0d049384 	.word	0x0d049384
@@ -36249,7 +36249,7 @@ Disassembly of section .xip_image2.text:
  d0169a4:	0d04d03f 	.word	0x0d04d03f
  d0169a8:	0d04d05f 	.word	0x0d04d05f
  d0169ac:	0d04cfb7 	.word	0x0d04cfb7
- d0169b0:	0d059101 	.word	0x0d059101
+ d0169b0:	0d059105 	.word	0x0d059105
  d0169b4:	0d04d07f 	.word	0x0d04d07f
  d0169b8:	0d04cfd4 	.word	0x0d04cfd4
  d0169bc:	0d04cec7 	.word	0x0d04cec7
@@ -72437,7 +72437,7 @@ Disassembly of section .xip_image2.text:
  d02de50:	0d04e977 	.word	0x0d04e977
  d02de54:	60004888 	.word	0x60004888
  d02de58:	6000488c 	.word	0x6000488c
- d02de5c:	0d059db4 	.word	0x0d059db4
+ d02de5c:	0d059dbc 	.word	0x0d059dbc
  d02de60:	0d04e99a 	.word	0x0d04e99a
  d02de64:	0d04e987 	.word	0x0d04e987
  d02de68:	60003240 	.word	0x60003240
@@ -72634,7 +72634,7 @@ Disassembly of section .xip_image2.text:
  d02e048:	bd10      	pop	{r4, pc}
  d02e04a:	f04f 30ff 	mov.w	r0, #4294967295	; 0xffffffff
  d02e04e:	e7fb      	b.n	d02e048 <wifi_get_lib_version+0x18>
- d02e050:	0d059db4 	.word	0x0d059db4
+ d02e050:	0d059dbc 	.word	0x0d059dbc
 
 0d02e054 <wifi_reset>:
  d02e054:	f001 bdaa 	b.w	d02fbac <wifi_enter_ips_internal>
@@ -98799,9 +98799,9 @@ Disassembly of section .xip_image2.text:
  d03f7e0:	60000228 	.word	0x60000228
  d03f7e4:	0d0589f0 	.word	0x0d0589f0
  d03f7e8:	0d058a2d 	.word	0x0d058a2d
- d03f7ec:	0d058a7f 	.word	0x0d058a7f
- d03f7f0:	0d058ab5 	.word	0x0d058ab5
- d03f7f4:	0d058af0 	.word	0x0d058af0
+ d03f7ec:	0d058a7e 	.word	0x0d058a7e
+ d03f7f0:	0d058ab7 	.word	0x0d058ab7
+ d03f7f4:	0d058af2 	.word	0x0d058af2
  d03f7f8:	0d04df04 	.word	0x0d04df04
 
 0d03f7fc <crash_dump_memory>:
@@ -98850,14 +98850,14 @@ Disassembly of section .xip_image2.text:
  d03f86e:	4639      	mov	r1, r7
  d03f870:	4650      	mov	r0, sl
  d03f872:	e7ea      	b.n	d03f84a <crash_dump_memory+0x4e>
- d03f874:	0d058b00 	.word	0x0d058b00
+ d03f874:	0d058b02 	.word	0x0d058b02
  d03f878:	42008000 	.word	0x42008000
- d03f87c:	0d058af8 	.word	0x0d058af8
- d03f880:	0d058afc 	.word	0x0d058afc
- d03f884:	0d058b24 	.word	0x0d058b24
+ d03f87c:	0d058afa 	.word	0x0d058afa
+ d03f880:	0d058afe 	.word	0x0d058afe
+ d03f884:	0d058b26 	.word	0x0d058b26
  d03f888:	0d04df04 	.word	0x0d04df04
- d03f88c:	0d058b60 	.word	0x0d058b60
- d03f890:	0d058b62 	.word	0x0d058b62
+ d03f88c:	0d058b62 	.word	0x0d058b62
+ d03f890:	0d058b64 	.word	0x0d058b64
  d03f894:	0d04cfa3 	.word	0x0d04cfa3
 
 0d03f898 <crash_dump>:
@@ -98999,21 +98999,21 @@ Disassembly of section .xip_image2.text:
  d03f9f2:	2780      	movs	r7, #128	; 0x80
  d03f9f4:	e7ad      	b.n	d03f952 <crash_dump+0xba>
  d03f9f6:	bf00      	nop
- d03f9f8:	0d058b6c 	.word	0x0d058b6c
+ d03f9f8:	0d058b6e 	.word	0x0d058b6e
  d03f9fc:	e000ed00 	.word	0xe000ed00
  d03fa00:	600053e8 	.word	0x600053e8
- d03fa04:	0d058b8f 	.word	0x0d058b8f
- d03fa08:	0d058bb4 	.word	0x0d058bb4
- d03fa0c:	0d058bc3 	.word	0x0d058bc3
- d03fa10:	0d058bd2 	.word	0x0d058bd2
- d03fa14:	0d058be1 	.word	0x0d058be1
- d03fa18:	0d058bfe 	.word	0x0d058bfe
- d03fa1c:	0d058bf0 	.word	0x0d058bf0
- d03fa20:	0d058c02 	.word	0x0d058c02
- d03fa24:	0d058c25 	.word	0x0d058c25
- d03fa28:	0d058c4f 	.word	0x0d058c4f
- d03fa2c:	0d058c78 	.word	0x0d058c78
- d03fa30:	0d058ca4 	.word	0x0d058ca4
+ d03fa04:	0d058b91 	.word	0x0d058b91
+ d03fa08:	0d058bb6 	.word	0x0d058bb6
+ d03fa0c:	0d058bc5 	.word	0x0d058bc5
+ d03fa10:	0d058bd4 	.word	0x0d058bd4
+ d03fa14:	0d058be3 	.word	0x0d058be3
+ d03fa18:	0d058c00 	.word	0x0d058c00
+ d03fa1c:	0d058bf2 	.word	0x0d058bf2
+ d03fa20:	0d058c04 	.word	0x0d058c04
+ d03fa24:	0d058c27 	.word	0x0d058c27
+ d03fa28:	0d058c51 	.word	0x0d058c51
+ d03fa2c:	0d058c7a 	.word	0x0d058c7a
+ d03fa30:	0d058ca8 	.word	0x0d058ca8
 
 0d03fa34 <fault_diagnosis>:
  d03fa34:	b510      	push	{r4, lr}
@@ -99256,48 +99256,48 @@ Disassembly of section .xip_image2.text:
  d03fca8:	4828      	ldr	r0, [pc, #160]	; (d03fd4c <fault_diagnosis+0x318>)
  d03fcaa:	f000 fd5d 	bl	d040768 <DiagPrintfNano>
  d03fcae:	e053      	b.n	d03fd58 <fault_diagnosis+0x324>
- d03fcb0:	0d058cdc 	.word	0x0d058cdc
- d03fcb4:	0d058cf6 	.word	0x0d058cf6
- d03fcb8:	0d058d22 	.word	0x0d058d22
- d03fcbc:	0d058d38 	.word	0x0d058d38
- d03fcc0:	0d058d68 	.word	0x0d058d68
- d03fcc4:	0d058d7e 	.word	0x0d058d7e
- d03fcc8:	0d058db6 	.word	0x0d058db6
- d03fccc:	0d058deb 	.word	0x0d058deb
- d03fcd0:	0d058e22 	.word	0x0d058e22
- d03fcd4:	0d058e51 	.word	0x0d058e51
- d03fcd8:	0d058e8b 	.word	0x0d058e8b
- d03fcdc:	0d058eb8 	.word	0x0d058eb8
- d03fce0:	0d058edf 	.word	0x0d058edf
- d03fce4:	0d058ef5 	.word	0x0d058ef5
- d03fce8:	0d058f37 	.word	0x0d058f37
- d03fcec:	0d058f4e 	.word	0x0d058f4e
- d03fcf0:	0d058f89 	.word	0x0d058f89
- d03fcf4:	0d058fbf 	.word	0x0d058fbf
- d03fcf8:	0d058ff3 	.word	0x0d058ff3
- d03fcfc:	0d05903f 	.word	0x0d05903f
- d03fd00:	0d05906f 	.word	0x0d05906f
- d03fd04:	0d059085 	.word	0x0d059085
- d03fd08:	0d0590b9 	.word	0x0d0590b9
- d03fd0c:	0d0590cf 	.word	0x0d0590cf
- d03fd10:	0d059104 	.word	0x0d059104
- d03fd14:	0d05913b 	.word	0x0d05913b
- d03fd18:	0d059163 	.word	0x0d059163
- d03fd1c:	0d059189 	.word	0x0d059189
- d03fd20:	0d0591c7 	.word	0x0d0591c7
- d03fd24:	0d0591e9 	.word	0x0d0591e9
- d03fd28:	0d0591ff 	.word	0x0d0591ff
- d03fd2c:	0d059245 	.word	0x0d059245
- d03fd30:	0d05925b 	.word	0x0d05925b
- d03fd34:	0d0592a7 	.word	0x0d0592a7
- d03fd38:	0d059306 	.word	0x0d059306
- d03fd3c:	0d05934d 	.word	0x0d05934d
- d03fd40:	0d0593a7 	.word	0x0d0593a7
- d03fd44:	0d0593f9 	.word	0x0d0593f9
- d03fd48:	0d059463 	.word	0x0d059463
- d03fd4c:	0d059493 	.word	0x0d059493
- d03fd50:	0d0594a9 	.word	0x0d0594a9
- d03fd54:	0d0594dc 	.word	0x0d0594dc
+ d03fcb0:	0d058ce0 	.word	0x0d058ce0
+ d03fcb4:	0d058cfa 	.word	0x0d058cfa
+ d03fcb8:	0d058d26 	.word	0x0d058d26
+ d03fcbc:	0d058d3c 	.word	0x0d058d3c
+ d03fcc0:	0d058d6c 	.word	0x0d058d6c
+ d03fcc4:	0d058d82 	.word	0x0d058d82
+ d03fcc8:	0d058dba 	.word	0x0d058dba
+ d03fccc:	0d058def 	.word	0x0d058def
+ d03fcd0:	0d058e26 	.word	0x0d058e26
+ d03fcd4:	0d058e55 	.word	0x0d058e55
+ d03fcd8:	0d058e8f 	.word	0x0d058e8f
+ d03fcdc:	0d058ebc 	.word	0x0d058ebc
+ d03fce0:	0d058ee3 	.word	0x0d058ee3
+ d03fce4:	0d058ef9 	.word	0x0d058ef9
+ d03fce8:	0d058f3b 	.word	0x0d058f3b
+ d03fcec:	0d058f52 	.word	0x0d058f52
+ d03fcf0:	0d058f8d 	.word	0x0d058f8d
+ d03fcf4:	0d058fc3 	.word	0x0d058fc3
+ d03fcf8:	0d058ff7 	.word	0x0d058ff7
+ d03fcfc:	0d059043 	.word	0x0d059043
+ d03fd00:	0d059073 	.word	0x0d059073
+ d03fd04:	0d059089 	.word	0x0d059089
+ d03fd08:	0d0590bd 	.word	0x0d0590bd
+ d03fd0c:	0d0590d3 	.word	0x0d0590d3
+ d03fd10:	0d059108 	.word	0x0d059108
+ d03fd14:	0d05913f 	.word	0x0d05913f
+ d03fd18:	0d059167 	.word	0x0d059167
+ d03fd1c:	0d05918d 	.word	0x0d05918d
+ d03fd20:	0d0591cb 	.word	0x0d0591cb
+ d03fd24:	0d0591ed 	.word	0x0d0591ed
+ d03fd28:	0d059203 	.word	0x0d059203
+ d03fd2c:	0d059249 	.word	0x0d059249
+ d03fd30:	0d05925f 	.word	0x0d05925f
+ d03fd34:	0d0592ab 	.word	0x0d0592ab
+ d03fd38:	0d05930a 	.word	0x0d05930a
+ d03fd3c:	0d059351 	.word	0x0d059351
+ d03fd40:	0d0593ab 	.word	0x0d0593ab
+ d03fd44:	0d0593fd 	.word	0x0d0593fd
+ d03fd48:	0d059467 	.word	0x0d059467
+ d03fd4c:	0d059497 	.word	0x0d059497
+ d03fd50:	0d0594ad 	.word	0x0d0594ad
+ d03fd54:	0d0594e0 	.word	0x0d0594e0
  d03fd58:	f894 3060 	ldrb.w	r3, [r4, #96]	; 0x60
  d03fd5c:	071a      	lsls	r2, r3, #28
  d03fd5e:	d504      	bpl.n	d03fd6a <fault_diagnosis+0x336>
@@ -99315,9 +99315,9 @@ Disassembly of section .xip_image2.text:
  d03fd7c:	f000 bcf4 	b.w	d040768 <DiagPrintfNano>
  d03fd80:	bd10      	pop	{r4, pc}
  d03fd82:	bf00      	nop
- d03fd84:	0d059508 	.word	0x0d059508
- d03fd88:	0d059493 	.word	0x0d059493
- d03fd8c:	0d059537 	.word	0x0d059537
+ d03fd84:	0d05950c 	.word	0x0d05950c
+ d03fd88:	0d059497 	.word	0x0d059497
+ d03fd8c:	0d05953b 	.word	0x0d05953b
 
 0d03fd90 <ChipInfo_Get>:
  d03fd90:	b570      	push	{r4, r5, r6, lr}
@@ -99353,8 +99353,8 @@ Disassembly of section .xip_image2.text:
  d03fdda:	e7e6      	b.n	d03fdaa <ChipInfo_Get+0x1a>
  d03fddc:	6000022c 	.word	0x6000022c
  d03fde0:	23020000 	.word	0x23020000
- d03fde4:	0d059567 	.word	0x0d059567
- d03fde8:	0d059589 	.word	0x0d059589
+ d03fde4:	0d05956b 	.word	0x0d05956b
+ d03fde8:	0d05958d 	.word	0x0d05958d
  d03fdec:	0001e2bd 	.word	0x0001e2bd
 
 0d03fdf0 <ChipInfo_BDNum>:
@@ -99393,10 +99393,10 @@ Disassembly of section .xip_image2.text:
  d03fe3c:	3308      	adds	r3, #8
  d03fe3e:	e7ed      	b.n	d03fe1c <ChipInfo_BDNum+0x2c>
  d03fe40:	0d03fd91 	.word	0x0d03fd91
- d03fe44:	0d059592 	.word	0x0d059592
- d03fe48:	0d059589 	.word	0x0d059589
- d03fe4c:	0d0595fa 	.word	0x0d0595fa
- d03fe50:	0d0595bd 	.word	0x0d0595bd
+ d03fe44:	0d059596 	.word	0x0d059596
+ d03fe48:	0d05958d 	.word	0x0d05958d
+ d03fe4c:	0d0595fe 	.word	0x0d0595fe
+ d03fe50:	0d0595c1 	.word	0x0d0595c1
 
 0d03fe54 <ChipInfo_MCMInfo>:
  d03fe54:	b57f      	push	{r0, r1, r2, r3, r4, r5, r6, lr}
@@ -99444,9 +99444,9 @@ Disassembly of section .xip_image2.text:
  d03febe:	e7d1      	b.n	d03fe64 <ChipInfo_MCMInfo+0x10>
  d03fec0:	600053ec 	.word	0x600053ec
  d03fec4:	0d03fdf1 	.word	0x0d03fdf1
- d03fec8:	0d0595fa 	.word	0x0d0595fa
- d03fecc:	0d0595d1 	.word	0x0d0595d1
- d03fed0:	0d059589 	.word	0x0d059589
+ d03fec8:	0d0595fe 	.word	0x0d0595fe
+ d03fecc:	0d0595d5 	.word	0x0d0595d5
+ d03fed0:	0d05958d 	.word	0x0d05958d
 
 0d03fed4 <ChipInfo_PsramExists>:
  d03fed4:	2001      	movs	r0, #1
@@ -99764,16 +99764,16 @@ Disassembly of section .xip_image2.text:
  d0401b6:	f8c7 3bf8 	str.w	r3, [r7, #3064]	; 0xbf8
  d0401ba:	ea25 0506 	bic.w	r5, r5, r6
  d0401be:	e7d9      	b.n	d040174 <Pinmux_ConfigEXT+0x7c>
- d0401c0:	0d059890 	.word	0x0d059890
- d0401c4:	0d05967c 	.word	0x0d05967c
- d0401c8:	0d05969c 	.word	0x0d05969c
+ d0401c0:	0d059894 	.word	0x0d059894
+ d0401c4:	0d059680 	.word	0x0d059680
+ d0401c8:	0d0596a0 	.word	0x0d0596a0
  d0401cc:	42008000 	.word	0x42008000
  d0401d0:	0d04c8f1 	.word	0x0d04c8f1
- d0401d4:	0d05967a 	.word	0x0d05967a
- d0401d8:	0d0596a5 	.word	0x0d0596a5
+ d0401d4:	0d05967e 	.word	0x0d05967e
+ d0401d8:	0d0596a9 	.word	0x0d0596a9
  d0401dc:	0001fc71 	.word	0x0001fc71
- d0401e0:	0d0596d9 	.word	0x0d0596d9
- d0401e4:	0d05970a 	.word	0x0d05970a
+ d0401e0:	0d0596dd 	.word	0x0d0596dd
+ d0401e4:	0d05970e 	.word	0x0d05970e
  d0401e8:	0001fafd 	.word	0x0001fafd
 
 0d0401ec <LOGUART_INTConfig>:
@@ -100558,7 +100558,7 @@ Disassembly of section .xip_image2.text:
  d0409e6:	460d      	mov	r5, r1
  d0409e8:	e6d9      	b.n	d04079e <DiagVSNprintf+0x1a>
  d0409ea:	bf00      	nop
- d0409ec:	0d059726 	.word	0x0d059726
+ d0409ec:	0d05972a 	.word	0x0d05972a
 
 0d0409f0 <DiagSnPrintf>:
  d0409f0:	b40c      	push	{r2, r3}
@@ -100696,9 +100696,9 @@ Disassembly of section .xip_image2.text:
  d040b3e:	f880 1300 	strbge.w	r1, [r0, #768]	; 0x300
  d040b42:	b005      	add	sp, #20
  d040b44:	f85d fb04 	ldr.w	pc, [sp], #4
- d040b48:	0d05969c 	.word	0x0d05969c
- d040b4c:	0d0597c6 	.word	0x0d0597c6
- d040b50:	0d05976c 	.word	0x0d05976c
+ d040b48:	0d0596a0 	.word	0x0d0596a0
+ d040b4c:	0d0597ca 	.word	0x0d0597ca
+ d040b50:	0d059770 	.word	0x0d059770
  d040b54:	e000ed14 	.word	0xe000ed14
 
 0d040b58 <irq_register>:
@@ -100786,9 +100786,9 @@ Disassembly of section .xip_image2.text:
  d040c22:	f7c5 fab7 	bl	d006194 <rtk_log_write_nano>
  d040c26:	f04f 30ff 	mov.w	r0, #4294967295	; 0xffffffff
  d040c2a:	e7ee      	b.n	d040c0a <OTP_SetCRC+0x7e>
- d040c2c:	0d0597e7 	.word	0x0d0597e7
- d040c30:	0d05969c 	.word	0x0d05969c
- d040c34:	0d059801 	.word	0x0d059801
+ d040c2c:	0d0597eb 	.word	0x0d0597eb
+ d040c30:	0d0596a0 	.word	0x0d0596a0
+ d040c34:	0d059805 	.word	0x0d059805
 
 0d040c38 <RCC_PeriphClockCmd>:
  d040c38:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
@@ -100845,10 +100845,10 @@ Disassembly of section .xip_image2.text:
  d040cc4:	4b05      	ldr	r3, [pc, #20]	; (d040cdc <RCC_PeriphClockCmd+0xa4>)
  d040cc6:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
  d040cca:	4718      	bx	r3
- d040ccc:	0d059818 	.word	0x0d059818
- d040cd0:	0d05969c 	.word	0x0d05969c
- d040cd4:	0d059884 	.word	0x0d059884
- d040cd8:	0d05988a 	.word	0x0d05988a
+ d040ccc:	0d05981c 	.word	0x0d05981c
+ d040cd0:	0d0596a0 	.word	0x0d0596a0
+ d040cd4:	0d059888 	.word	0x0d059888
+ d040cd8:	0d05988e 	.word	0x0d05988e
  d040cdc:	0001e205 	.word	0x0001e205
 
 0d040ce0 <Pinmux_Config>:
@@ -101010,10 +101010,10 @@ Disassembly of section .xip_image2.text:
  d040e48:	0d040c39 	.word	0x0d040c39
  d040e4c:	0d0022c1 	.word	0x0d0022c1
  d040e50:	42008000 	.word	0x42008000
- d040e54:	0d05967a 	.word	0x0d05967a
+ d040e54:	0d05967e 	.word	0x0d05967e
  d040e58:	0d04c8f1 	.word	0x0d04c8f1
- d040e5c:	0d05982e 	.word	0x0d05982e
- d040e60:	0d05969c 	.word	0x0d05969c
+ d040e5c:	0d059832 	.word	0x0d059832
+ d040e60:	0d0596a0 	.word	0x0d0596a0
  d040e64:	0d0400f9 	.word	0x0d0400f9
  d040e68:	0d0021c9 	.word	0x0d0021c9
  d040e6c:	0d002239 	.word	0x0d002239
@@ -101022,7 +101022,7 @@ Disassembly of section .xip_image2.text:
  d040e78:	0d00261d 	.word	0x0d00261d
  d040e7c:	0001fae1 	.word	0x0001fae1
  d040e80:	0001fc71 	.word	0x0001fc71
- d040e84:	0d059857 	.word	0x0d059857
+ d040e84:	0d05985b 	.word	0x0d05985b
 
 0d040e88 <SOCPS_WakeFromPG_HP>:
  d040e88:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
@@ -103021,7 +103021,7 @@ Disassembly of section .xip_image2.text:
  d042366:	e8bd 4010 	ldmia.w	sp!, {r4, lr}
  d04236a:	f7ff bfc7 	b.w	d0422fc <_fflush_r>
  d04236e:	bf00      	nop
- d042370:	0d0599b8 	.word	0x0d0599b8
+ d042370:	0d0599bc 	.word	0x0d0599bc
  d042374:	0d0422fd 	.word	0x0d0422fd
 
 0d042378 <std>:
@@ -103134,7 +103134,7 @@ Disassembly of section .xip_image2.text:
  d04246c:	4b01      	ldr	r3, [pc, #4]	; (d042474 <_cleanup+0x8>)
  d04246e:	6818      	ldr	r0, [r3, #0]
  d042470:	f7ff bfaa 	b.w	d0423c8 <_cleanup_r>
- d042474:	0d0599b8 	.word	0x0d0599b8
+ d042474:	0d0599bc 	.word	0x0d0599bc
 
 0d042478 <__sfp_lock_acquire>:
  d042478:	4801      	ldr	r0, [pc, #4]	; (d042480 <__sfp_lock_acquire+0x8>)
@@ -103202,7 +103202,7 @@ Disassembly of section .xip_image2.text:
  d04250a:	61a3      	str	r3, [r4, #24]
  d04250c:	e7d2      	b.n	d0424b4 <__sinit+0xc>
  d04250e:	bf00      	nop
- d042510:	0d0599b8 	.word	0x0d0599b8
+ d042510:	0d0599bc 	.word	0x0d0599bc
  d042514:	0d0423c9 	.word	0x0d0423c9
  d042518:	60005568 	.word	0x60005568
 
@@ -103258,7 +103258,7 @@ Disassembly of section .xip_image2.text:
  d04259a:	603b      	str	r3, [r7, #0]
  d04259c:	e7ee      	b.n	d04257c <__sfp+0x60>
  d04259e:	bf00      	nop
- d0425a0:	0d0599b8 	.word	0x0d0599b8
+ d0425a0:	0d0599bc 	.word	0x0d0599bc
  d0425a4:	ffff0001 	.word	0xffff0001
 
 0d0425a8 <__fp_lock_all>:
@@ -103364,10 +103364,10 @@ Disassembly of section .xip_image2.text:
  d04268e:	3601      	adds	r6, #1
  d042690:	4798      	blx	r3
  d042692:	e7f2      	b.n	d04267a <__libc_init_array+0x1e>
- d042694:	0d059e1c 	.word	0x0d059e1c
- d042698:	0d059e1c 	.word	0x0d059e1c
- d04269c:	0d059e1c 	.word	0x0d059e1c
- d0426a0:	0d059e20 	.word	0x0d059e20
+ d042694:	0d059e24 	.word	0x0d059e24
+ d042698:	0d059e24 	.word	0x0d059e24
+ d04269c:	0d059e24 	.word	0x0d059e24
+ d0426a0:	0d059e28 	.word	0x0d059e28
 
 0d0426a4 <cleanup_glue>:
  d0426a4:	b538      	push	{r3, r4, r5, lr}
@@ -103572,7 +103572,7 @@ Disassembly of section .xip_image2.text:
  d042872:	2a00      	cmp	r2, #0
  d042874:	d1eb      	bne.n	d04284e <strcasecmp+0x6>
  d042876:	bd30      	pop	{r4, r5, pc}
- d042878:	0d0598b5 	.word	0x0d0598b5
+ d042878:	0d0598b9 	.word	0x0d0598b9
 
 0d04287c <strncmp>:
  d04287c:	b570      	push	{r4, r5, r6, lr}
@@ -103771,7 +103771,7 @@ Disassembly of section .xip_image2.text:
  d042a4e:	d088      	beq.n	d042962 <_strtoll_l.constprop.0+0x36>
  d042a50:	260a      	movs	r6, #10
  d042a52:	e78e      	b.n	d042972 <_strtoll_l.constprop.0+0x46>
- d042a54:	0d0598b5 	.word	0x0d0598b5
+ d042a54:	0d0598b9 	.word	0x0d0598b9
 
 0d042a58 <_strtoll_r>:
  d042a58:	e768      	b.n	d04292c <_strtoll_l.constprop.0>
@@ -103906,7 +103906,7 @@ Disassembly of section .xip_image2.text:
  d042b8a:	230a      	movs	r3, #10
  d042b8c:	e7ab      	b.n	d042ae6 <_strtol_l.constprop.0+0x56>
  d042b8e:	bf00      	nop
- d042b90:	0d0598b5 	.word	0x0d0598b5
+ d042b90:	0d0598b9 	.word	0x0d0598b9
 
 0d042b94 <_strtol_r>:
  d042b94:	e77c      	b.n	d042a90 <_strtol_l.constprop.0>
@@ -104060,7 +104060,7 @@ Disassembly of section .xip_image2.text:
  d042cf6:	250a      	movs	r5, #10
  d042cf8:	e78a      	b.n	d042c10 <_strtoull_l.constprop.0+0x44>
  d042cfa:	bf00      	nop
- d042cfc:	0d0598b5 	.word	0x0d0598b5
+ d042cfc:	0d0598b9 	.word	0x0d0598b9
 
 0d042d00 <_strtoull_r>:
  d042d00:	e764      	b.n	d042bcc <_strtoull_l.constprop.0>
@@ -104489,10 +104489,10 @@ Disassembly of section .xip_image2.text:
  d043180:	9304      	str	r3, [sp, #16]
  d043182:	e00c      	b.n	d04319e <_svfprintf_r+0x466>
  d043184:	7fefffff 	.word	0x7fefffff
- d043188:	0d0599bc 	.word	0x0d0599bc
- d04318c:	0d0599c0 	.word	0x0d0599c0
- d043190:	0d0599c4 	.word	0x0d0599c4
- d043194:	0d0599c8 	.word	0x0d0599c8
+ d043188:	0d0599c0 	.word	0x0d0599c0
+ d04318c:	0d0599c4 	.word	0x0d0599c4
+ d043190:	0d0599c8 	.word	0x0d0599c8
+ d043194:	0d0599cc 	.word	0x0d0599cc
  d043198:	f10d 09d4 	add.w	r9, sp, #212	; 0xd4
  d04319c:	9003      	str	r0, [sp, #12]
  d04319e:	f44b 7380 	orr.w	r3, fp, #256	; 0x100
@@ -104794,12 +104794,12 @@ Disassembly of section .xip_image2.text:
  d043486:	dd27      	ble.n	d0434d8 <_svfprintf_r+0x7a0>
  d043488:	4f05      	ldr	r7, [pc, #20]	; (d0434a0 <_svfprintf_r+0x768>)
  d04348a:	e00b      	b.n	d0434a4 <_svfprintf_r+0x76c>
- d04348c:	0d059726 	.word	0x0d059726
- d043490:	0d0599cc 	.word	0x0d0599cc
+ d04348c:	0d05972a 	.word	0x0d05972a
+ d043490:	0d0599d0 	.word	0x0d0599d0
  d043494:	40300000 	.word	0x40300000
  d043498:	3fe00000 	.word	0x3fe00000
- d04349c:	0d0599dd 	.word	0x0d0599dd
- d0434a0:	0d0599ed 	.word	0x0d0599ed
+ d04349c:	0d0599e1 	.word	0x0d0599e1
+ d0434a0:	0d0599f1 	.word	0x0d0599f1
  d0434a4:	2e10      	cmp	r6, #16
  d0434a6:	f104 0108 	add.w	r1, r4, #8
  d0434aa:	6027      	str	r7, [r4, #0]
@@ -105381,8 +105381,8 @@ Disassembly of section .xip_image2.text:
  d043a4e:	460c      	mov	r4, r1
  d043a50:	e542      	b.n	d0434d8 <_svfprintf_r+0x7a0>
  d043a52:	bf00      	nop
- d043a54:	0d0599cc 	.word	0x0d0599cc
- d043a58:	0d059726 	.word	0x0d059726
+ d043a54:	0d0599d0 	.word	0x0d0599d0
+ d043a58:	0d05972a 	.word	0x0d05972a
  d043a5c:	9b06      	ldr	r3, [sp, #24]
  d043a5e:	2b65      	cmp	r3, #101	; 0x65
  d043a60:	f340 8230 	ble.w	d043ec4 <_svfprintf_r+0x118c>
@@ -105580,7 +105580,7 @@ Disassembly of section .xip_image2.text:
  d043c28:	e7b8      	b.n	d043b9c <_svfprintf_r+0xe64>
  d043c2a:	bf00      	nop
  d043c2c:	0d04ed6f 	.word	0x0d04ed6f
- d043c30:	0d0599ed 	.word	0x0d0599ed
+ d043c30:	0d0599f1 	.word	0x0d0599f1
  d043c34:	9f05      	ldr	r7, [sp, #20]
  d043c36:	42af      	cmp	r7, r5
  d043c38:	bfa8      	it	ge
@@ -105859,7 +105859,7 @@ Disassembly of section .xip_image2.text:
  d043eb8:	f040 80bb 	bne.w	d044032 <_svfprintf_r+0x12fa>
  d043ebc:	ac25      	add	r4, sp, #148	; 0x94
  d043ebe:	e726      	b.n	d043d0e <_svfprintf_r+0xfd6>
- d043ec0:	0d0599ed 	.word	0x0d0599ed
+ d043ec0:	0d0599f1 	.word	0x0d0599f1
  d043ec4:	9a05      	ldr	r2, [sp, #20]
  d043ec6:	3601      	adds	r6, #1
  d043ec8:	9b23      	ldr	r3, [sp, #140]	; 0x8c
@@ -106078,8 +106078,8 @@ Disassembly of section .xip_image2.text:
  d0440e2:	461d      	mov	r5, r3
  d0440e4:	e9cd 3308 	strd	r3, r3, [sp, #32]
  d0440e8:	f7ff b94f 	b.w	d04338a <_svfprintf_r+0x652>
- d0440ec:	0d0599ed 	.word	0x0d0599ed
- d0440f0:	0d0599dd 	.word	0x0d0599dd
+ d0440ec:	0d0599f1 	.word	0x0d0599f1
+ d0440f0:	0d0599e1 	.word	0x0d0599e1
 
 0d0440f4 <_vsnprintf_r>:
  d0440f4:	b530      	push	{r4, r5, lr}
@@ -106173,8 +106173,8 @@ Disassembly of section .xip_image2.text:
  d0441b6:	461c      	mov	r4, r3
  d0441b8:	e7f3      	b.n	d0441a2 <__assert_func+0x16>
  d0441ba:	bf00      	nop
- d0441bc:	0d0599fd 	.word	0x0d0599fd
- d0441c0:	0d059a0a 	.word	0x0d059a0a
+ d0441bc:	0d059a01 	.word	0x0d059a01
+ d0441c0:	0d059a0e 	.word	0x0d059a0e
  d0441c4:	0d04da52 	.word	0x0d04da52
 
 0d0441c8 <__assert>:
@@ -106591,15 +106591,15 @@ Disassembly of section .xip_image2.text:
  d0445dc:	3fc68a28 	.word	0x3fc68a28
  d0445e0:	509f79fb 	.word	0x509f79fb
  d0445e4:	3fd34413 	.word	0x3fd34413
- d0445e8:	0d059a46 	.word	0x0d059a46
- d0445ec:	0d059a5d 	.word	0x0d059a5d
+ d0445e8:	0d059a4a 	.word	0x0d059a4a
+ d0445ec:	0d059a61 	.word	0x0d059a61
  d0445f0:	7ff00000 	.word	0x7ff00000
- d0445f4:	0d059a42 	.word	0x0d059a42
- d0445f8:	0d059a39 	.word	0x0d059a39
+ d0445f4:	0d059a46 	.word	0x0d059a46
+ d0445f8:	0d059a3d 	.word	0x0d059a3d
  d0445fc:	0d04ed70 	.word	0x0d04ed70
  d044600:	3ff80000 	.word	0x3ff80000
- d044604:	0d059b70 	.word	0x0d059b70
- d044608:	0d059ad1 	.word	0x0d059ad1
+ d044604:	0d059b78 	.word	0x0d059b78
+ d044608:	0d059ad5 	.word	0x0d059ad5
  d04460c:	2501      	movs	r5, #1
  d04460e:	2300      	movs	r3, #0
  d044610:	9508      	str	r5, [sp, #32]
@@ -106926,8 +106926,8 @@ Disassembly of section .xip_image2.text:
  d04492a:	4680      	mov	r8, r0
  d04492c:	4689      	mov	r9, r1
  d04492e:	e7bd      	b.n	d0448ac <_dtoa_r+0x592>
- d044930:	0d059b70 	.word	0x0d059b70
- d044934:	0d059c60 	.word	0x0d059c60
+ d044930:	0d059b78 	.word	0x0d059b78
+ d044934:	0d059c68 	.word	0x0d059c68
  d044938:	3ff00000 	.word	0x3ff00000
  d04493c:	40240000 	.word	0x40240000
  d044940:	401c0000 	.word	0x401c0000
@@ -107506,9 +107506,9 @@ Disassembly of section .xip_image2.text:
  d044edc:	f73f aea9 	bgt.w	d044c32 <_dtoa_r+0x918>
  d044ee0:	e7aa      	b.n	d044e38 <_dtoa_r+0xb1e>
  d044ee2:	bf00      	nop
- d044ee4:	0d059ad1 	.word	0x0d059ad1
+ d044ee4:	0d059ad5 	.word	0x0d059ad5
  d044ee8:	0d04ed6f 	.word	0x0d04ed6f
- d044eec:	0d059a39 	.word	0x0d059a39
+ d044eec:	0d059a3d 	.word	0x0d059a3d
 
 0d044ef0 <_fclose_r>:
  d044ef0:	b570      	push	{r4, r5, r6, lr}
@@ -107661,7 +107661,7 @@ Disassembly of section .xip_image2.text:
  d045038:	e7ea      	b.n	d045010 <_setlocale_r+0x8>
  d04503a:	bf00      	nop
  d04503c:	0d04cea6 	.word	0x0d04cea6
- d045040:	0d059ae2 	.word	0x0d059ae2
+ d045040:	0d059ae6 	.word	0x0d059ae6
  d045044:	0d04da52 	.word	0x0d04da52
 
 0d045048 <__locale_mb_cur_max>:
@@ -107778,8 +107778,8 @@ Disassembly of section .xip_image2.text:
  d045138:	e9c0 3303 	strd	r3, r3, [r0, #12]
  d04513c:	e7f7      	b.n	d04512e <_Balloc+0x66>
  d04513e:	bf00      	nop
- d045140:	0d059a46 	.word	0x0d059a46
- d045144:	0d059aea 	.word	0x0d059aea
+ d045140:	0d059a4a 	.word	0x0d059a4a
+ d045144:	0d059aee 	.word	0x0d059aee
 
 0d045148 <_Bfree>:
  d045148:	b570      	push	{r4, r5, r6, lr}
@@ -107807,8 +107807,8 @@ Disassembly of section .xip_image2.text:
  d04517c:	6021      	str	r1, [r4, #0]
  d04517e:	f843 4022 	str.w	r4, [r3, r2, lsl #2]
  d045182:	bd70      	pop	{r4, r5, r6, pc}
- d045184:	0d059a46 	.word	0x0d059a46
- d045188:	0d059aea 	.word	0x0d059aea
+ d045184:	0d059a4a 	.word	0x0d059a4a
+ d045188:	0d059aee 	.word	0x0d059aee
 
 0d04518c <__multadd>:
  d04518c:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
@@ -107862,8 +107862,8 @@ Disassembly of section .xip_image2.text:
  d04520c:	6125      	str	r5, [r4, #16]
  d04520e:	4620      	mov	r0, r4
  d045210:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
- d045214:	0d059ad1 	.word	0x0d059ad1
- d045218:	0d059aea 	.word	0x0d059aea
+ d045214:	0d059ad5 	.word	0x0d059ad5
+ d045218:	0d059aee 	.word	0x0d059aee
 
 0d04521c <__s2b>:
  d04521c:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
@@ -107924,8 +107924,8 @@ Disassembly of section .xip_image2.text:
  d0452a0:	f7ff ff74 	bl	d04518c <__multadd>
  d0452a4:	e7ee      	b.n	d045284 <__s2b+0x68>
  d0452a6:	bf00      	nop
- d0452a8:	0d059ad1 	.word	0x0d059ad1
- d0452ac:	0d059aea 	.word	0x0d059aea
+ d0452a8:	0d059ad5 	.word	0x0d059ad5
+ d0452ac:	0d059aee 	.word	0x0d059aee
 
 0d0452b0 <__hi0bits>:
  d0452b0:	0c03      	lsrs	r3, r0, #16
@@ -108018,8 +108018,8 @@ Disassembly of section .xip_image2.text:
  d04536a:	6144      	str	r4, [r0, #20]
  d04536c:	6103      	str	r3, [r0, #16]
  d04536e:	bd10      	pop	{r4, pc}
- d045370:	0d059ad1 	.word	0x0d059ad1
- d045374:	0d059aea 	.word	0x0d059aea
+ d045370:	0d059ad5 	.word	0x0d059ad5
+ d045374:	0d059aee 	.word	0x0d059aee
 
 0d045378 <__multiply>:
  d045378:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -108137,8 +108137,8 @@ Disassembly of section .xip_image2.text:
  d0454ba:	e79a      	b.n	d0453f2 <__multiply+0x7a>
  d0454bc:	3e01      	subs	r6, #1
  d0454be:	e79c      	b.n	d0453fa <__multiply+0x82>
- d0454c0:	0d059ad1 	.word	0x0d059ad1
- d0454c4:	0d059aea 	.word	0x0d059aea
+ d0454c0:	0d059ad5 	.word	0x0d059ad5
+ d0454c4:	0d059aee 	.word	0x0d059aee
 
 0d0454c8 <__pow5mult>:
  d0454c8:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
@@ -108206,9 +108206,9 @@ Disassembly of section .xip_image2.text:
  d045568:	4638      	mov	r0, r7
  d04556a:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
  d04556e:	bf00      	nop
- d045570:	0d059b60 	.word	0x0d059b60
- d045574:	0d059a46 	.word	0x0d059a46
- d045578:	0d059aea 	.word	0x0d059aea
+ d045570:	0d059b68 	.word	0x0d059b68
+ d045574:	0d059a4a 	.word	0x0d059a4a
+ d045578:	0d059aee 	.word	0x0d059aee
 
 0d04557c <__lshift>:
  d04557c:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
@@ -108288,8 +108288,8 @@ Disassembly of section .xip_image2.text:
  d04564e:	d8f9      	bhi.n	d045644 <__lshift+0xc8>
  d045650:	e7ea      	b.n	d045628 <__lshift+0xac>
  d045652:	bf00      	nop
- d045654:	0d059ad1 	.word	0x0d059ad1
- d045658:	0d059aea 	.word	0x0d059aea
+ d045654:	0d059ad5 	.word	0x0d059ad5
+ d045658:	0d059aee 	.word	0x0d059aee
 
 0d04565c <__mcmp>:
  d04565c:	6902      	ldr	r2, [r0, #16]
@@ -108418,8 +108418,8 @@ Disassembly of section .xip_image2.text:
  d0457a6:	3f01      	subs	r7, #1
  d0457a8:	e7e8      	b.n	d04577c <__mdiff+0xe8>
  d0457aa:	bf00      	nop
- d0457ac:	0d059ad1 	.word	0x0d059ad1
- d0457b0:	0d059aea 	.word	0x0d059aea
+ d0457ac:	0d059ad5 	.word	0x0d059ad5
+ d0457b0:	0d059aee 	.word	0x0d059aee
 
 0d0457b4 <__ulp>:
  d0457b4:	b082      	sub	sp, #8
@@ -108574,8 +108574,8 @@ Disassembly of section .xip_image2.text:
  d04594e:	f7ff fcaf 	bl	d0452b0 <__hi0bits>
  d045952:	ebc0 1042 	rsb	r0, r0, r2, lsl #5
  d045956:	e7df      	b.n	d045918 <__d2b+0x70>
- d045958:	0d059ad1 	.word	0x0d059ad1
- d04595c:	0d059aea 	.word	0x0d059aea
+ d045958:	0d059ad5 	.word	0x0d059ad5
+ d04595c:	0d059aee 	.word	0x0d059aee
 
 0d045960 <__ratio>:
  d045960:	e92d 4ff7 	stmdb	sp!, {r0, r1, r2, r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -108633,7 +108633,7 @@ Disassembly of section .xip_image2.text:
  d0459ee:	3c01      	subs	r4, #1
  d0459f0:	d1f9      	bne.n	d0459e6 <_mprec_log10+0x20>
  d0459f2:	e7f1      	b.n	d0459d8 <_mprec_log10+0x12>
- d0459f4:	0d059b60 	.word	0x0d059b60
+ d0459f4:	0d059b68 	.word	0x0d059b68
  d0459f8:	3ff00000 	.word	0x3ff00000
  d0459fc:	40240000 	.word	0x40240000
 
@@ -109220,7 +109220,7 @@ Disassembly of section .xip_image2.text:
  d04600a:	2302      	movs	r3, #2
  d04600c:	e7c9      	b.n	d045fa2 <_svfiprintf_r+0x390>
  d04600e:	bf00      	nop
- d046010:	0d0599cc 	.word	0x0d0599cc
+ d046010:	0d0599d0 	.word	0x0d0599d0
  d046014:	9b00      	ldr	r3, [sp, #0]
  d046016:	4627      	mov	r7, r4
  d046018:	2500      	movs	r5, #0
@@ -109521,9 +109521,9 @@ Disassembly of section .xip_image2.text:
  d046322:	e5d9      	b.n	d045ed8 <_svfiprintf_r+0x2c6>
  d046324:	4605      	mov	r5, r0
  d046326:	e68a      	b.n	d04603e <_svfiprintf_r+0x42c>
- d046328:	0d059c88 	.word	0x0d059c88
- d04632c:	0d059c98 	.word	0x0d059c98
- d046330:	0d059726 	.word	0x0d059726
+ d046328:	0d059c90 	.word	0x0d059c90
+ d04632c:	0d059ca0 	.word	0x0d059ca0
+ d046330:	0d05972a 	.word	0x0d05972a
  d046334:	2010      	movs	r0, #16
  d046336:	2b07      	cmp	r3, #7
  d046338:	4402      	add	r2, r0
@@ -109683,7 +109683,7 @@ Disassembly of section .xip_image2.text:
  d0464b4:	eba3 0308 	sub.w	r3, r3, r8
  d0464b8:	9300      	str	r3, [sp, #0]
  d0464ba:	e5c0      	b.n	d04603e <_svfiprintf_r+0x42c>
- d0464bc:	0d059c88 	.word	0x0d059c88
+ d0464bc:	0d059c90 	.word	0x0d059c90
 
 0d0464c0 <__sprint_r>:
  d0464c0:	e92d 4ff8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
@@ -110135,7 +110135,7 @@ Disassembly of section .xip_image2.text:
  d046986:	9305      	str	r3, [sp, #20]
  d046988:	2302      	movs	r3, #2
  d04698a:	e7c9      	b.n	d046920 <_vfiprintf_r+0x3fc>
- d04698c:	0d0599cc 	.word	0x0d0599cc
+ d04698c:	0d0599d0 	.word	0x0d0599d0
  d046990:	9b00      	ldr	r3, [sp, #0]
  d046992:	46a3      	mov	fp, r4
  d046994:	2500      	movs	r5, #0
@@ -110436,9 +110436,9 @@ Disassembly of section .xip_image2.text:
  d046c9e:	e5da      	b.n	d046856 <_vfiprintf_r+0x332>
  d046ca0:	4605      	mov	r5, r0
  d046ca2:	e68a      	b.n	d0469ba <_vfiprintf_r+0x496>
- d046ca4:	0d059ca8 	.word	0x0d059ca8
- d046ca8:	0d059cb8 	.word	0x0d059cb8
- d046cac:	0d059726 	.word	0x0d059726
+ d046ca4:	0d059cb0 	.word	0x0d059cb0
+ d046ca8:	0d059cc0 	.word	0x0d059cc0
+ d046cac:	0d05972a 	.word	0x0d05972a
  d046cb0:	2010      	movs	r0, #16
  d046cb2:	2b07      	cmp	r3, #7
  d046cb4:	4402      	add	r2, r0
@@ -110608,7 +110608,7 @@ Disassembly of section .xip_image2.text:
  d046e44:	eba3 0308 	sub.w	r3, r3, r8
  d046e48:	9300      	str	r3, [sp, #0]
  d046e4a:	e5b6      	b.n	d0469ba <_vfiprintf_r+0x496>
- d046e4c:	0d059ca8 	.word	0x0d059ca8
+ d046e4c:	0d059cb0 	.word	0x0d059cb0
 
 0d046e50 <vfiprintf>:
  d046e50:	b537      	push	{r0, r1, r2, r4, r5, lr}
@@ -117034,392 +117034,392 @@ Disassembly of section .xip_image2.text:
  d0589f8:	6361 206b 6162 6b63 7274 6361 6e69 2067     ack backtracing 
  d058a08:	6f66 2072 7073 3020 2578 3830 2c78 7020     for sp 0x%08x, p
  d058a18:	2063 7830 3025 7838 202c 726c 3020 2578     c 0x%08x, lr 0x%
- d058a28:	3830 0a78 2f00 6f68 656d 622f 6262 732f     08x../home/bbb/s
- d058a38:	6d61 6162 6873 7261 2f65 6153 736d 6e75     ambashare/Samsun
- d058a48:	5f67 2e31 2f32 6d61 6265 2d61 7472 736f     g_1.2/ameba-rtos
- d058a58:	622f 6975 646c 525f 4c54 3738 3033 2f45     /build_RTL8730E/
- d058a68:	7562 6c69 2f64 7270 6a6f 6365 5f74 7068     build/project_hp
- d058a78:	692f 616d 6567 2f00 6f68 656d 622f 6262     /image./home/bbb
- d058a88:	722f 6b74 742d 6f6f 636c 6168 6e69 612f     /rtk-toolchain/a
- d058a98:	6473 2d6b 3031 332e 312e 342d 3236 2f33     sdk-10.3.1-4623/
- d058aa8:	696c 756e 2f78 656e 6c77 6269 2500 2f73     linux/newlib.%s/
- d058ab8:	6962 2f6e 7261 2d6d 6f6e 656e 652d 6261     bin/arm-none-eab
- d058ac8:	2d69 6461 7264 6c32 6e69 2065 652d 2520     i-addr2line -e %
- d058ad8:	2f73 6174 6772 7465 695f 676d 2e32 7861     s/target_img2.ax
- d058ae8:	2066 612d 7066 4369 3020 2578 3830 0078     f -afpiC 0x%08x.
- d058af8:	4d4b 0034 4d4b 0030 3d3d 3d3d 3d3d 3d3d     KM4.KM0.========
- d058b08:	3d3d 7325 5320 6174 6b63 4420 6d75 2070     ==%s Stack Dump 
- d058b18:	3d3d 3d3d 3d3d 3d3d 3d3d 000a 7543 7272     ==========..Curr
- d058b28:	6e65 2074 7453 6361 206b 6f50 6e69 6574     ent Stack Pointe
- d058b38:	2072 203d 7830 3025 7838 202c 6e61 2064     r = 0x%08x, and 
- d058b48:	7564 706d 7320 6174 6b63 6420 7065 6874     dump stack depth
- d058b58:	3d20 2520 0d75 000a 0a0d 305b 2578 3830      = %u.....[0x%08
- d058b68:	5d78 0020 3d0a 3d3d 3d3d 3d3d 3d3d 203d     x] ..========== 
- d058b78:	7243 7361 2068 7544 706d 3d20 3d3d 3d3d     Crash Dump =====
- d058b88:	3d3d 3d3d 0a3d 3d00 3d3d 3d3d 3d3d 3d3d     =====..=========
- d058b98:	203d 6552 6967 7473 7265 4420 6d75 2070     = Register Dump 
- d058ba8:	3d3d 3d3d 3d3d 3d3d 3d3d 000a 205b 4c20     ==========..[  L
- d058bb8:	5d52 3020 2578 3830 0a78 5b00 2020 4350     R] 0x%08x..[  PC
- d058bc8:	205d 7830 3025 7838 000a 785b 5350 5d52     ] 0x%08x..[xPSR]
- d058bd8:	3020 2578 3830 0a78 5b00 5845 5243 205d      0x%08x..[EXCR] 
- d058be8:	7830 3025 7838 000a 205b 7325 205d 7830     0x%08x..[ %s] 0x
- d058bf8:	3025 7838 000a 3152 0032 3d3d 3d3d 3d3d     %08x..R12.======
- d058c08:	3d3d 3d3d 5320 6174 6b63 5420 6172 6563     ==== Stack Trace
- d058c18:	3d20 3d3d 3d3d 3d3d 3d3d 0a3d 3d00 3d3d      ==========..===
- d058c28:	3d3d 3d3d 3d3d 203d 6e45 2064 666f 5320     ======= End of S
- d058c38:	6174 6b63 5420 6172 6563 3d20 3d3d 3d3d     tack Trace =====
- d058c48:	3d3d 3d3d 0a3d 3d00 3d3d 3d3d 3d3d 3d3d     =====..=========
- d058c58:	203d 6e45 2064 666f 4320 6172 6873 4420     = End of Crash D
- d058c68:	6d75 2070 3d3d 3d3d 3d3d 3d3d 3d3d 000a     ump ==========..
- d058c78:	0a0d 0a0d 5200 0034 3552 5200 0036 3752     .....R4.R5.R6.R7
- d058c88:	5200 0038 3952 5200 3031 5200 3131 5200     .R8.R9.R10.R11.R
- d058c98:	0030 3152 5200 0032 3352 0000               0.R1.R2.R3..
+ d058a28:	3830 0a78 2f00 6f68 656d 7a2f 7669 6f6c     08x../home/zivlo
+ d058a38:	2f77 6564 2f76 6567 7272 7469 732f 6d61     w/dev/gerrit/sam
+ d058a48:	7573 676e 615f 656d 6162 722d 6f74 2f73     sung_ameba-rtos/
+ d058a58:	7562 6c69 5f64 5452 384c 3337 4530 622f     build_RTL8730E/b
+ d058a68:	6975 646c 702f 6f72 656a 7463 685f 2f70     uild/project_hp/
+ d058a78:	6d69 6761 0065 682f 6d6f 2f65 697a 6c76     image./home/zivl
+ d058a88:	776f 722f 6b74 742d 6f6f 636c 6168 6e69     ow/rtk-toolchain
+ d058a98:	612f 6473 2d6b 3031 332e 312e 342d 3236     /asdk-10.3.1-462
+ d058aa8:	2f33 696c 756e 2f78 656e 6c77 6269 2500     3/linux/newlib.%
+ d058ab8:	2f73 6962 2f6e 7261 2d6d 6f6e 656e 652d     s/bin/arm-none-e
+ d058ac8:	6261 2d69 6461 7264 6c32 6e69 2065 652d     abi-addr2line -e
+ d058ad8:	2520 2f73 6174 6772 7465 695f 676d 2e32      %s/target_img2.
+ d058ae8:	7861 2066 612d 7066 4369 3020 2578 3830     axf -afpiC 0x%08
+ d058af8:	0078 4d4b 0034 4d4b 0030 3d3d 3d3d 3d3d     x.KM4.KM0.======
+ d058b08:	3d3d 3d3d 7325 5320 6174 6b63 4420 6d75     ====%s Stack Dum
+ d058b18:	2070 3d3d 3d3d 3d3d 3d3d 3d3d 000a 7543     p ==========..Cu
+ d058b28:	7272 6e65 2074 7453 6361 206b 6f50 6e69     rrent Stack Poin
+ d058b38:	6574 2072 203d 7830 3025 7838 202c 6e61     ter = 0x%08x, an
+ d058b48:	2064 7564 706d 7320 6174 6b63 6420 7065     d dump stack dep
+ d058b58:	6874 3d20 2520 0d75 000a 0a0d 305b 2578     th = %u.....[0x%
+ d058b68:	3830 5d78 0020 3d0a 3d3d 3d3d 3d3d 3d3d     08x] ..=========
+ d058b78:	203d 7243 7361 2068 7544 706d 3d20 3d3d     = Crash Dump ===
+ d058b88:	3d3d 3d3d 3d3d 0a3d 3d00 3d3d 3d3d 3d3d     =======..=======
+ d058b98:	3d3d 203d 6552 6967 7473 7265 4420 6d75     === Register Dum
+ d058ba8:	2070 3d3d 3d3d 3d3d 3d3d 3d3d 000a 205b     p ==========..[ 
+ d058bb8:	4c20 5d52 3020 2578 3830 0a78 5b00 2020      LR] 0x%08x..[  
+ d058bc8:	4350 205d 7830 3025 7838 000a 785b 5350     PC] 0x%08x..[xPS
+ d058bd8:	5d52 3020 2578 3830 0a78 5b00 5845 5243     R] 0x%08x..[EXCR
+ d058be8:	205d 7830 3025 7838 000a 205b 7325 205d     ] 0x%08x..[ %s] 
+ d058bf8:	7830 3025 7838 000a 3152 0032 3d3d 3d3d     0x%08x..R12.====
+ d058c08:	3d3d 3d3d 3d3d 5320 6174 6b63 5420 6172     ====== Stack Tra
+ d058c18:	6563 3d20 3d3d 3d3d 3d3d 3d3d 0a3d 3d00     ce ==========..=
+ d058c28:	3d3d 3d3d 3d3d 3d3d 203d 6e45 2064 666f     ========= End of
+ d058c38:	5320 6174 6b63 5420 6172 6563 3d20 3d3d      Stack Trace ===
+ d058c48:	3d3d 3d3d 3d3d 0a3d 3d00 3d3d 3d3d 3d3d     =======..=======
+ d058c58:	3d3d 203d 6e45 2064 666f 4320 6172 6873     === End of Crash
+ d058c68:	4420 6d75 2070 3d3d 3d3d 3d3d 3d3d 3d3d      Dump ==========
+ d058c78:	000a 0a0d 0a0d 5200 0034 3552 5200 0036     .......R4.R5.R6.
+ d058c88:	3752 5200 0038 3952 5200 3031 5200 3131     R7.R8.R9.R10.R11
+ d058c98:	5200 0030 3152 5200 0032 3352 0000 0000     .R0.R1.R2.R3....
 
-0d058ca4 <register_string>:
- d058ca4:	0000 0000 8c7d 0d05 8c80 0d05 8c83 0d05     ....}...........
- d058cb4:	8c86 0d05 8c89 0d05 8c8c 0d05 8c8f 0d05     ................
- d058cc4:	8c93 0d05 8c97 0d05 8c9a 0d05 8c9d 0d05     ................
- d058cd4:	8ca0 0d05 8bfe 0d05 7845 6563 7470 6f69     ........Exceptio
- d058ce4:	206e 6163 6775 7468 6f20 206e 3025 7838     n caught on %08x
- d058cf4:	000a 6148 6472 6620 7561 746c 6920 2073     ..Hard fault is 
- d058d04:	6163 7375 6465 6220 2079 6166 6c69 6465     caused by failed
- d058d14:	7620 6365 6f74 2072 6566 6374 0068 4648      vector fetch.HF
- d058d24:	5253 203a 305b 2578 3830 5d78 2d20 203e     SR: [0x%08x] -> 
- d058d34:	7325 000a 6553 7563 6972 7974 6620 7561     %s..Security fau
- d058d44:	746c 6920 2073 6163 7375 6465 6220 2079     lt is caused by 
- d058d54:	6e49 6176 696c 2064 6e65 7274 2079 6f70     Invalid entry po
- d058d64:	6e69 0074 4653 5253 203a 305b 2578 3830     int.SFSR: [0x%08
- d058d74:	5d78 2d20 203e 7325 000a 6553 7563 6972     x] -> %s..Securi
- d058d84:	7974 6620 7561 746c 6920 2073 6163 7375     ty fault is caus
- d058d94:	6465 6220 2079 6e49 6176 696c 2064 6e69     ed by Invalid in
- d058da4:	6574 7267 7469 2079 6973 6e67 7461 7275     tegrity signatur
- d058db4:	0065 6553 7563 6972 7974 6620 7561 746c     e.Security fault
- d058dc4:	6920 2073 6163 7375 6465 6220 2079 6e49      is caused by In
- d058dd4:	6176 696c 2064 7865 6563 7470 6f69 206e     valid exception 
- d058de4:	6572 7574 6e72 5300 6365 7275 7469 2079     return.Security 
- d058df4:	6166 6c75 2074 7369 6320 7561 6573 2064     fault is caused 
- d058e04:	7962 4120 7474 6972 7562 6974 6e6f 7520     by Attribution u
- d058e14:	696e 2074 6976 6c6f 7461 6f69 006e 6553     nit violation.Se
- d058e24:	7563 6972 7974 6620 7561 746c 6920 2073     curity fault is 
- d058e34:	6163 7375 6465 6220 2079 6e49 6176 696c     caused by Invali
- d058e44:	2064 7274 6e61 6973 6974 6e6f 5300 6365     d transition.Sec
- d058e54:	7275 7469 2079 6166 6c75 2074 7369 6320     urity fault is c
- d058e64:	7561 6573 2064 7962 4c20 7a61 2079 7473     aused by Lazy st
- d058e74:	7461 2065 7270 7365 7265 6176 6974 6e6f     ate preservation
- d058e84:	6520 7272 726f 5300 6365 7275 7469 2079      error.Security 
- d058e94:	6166 6c75 2074 7369 6320 7561 6573 2064     fault is caused 
- d058ea4:	7962 4c20 7a61 2079 7473 7461 2065 7265     by Lazy state er
- d058eb4:	6f72 0072 6854 2065 6573 7563 6972 7974     ror.The security
- d058ec4:	6620 7561 746c 6f20 6363 7275 6572 2064      fault occurred 
- d058ed4:	6461 7264 7365 2073 7369 5300 4146 3a52     address is.SFAR:
- d058ee4:	5b20 7830 3025 7838 205d 3e2d 2520 0a73      [0x%08x] -> %s.
- d058ef4:	4d00 6d65 726f 2079 616d 616e 6567 656d     .Memory manageme
- d058f04:	746e 6620 7561 746c 6920 2073 6163 7375     nt fault is caus
- d058f14:	6465 6220 2079 6e69 7473 7572 7463 6f69     ed by instructio
- d058f24:	206e 6361 6563 7373 7620 6f69 616c 6974     n access violati
- d058f34:	6e6f 4d00 464d 5253 203a 305b 2578 3830     on.MMFSR: [0x%08
- d058f44:	5d78 2d20 203e 7325 000a 654d 6f6d 7972     x] -> %s..Memory
- d058f54:	6d20 6e61 6761 6d65 6e65 2074 6166 6c75      management faul
- d058f64:	2074 7369 6320 7561 6573 2064 7962 6420     t is caused by d
- d058f74:	7461 2061 6361 6563 7373 7620 6f69 616c     ata access viola
- d058f84:	6974 6e6f 4d00 6d65 726f 2079 616d 616e     tion.Memory mana
- d058f94:	6567 656d 746e 6620 7561 746c 6920 2073     gement fault is 
- d058fa4:	6163 7375 6465 6220 2079 6e75 7473 6361     caused by unstac
- d058fb4:	696b 676e 6520 7272 726f 4d00 6d65 726f     king error.Memor
- d058fc4:	2079 616d 616e 6567 656d 746e 6620 7561     y management fau
- d058fd4:	746c 6920 2073 6163 7375 6465 6220 2079     lt is caused by 
- d058fe4:	7473 6361 696b 676e 6520 7272 726f 4d00     stacking error.M
- d058ff4:	6d65 726f 2079 616d 616e 6567 656d 746e     emory management
- d059004:	6620 7561 746c 6920 2073 6163 7375 6465      fault is caused
- d059014:	6220 2079 6c66 616f 6974 676e 702d 696f      by floating-poi
- d059024:	746e 6c20 7a61 2079 7473 7461 2065 7270     nt lazy state pr
- d059034:	7365 7265 6176 6974 6e6f 5400 6568 6d20     eservation.The m
- d059044:	6d65 726f 2079 616d 616e 6567 656d 746e     emory management
- d059054:	6620 7561 746c 6f20 6363 7275 6572 2064      fault occurred 
- d059064:	6461 7264 7365 2073 7369 4d00 414d 3a52     address is.MMAR:
- d059074:	5b20 7830 3025 7838 205d 3e2d 2520 0a73      [0x%08x] -> %s.
- d059084:	4200 7375 6620 7561 746c 6920 2073 6163     .Bus fault is ca
- d059094:	7375 6465 6220 2079 6e69 7473 7572 7463     used by instruct
- d0590a4:	6f69 206e 6361 6563 7373 7620 6f69 616c     ion access viola
- d0590b4:	6974 6e6f 4200 5346 3a52 5b20 7830 3025     tion.BFSR: [0x%0
- d0590c4:	7838 205d 3e2d 2520 0a73 4200 7375 6620     8x] -> %s..Bus f
- d0590d4:	7561 746c 6920 2073 6163 7375 6465 6220     ault is caused b
- d0590e4:	2079 7270 6365 7369 2065 6164 6174 6120     y precise data a
- d0590f4:	6363 7365 2073 6976 6c6f 7461 6f69 006e     ccess violation.
- d059104:	7542 2073 6166 6c75 2074 7369 6320 7561     Bus fault is cau
- d059114:	6573 2064 7962 6920 706d 6572 6963 6573     sed by imprecise
- d059124:	6420 7461 2061 6361 6563 7373 7620 6f69      data access vio
- d059134:	616c 6974 6e6f 4200 7375 6620 7561 746c     lation.Bus fault
- d059144:	6920 2073 6163 7375 6465 6220 2079 6e75      is caused by un
- d059154:	7473 6361 696b 676e 6520 7272 726f 4200     stacking error.B
- d059164:	7375 6620 7561 746c 6920 2073 6163 7375     us fault is caus
- d059174:	6465 6220 2079 7473 6361 696b 676e 6520     ed by stacking e
- d059184:	7272 726f 4200 7375 6620 7561 746c 6920     rror.Bus fault i
- d059194:	2073 6163 7375 6465 6220 2079 6c66 616f     s caused by floa
- d0591a4:	6974 676e 702d 696f 746e 6c20 7a61 2079     ting-point lazy 
- d0591b4:	7473 7461 2065 7270 7365 7265 6176 6974     state preservati
- d0591c4:	6e6f 5400 6568 6220 7375 6620 7561 746c     on.The bus fault
- d0591d4:	6f20 6363 7275 6572 2064 6461 7264 7365      occurred addres
- d0591e4:	2073 7369 4200 4146 3a52 5b20 7830 3025     s is.BFAR: [0x%0
- d0591f4:	7838 205d 3e2d 2520 0a73 5500 6173 6567     8x] -> %s..Usage
- d059204:	6620 7561 746c 6920 2073 6163 7375 6465      fault is caused
- d059214:	6220 2079 7461 6574 706d 7374 7420 206f      by attempts to 
- d059224:	7865 6365 7475 2065 6e61 7520 646e 6665     execute an undef
- d059234:	6e69 6465 6920 736e 7274 6375 6974 6e6f     ined instruction
- d059244:	5500 5346 3a52 5b20 7830 3025 7838 205d     .UFSR: [0x%08x] 
- d059254:	3e2d 2520 0a73 5500 6173 6567 6620 7561     -> %s..Usage fau
- d059264:	746c 6920 2073 6163 7375 6465 6220 2079     lt is caused by 
- d059274:	7461 6574 706d 7374 7420 206f 7773 7469     attempts to swit
- d059284:	6863 7420 206f 6e61 6920 766e 6c61 6469     ch to an invalid
- d059294:	7320 6174 6574 2820 2e65 2e67 202c 5241      state (e.g., AR
- d0592a4:	294d 5500 6173 6567 6620 7561 746c 6920     M).Usage fault i
- d0592b4:	2073 6163 7375 6465 6220 2079 7461 6574     s caused by atte
- d0592c4:	706d 7374 7420 206f 6f64 6120 206e 7865     mpts to do an ex
- d0592d4:	6563 7470 6f69 206e 6977 6874 6120 6220     ception with a b
- d0592e4:	6461 7620 6c61 6575 6920 206e 6874 2065     ad value in the 
- d0592f4:	5845 5f43 4552 5554 4e52 6e20 6d75 6562     EXC_RETURN numbe
- d059304:	0072 7355 6761 2065 6166 6c75 2074 7369     r.Usage fault is
- d059314:	6320 7561 6573 2064 7962 6120 7474 6d65      caused by attem
- d059324:	7470 2073 6f74 6520 6578 7563 6574 6120     pts to execute a
- d059334:	6320 706f 6f72 6563 7373 726f 6920 736e      coprocessor ins
- d059344:	7274 6375 6974 6e6f 5500 6173 6567 6620     truction.Usage f
- d059354:	7561 746c 6920 2073 6163 7375 6465 6220     ault is caused b
- d059364:	2079 6e69 6964 6163 6574 2073 6874 7461     y indicates that
- d059374:	6120 7320 6174 6b63 6f20 6576 6672 6f6c      a stack overflo
- d059384:	2077 6828 7261 7764 7261 2065 6863 6365     w (hardware chec
- d059394:	296b 6820 7361 7420 6b61 6e65 7020 616c     k) has taken pla
- d0593a4:	6563 5500 6173 6567 6620 7561 746c 6920     ce.Usage fault i
- d0593b4:	2073 6163 7375 6465 6220 2079 6e69 6964     s caused by indi
- d0593c4:	6163 6574 2073 6874 7461 6120 206e 6e75     cates that an un
- d0593d4:	6c61 6769 656e 2064 6361 6563 7373 6620     aligned access f
- d0593e4:	7561 746c 6820 7361 7420 6b61 6e65 7020     ault has taken p
- d0593f4:	616c 6563 5500 6173 6567 6620 7561 746c     lace.Usage fault
- d059404:	6920 2073 6163 7375 6465 6220 2079 6e49      is caused by In
- d059414:	6964 6163 6574 2073 2061 6964 6976 6564     dicates a divide
- d059424:	6220 2079 657a 6f72 6820 7361 7420 6b61      by zero has tak
- d059434:	6e65 7020 616c 6563 2820 6163 206e 6562     en place (can be
- d059444:	7320 7465 6f20 6c6e 2079 6669 4420 5649      set only if DIV
- d059454:	305f 545f 5052 6920 2073 6573 2974 4400     _0_TRP is set).D
- d059464:	6265 6775 6620 7561 746c 6920 2073 6163     ebug fault is ca
- d059474:	7375 6465 6220 2079 6168 746c 7220 7165     used by halt req
- d059484:	6575 7473 6465 6920 206e 564e 4349 4400     uested in NVIC.D
- d059494:	5346 3a52 5b20 7830 3025 7838 205d 3e2d     FSR: [0x%08x] ->
- d0594a4:	2520 0a73 4400 6265 6775 6620 7561 746c      %s..Debug fault
- d0594b4:	6920 2073 6163 7375 6465 6220 2079 4b42      is caused by BK
- d0594c4:	5450 6920 736e 7274 6375 6974 6e6f 6520     PT instruction e
- d0594d4:	6578 7563 6574 0064 6544 7562 2067 6166     xecuted.Debug fa
- d0594e4:	6c75 2074 7369 6320 7561 6573 2064 7962     ult is caused by
- d0594f4:	4420 5457 6d20 7461 6863 6f20 6363 7275      DWT match occur
- d059504:	6572 0064 6544 7562 2067 6166 6c75 2074     red.Debug fault 
- d059514:	7369 6320 7561 6573 2064 7962 5620 6365     is caused by Vec
- d059524:	6f74 2072 6566 6374 2068 636f 7563 7272     tor fetch occurr
- d059534:	6465 4400 6265 6775 6620 7561 746c 6920     ed.Debug fault i
- d059544:	2073 6163 7375 6465 6220 2079 4445 4742     s caused by EDBG
- d059554:	5152 7320 6769 616e 206c 7361 6573 7472     RQ signal assert
- d059564:	6465 5000 656c 7361 2065 7270 676f 6172     ed.Please progra
- d059574:	206d 6863 7069 6e69 6f66 6920 206e 544f     m chipinfo in OT
- d059584:	2050 0a21 4300 4948 4950 464e 004f 544f     P !..CHIPINFO.OT
- d059594:	2050 6863 7069 6e69 6f66 6920 2073 6e69     P chipinfo is in
- d0595a4:	6176 696c 2c64 7020 656c 7361 2065 7270     valid, please pr
- d0595b4:	676f 6172 206d 0a21 4900 766e 6c61 6469     ogram !..Invalid
- d0595c4:	4220 2044 756e 626d 7265 0a21 4d00 4d43      BD number!..MCM
- d0595d4:	6d20 6d65 726f 2079 6e69 6f66 6920 766e      memory info inv
- d0595e4:	6c61 6469 2121 2021 6442 754e 3a6d 2520     alid!!! BdNum: %
- d0595f4:	2075 0a0d 0000                              u ....
+0d058ca8 <register_string>:
+ d058ca8:	0000 0000 8c7f 0d05 8c82 0d05 8c85 0d05     ................
+ d058cb8:	8c88 0d05 8c8b 0d05 8c8e 0d05 8c91 0d05     ................
+ d058cc8:	8c95 0d05 8c99 0d05 8c9c 0d05 8c9f 0d05     ................
+ d058cd8:	8ca2 0d05 8c00 0d05 7845 6563 7470 6f69     ........Exceptio
+ d058ce8:	206e 6163 6775 7468 6f20 206e 3025 7838     n caught on %08x
+ d058cf8:	000a 6148 6472 6620 7561 746c 6920 2073     ..Hard fault is 
+ d058d08:	6163 7375 6465 6220 2079 6166 6c69 6465     caused by failed
+ d058d18:	7620 6365 6f74 2072 6566 6374 0068 4648      vector fetch.HF
+ d058d28:	5253 203a 305b 2578 3830 5d78 2d20 203e     SR: [0x%08x] -> 
+ d058d38:	7325 000a 6553 7563 6972 7974 6620 7561     %s..Security fau
+ d058d48:	746c 6920 2073 6163 7375 6465 6220 2079     lt is caused by 
+ d058d58:	6e49 6176 696c 2064 6e65 7274 2079 6f70     Invalid entry po
+ d058d68:	6e69 0074 4653 5253 203a 305b 2578 3830     int.SFSR: [0x%08
+ d058d78:	5d78 2d20 203e 7325 000a 6553 7563 6972     x] -> %s..Securi
+ d058d88:	7974 6620 7561 746c 6920 2073 6163 7375     ty fault is caus
+ d058d98:	6465 6220 2079 6e49 6176 696c 2064 6e69     ed by Invalid in
+ d058da8:	6574 7267 7469 2079 6973 6e67 7461 7275     tegrity signatur
+ d058db8:	0065 6553 7563 6972 7974 6620 7561 746c     e.Security fault
+ d058dc8:	6920 2073 6163 7375 6465 6220 2079 6e49      is caused by In
+ d058dd8:	6176 696c 2064 7865 6563 7470 6f69 206e     valid exception 
+ d058de8:	6572 7574 6e72 5300 6365 7275 7469 2079     return.Security 
+ d058df8:	6166 6c75 2074 7369 6320 7561 6573 2064     fault is caused 
+ d058e08:	7962 4120 7474 6972 7562 6974 6e6f 7520     by Attribution u
+ d058e18:	696e 2074 6976 6c6f 7461 6f69 006e 6553     nit violation.Se
+ d058e28:	7563 6972 7974 6620 7561 746c 6920 2073     curity fault is 
+ d058e38:	6163 7375 6465 6220 2079 6e49 6176 696c     caused by Invali
+ d058e48:	2064 7274 6e61 6973 6974 6e6f 5300 6365     d transition.Sec
+ d058e58:	7275 7469 2079 6166 6c75 2074 7369 6320     urity fault is c
+ d058e68:	7561 6573 2064 7962 4c20 7a61 2079 7473     aused by Lazy st
+ d058e78:	7461 2065 7270 7365 7265 6176 6974 6e6f     ate preservation
+ d058e88:	6520 7272 726f 5300 6365 7275 7469 2079      error.Security 
+ d058e98:	6166 6c75 2074 7369 6320 7561 6573 2064     fault is caused 
+ d058ea8:	7962 4c20 7a61 2079 7473 7461 2065 7265     by Lazy state er
+ d058eb8:	6f72 0072 6854 2065 6573 7563 6972 7974     ror.The security
+ d058ec8:	6620 7561 746c 6f20 6363 7275 6572 2064      fault occurred 
+ d058ed8:	6461 7264 7365 2073 7369 5300 4146 3a52     address is.SFAR:
+ d058ee8:	5b20 7830 3025 7838 205d 3e2d 2520 0a73      [0x%08x] -> %s.
+ d058ef8:	4d00 6d65 726f 2079 616d 616e 6567 656d     .Memory manageme
+ d058f08:	746e 6620 7561 746c 6920 2073 6163 7375     nt fault is caus
+ d058f18:	6465 6220 2079 6e69 7473 7572 7463 6f69     ed by instructio
+ d058f28:	206e 6361 6563 7373 7620 6f69 616c 6974     n access violati
+ d058f38:	6e6f 4d00 464d 5253 203a 305b 2578 3830     on.MMFSR: [0x%08
+ d058f48:	5d78 2d20 203e 7325 000a 654d 6f6d 7972     x] -> %s..Memory
+ d058f58:	6d20 6e61 6761 6d65 6e65 2074 6166 6c75      management faul
+ d058f68:	2074 7369 6320 7561 6573 2064 7962 6420     t is caused by d
+ d058f78:	7461 2061 6361 6563 7373 7620 6f69 616c     ata access viola
+ d058f88:	6974 6e6f 4d00 6d65 726f 2079 616d 616e     tion.Memory mana
+ d058f98:	6567 656d 746e 6620 7561 746c 6920 2073     gement fault is 
+ d058fa8:	6163 7375 6465 6220 2079 6e75 7473 6361     caused by unstac
+ d058fb8:	696b 676e 6520 7272 726f 4d00 6d65 726f     king error.Memor
+ d058fc8:	2079 616d 616e 6567 656d 746e 6620 7561     y management fau
+ d058fd8:	746c 6920 2073 6163 7375 6465 6220 2079     lt is caused by 
+ d058fe8:	7473 6361 696b 676e 6520 7272 726f 4d00     stacking error.M
+ d058ff8:	6d65 726f 2079 616d 616e 6567 656d 746e     emory management
+ d059008:	6620 7561 746c 6920 2073 6163 7375 6465      fault is caused
+ d059018:	6220 2079 6c66 616f 6974 676e 702d 696f      by floating-poi
+ d059028:	746e 6c20 7a61 2079 7473 7461 2065 7270     nt lazy state pr
+ d059038:	7365 7265 6176 6974 6e6f 5400 6568 6d20     eservation.The m
+ d059048:	6d65 726f 2079 616d 616e 6567 656d 746e     emory management
+ d059058:	6620 7561 746c 6f20 6363 7275 6572 2064      fault occurred 
+ d059068:	6461 7264 7365 2073 7369 4d00 414d 3a52     address is.MMAR:
+ d059078:	5b20 7830 3025 7838 205d 3e2d 2520 0a73      [0x%08x] -> %s.
+ d059088:	4200 7375 6620 7561 746c 6920 2073 6163     .Bus fault is ca
+ d059098:	7375 6465 6220 2079 6e69 7473 7572 7463     used by instruct
+ d0590a8:	6f69 206e 6361 6563 7373 7620 6f69 616c     ion access viola
+ d0590b8:	6974 6e6f 4200 5346 3a52 5b20 7830 3025     tion.BFSR: [0x%0
+ d0590c8:	7838 205d 3e2d 2520 0a73 4200 7375 6620     8x] -> %s..Bus f
+ d0590d8:	7561 746c 6920 2073 6163 7375 6465 6220     ault is caused b
+ d0590e8:	2079 7270 6365 7369 2065 6164 6174 6120     y precise data a
+ d0590f8:	6363 7365 2073 6976 6c6f 7461 6f69 006e     ccess violation.
+ d059108:	7542 2073 6166 6c75 2074 7369 6320 7561     Bus fault is cau
+ d059118:	6573 2064 7962 6920 706d 6572 6963 6573     sed by imprecise
+ d059128:	6420 7461 2061 6361 6563 7373 7620 6f69      data access vio
+ d059138:	616c 6974 6e6f 4200 7375 6620 7561 746c     lation.Bus fault
+ d059148:	6920 2073 6163 7375 6465 6220 2079 6e75      is caused by un
+ d059158:	7473 6361 696b 676e 6520 7272 726f 4200     stacking error.B
+ d059168:	7375 6620 7561 746c 6920 2073 6163 7375     us fault is caus
+ d059178:	6465 6220 2079 7473 6361 696b 676e 6520     ed by stacking e
+ d059188:	7272 726f 4200 7375 6620 7561 746c 6920     rror.Bus fault i
+ d059198:	2073 6163 7375 6465 6220 2079 6c66 616f     s caused by floa
+ d0591a8:	6974 676e 702d 696f 746e 6c20 7a61 2079     ting-point lazy 
+ d0591b8:	7473 7461 2065 7270 7365 7265 6176 6974     state preservati
+ d0591c8:	6e6f 5400 6568 6220 7375 6620 7561 746c     on.The bus fault
+ d0591d8:	6f20 6363 7275 6572 2064 6461 7264 7365      occurred addres
+ d0591e8:	2073 7369 4200 4146 3a52 5b20 7830 3025     s is.BFAR: [0x%0
+ d0591f8:	7838 205d 3e2d 2520 0a73 5500 6173 6567     8x] -> %s..Usage
+ d059208:	6620 7561 746c 6920 2073 6163 7375 6465      fault is caused
+ d059218:	6220 2079 7461 6574 706d 7374 7420 206f      by attempts to 
+ d059228:	7865 6365 7475 2065 6e61 7520 646e 6665     execute an undef
+ d059238:	6e69 6465 6920 736e 7274 6375 6974 6e6f     ined instruction
+ d059248:	5500 5346 3a52 5b20 7830 3025 7838 205d     .UFSR: [0x%08x] 
+ d059258:	3e2d 2520 0a73 5500 6173 6567 6620 7561     -> %s..Usage fau
+ d059268:	746c 6920 2073 6163 7375 6465 6220 2079     lt is caused by 
+ d059278:	7461 6574 706d 7374 7420 206f 7773 7469     attempts to swit
+ d059288:	6863 7420 206f 6e61 6920 766e 6c61 6469     ch to an invalid
+ d059298:	7320 6174 6574 2820 2e65 2e67 202c 5241      state (e.g., AR
+ d0592a8:	294d 5500 6173 6567 6620 7561 746c 6920     M).Usage fault i
+ d0592b8:	2073 6163 7375 6465 6220 2079 7461 6574     s caused by atte
+ d0592c8:	706d 7374 7420 206f 6f64 6120 206e 7865     mpts to do an ex
+ d0592d8:	6563 7470 6f69 206e 6977 6874 6120 6220     ception with a b
+ d0592e8:	6461 7620 6c61 6575 6920 206e 6874 2065     ad value in the 
+ d0592f8:	5845 5f43 4552 5554 4e52 6e20 6d75 6562     EXC_RETURN numbe
+ d059308:	0072 7355 6761 2065 6166 6c75 2074 7369     r.Usage fault is
+ d059318:	6320 7561 6573 2064 7962 6120 7474 6d65      caused by attem
+ d059328:	7470 2073 6f74 6520 6578 7563 6574 6120     pts to execute a
+ d059338:	6320 706f 6f72 6563 7373 726f 6920 736e      coprocessor ins
+ d059348:	7274 6375 6974 6e6f 5500 6173 6567 6620     truction.Usage f
+ d059358:	7561 746c 6920 2073 6163 7375 6465 6220     ault is caused b
+ d059368:	2079 6e69 6964 6163 6574 2073 6874 7461     y indicates that
+ d059378:	6120 7320 6174 6b63 6f20 6576 6672 6f6c      a stack overflo
+ d059388:	2077 6828 7261 7764 7261 2065 6863 6365     w (hardware chec
+ d059398:	296b 6820 7361 7420 6b61 6e65 7020 616c     k) has taken pla
+ d0593a8:	6563 5500 6173 6567 6620 7561 746c 6920     ce.Usage fault i
+ d0593b8:	2073 6163 7375 6465 6220 2079 6e69 6964     s caused by indi
+ d0593c8:	6163 6574 2073 6874 7461 6120 206e 6e75     cates that an un
+ d0593d8:	6c61 6769 656e 2064 6361 6563 7373 6620     aligned access f
+ d0593e8:	7561 746c 6820 7361 7420 6b61 6e65 7020     ault has taken p
+ d0593f8:	616c 6563 5500 6173 6567 6620 7561 746c     lace.Usage fault
+ d059408:	6920 2073 6163 7375 6465 6220 2079 6e49      is caused by In
+ d059418:	6964 6163 6574 2073 2061 6964 6976 6564     dicates a divide
+ d059428:	6220 2079 657a 6f72 6820 7361 7420 6b61      by zero has tak
+ d059438:	6e65 7020 616c 6563 2820 6163 206e 6562     en place (can be
+ d059448:	7320 7465 6f20 6c6e 2079 6669 4420 5649      set only if DIV
+ d059458:	305f 545f 5052 6920 2073 6573 2974 4400     _0_TRP is set).D
+ d059468:	6265 6775 6620 7561 746c 6920 2073 6163     ebug fault is ca
+ d059478:	7375 6465 6220 2079 6168 746c 7220 7165     used by halt req
+ d059488:	6575 7473 6465 6920 206e 564e 4349 4400     uested in NVIC.D
+ d059498:	5346 3a52 5b20 7830 3025 7838 205d 3e2d     FSR: [0x%08x] ->
+ d0594a8:	2520 0a73 4400 6265 6775 6620 7561 746c      %s..Debug fault
+ d0594b8:	6920 2073 6163 7375 6465 6220 2079 4b42      is caused by BK
+ d0594c8:	5450 6920 736e 7274 6375 6974 6e6f 6520     PT instruction e
+ d0594d8:	6578 7563 6574 0064 6544 7562 2067 6166     xecuted.Debug fa
+ d0594e8:	6c75 2074 7369 6320 7561 6573 2064 7962     ult is caused by
+ d0594f8:	4420 5457 6d20 7461 6863 6f20 6363 7275      DWT match occur
+ d059508:	6572 0064 6544 7562 2067 6166 6c75 2074     red.Debug fault 
+ d059518:	7369 6320 7561 6573 2064 7962 5620 6365     is caused by Vec
+ d059528:	6f74 2072 6566 6374 2068 636f 7563 7272     tor fetch occurr
+ d059538:	6465 4400 6265 6775 6620 7561 746c 6920     ed.Debug fault i
+ d059548:	2073 6163 7375 6465 6220 2079 4445 4742     s caused by EDBG
+ d059558:	5152 7320 6769 616e 206c 7361 6573 7472     RQ signal assert
+ d059568:	6465 5000 656c 7361 2065 7270 676f 6172     ed.Please progra
+ d059578:	206d 6863 7069 6e69 6f66 6920 206e 544f     m chipinfo in OT
+ d059588:	2050 0a21 4300 4948 4950 464e 004f 544f     P !..CHIPINFO.OT
+ d059598:	2050 6863 7069 6e69 6f66 6920 2073 6e69     P chipinfo is in
+ d0595a8:	6176 696c 2c64 7020 656c 7361 2065 7270     valid, please pr
+ d0595b8:	676f 6172 206d 0a21 4900 766e 6c61 6469     ogram !..Invalid
+ d0595c8:	4220 2044 756e 626d 7265 0a21 4d00 4d43      BD number!..MCM
+ d0595d8:	6d20 6d65 726f 2079 6e69 6f66 6920 766e      memory info inv
+ d0595e8:	6c61 6469 2121 2021 6442 754e 3a6d 2520     alid!!! BdNum: %
+ d0595f8:	2075 0a0d 0000                              u ....
 
-0d0595fa <chipinfo>:
- d0595fa:	0600 03fe 014c 0129 0700 03ff 01ca 0141     ....L.).......A.
- d05960a:	0800 0400 014c 0129 0801 0401 014c 0129     ....L.).....L.).
- d05961a:	0900 0402 0292 0153 0901 0403 0292 0153     ......S.......S.
- d05962a:	0a00 0404 0252 0149 0a01 0405 0252 0149     ....R.I.....R.I.
- d05963a:	0b00 040e 018c 0129 0c00 040d 014c 0129     ......).....L.).
- d05964a:	0d00 040f 0292 0153 0e00 0410 0252 0149     ......S.....R.I.
- d05965a:	0f00 0411 0002 0153 1000 0412 0002 0149     ......S.......I.
- d05966a:	1100 0413 0002 0141 ffff ffff 0000 0000     ......A.........
- d05967a:	0042 6f4e 6120 6176 696c 6261 656c 6220     B.No avaliable b
- d05968a:	7469 6d20 7361 206b 6f66 6e75 2064 0d21     it mask found !.
- d05969a:	000a 4f52 504d 5441 4843 5000 4441 5020     ..ROMPATCH.PAD P
- d0596aa:	7325 255f 2064 7369 6320 6e6f 6966 7567     %s_%d is configu
- d0596ba:	6572 2064 6f74 4520 7478 6e65 6974 6e6f     red to Extention
- d0596ca:	6620 6e75 4963 3a44 7525 202e 0a0d 4500      funcID:%u. ...E
- d0596da:	616e 6c62 2065 5753 2044 5845 5254 5f41     nable SWD EXTRA_
- d0596ea:	7566 636e 6920 736e 6574 6461 6f20 2066     func instead of 
- d0596fa:	6564 6166 6c75 2074 7566 636e 0d2e 000a     default func....
- d05970a:	6552 7473 726f 2065 5753 2044 6564 6166     Restore SWD defa
- d05971a:	6c75 2074 7566 636e 0d2e 000a 3130 3332     ult func....0123
- d05972a:	3534 3736 3938 4241 4443 4645 6900 206f     456789ABCDEF.io 
- d05973a:	7264 7669 7265 7020 7261 6d61 7465 7265     driver parameter
- d05974a:	2073 7265 6f72 2172 6620 6c69 5f65 616e     s error! file_na
- d05975a:	656d 203a 7325 202c 696c 656e 203a 6425     me: %s, line: %d
- d05976a:	000a 2f2e 6f63 706d 6e6f 6e65 2f74 6f73     .../component/so
- d05977a:	2f63 6d61 6265 7361 616d 7472 6c2f 6269     c/amebasmart/lib
- d05978a:	632f 6968 6970 666e 2f6f 6d61 6265 5f61     /chipinfo/ameba_
- d05979a:	6f72 5f6d 6170 6374 2e68 0063 6f4e 7420     rom_patch.c.No t
- d0597aa:	6968 2073 7561 6874 745f 7079 2865 7525     his auth_type(%u
- d0597ba:	2029 6f66 2072 4853 3241 000a 7269 5b71     ) for SHA2..irq[
- d0597ca:	7825 205d 7270 6f69 6972 7974 2520 2075     %x] priority %u 
- d0597da:	6873 6c61 206c 3d3c 2520 0a64 7700 6972     shall <= %d..wri
- d0597ea:	6574 6520 7566 6573 3020 2578 2078 6f74     te efuse 0x%x to
- d0597fa:	3020 2578 0a78 6100 6c6c 4320 4352 6520      0x%x..all CRC e
- d05980a:	746e 7972 6920 2073 7375 6465 000a 544f     ntry is used..OT
- d05981a:	2050 6567 2074 7768 7320 6d65 2061 6166     P get hw sema fa
- d05982a:	6c69 000a 5041 4441 5020 7325 255f 2064     il..APAD P%s_%d 
- d05983a:	7369 6320 6e6f 6966 7567 6572 2064 6f74     is configured to
- d05984a:	6620 6e75 4963 2044 7525 0a20 5300 4457      funcID %u ..SWD
- d05985a:	5020 4441 5020 7325 255f 2064 7369 6320      PAD P%s_%d is c
- d05986a:	6e6f 6966 7567 6572 2064 6f74 6620 6e75     onfigured to fun
- d05987a:	4963 2044 7525 0a20 0000                    cID %u ...
+0d0595fe <chipinfo>:
+ d0595fe:	0600 03fe 014c 0129 0700 03ff 01ca 0141     ....L.).......A.
+ d05960e:	0800 0400 014c 0129 0801 0401 014c 0129     ....L.).....L.).
+ d05961e:	0900 0402 0292 0153 0901 0403 0292 0153     ......S.......S.
+ d05962e:	0a00 0404 0252 0149 0a01 0405 0252 0149     ....R.I.....R.I.
+ d05963e:	0b00 040e 018c 0129 0c00 040d 014c 0129     ......).....L.).
+ d05964e:	0d00 040f 0292 0153 0e00 0410 0252 0149     ......S.....R.I.
+ d05965e:	0f00 0411 0002 0153 1000 0412 0002 0149     ......S.......I.
+ d05966e:	1100 0413 0002 0141 ffff ffff 0000 0000     ......A.........
+ d05967e:	0042 6f4e 6120 6176 696c 6261 656c 6220     B.No avaliable b
+ d05968e:	7469 6d20 7361 206b 6f66 6e75 2064 0d21     it mask found !.
+ d05969e:	000a 4f52 504d 5441 4843 5000 4441 5020     ..ROMPATCH.PAD P
+ d0596ae:	7325 255f 2064 7369 6320 6e6f 6966 7567     %s_%d is configu
+ d0596be:	6572 2064 6f74 4520 7478 6e65 6974 6e6f     red to Extention
+ d0596ce:	6620 6e75 4963 3a44 7525 202e 0a0d 4500      funcID:%u. ...E
+ d0596de:	616e 6c62 2065 5753 2044 5845 5254 5f41     nable SWD EXTRA_
+ d0596ee:	7566 636e 6920 736e 6574 6461 6f20 2066     func instead of 
+ d0596fe:	6564 6166 6c75 2074 7566 636e 0d2e 000a     default func....
+ d05970e:	6552 7473 726f 2065 5753 2044 6564 6166     Restore SWD defa
+ d05971e:	6c75 2074 7566 636e 0d2e 000a 3130 3332     ult func....0123
+ d05972e:	3534 3736 3938 4241 4443 4645 6900 206f     456789ABCDEF.io 
+ d05973e:	7264 7669 7265 7020 7261 6d61 7465 7265     driver parameter
+ d05974e:	2073 7265 6f72 2172 6620 6c69 5f65 616e     s error! file_na
+ d05975e:	656d 203a 7325 202c 696c 656e 203a 6425     me: %s, line: %d
+ d05976e:	000a 2f2e 6f63 706d 6e6f 6e65 2f74 6f73     .../component/so
+ d05977e:	2f63 6d61 6265 7361 616d 7472 6c2f 6269     c/amebasmart/lib
+ d05978e:	632f 6968 6970 666e 2f6f 6d61 6265 5f61     /chipinfo/ameba_
+ d05979e:	6f72 5f6d 6170 6374 2e68 0063 6f4e 7420     rom_patch.c.No t
+ d0597ae:	6968 2073 7561 6874 745f 7079 2865 7525     his auth_type(%u
+ d0597be:	2029 6f66 2072 4853 3241 000a 7269 5b71     ) for SHA2..irq[
+ d0597ce:	7825 205d 7270 6f69 6972 7974 2520 2075     %x] priority %u 
+ d0597de:	6873 6c61 206c 3d3c 2520 0a64 7700 6972     shall <= %d..wri
+ d0597ee:	6574 6520 7566 6573 3020 2578 2078 6f74     te efuse 0x%x to
+ d0597fe:	3020 2578 0a78 6100 6c6c 4320 4352 6520      0x%x..all CRC e
+ d05980e:	746e 7972 6920 2073 7375 6465 000a 544f     ntry is used..OT
+ d05981e:	2050 6567 2074 7768 7320 6d65 2061 6166     P get hw sema fa
+ d05982e:	6c69 000a 5041 4441 5020 7325 255f 2064     il..APAD P%s_%d 
+ d05983e:	7369 6320 6e6f 6966 7567 6572 2064 6f74     is configured to
+ d05984e:	6620 6e75 4963 2044 7525 0a20 5300 4457      funcID %u ..SWD
+ d05985e:	5020 4441 5020 7325 255f 2064 7369 6320      PAD P%s_%d is c
+ d05986e:	6e6f 6966 7567 6572 2064 6f74 6620 6e75     onfigured to fun
+ d05987e:	4963 2044 7525 0a20 0000                    cID %u ...
 
-0d059884 <CSWTCH.165>:
- d059884:	0218 021c 000c                              ......
+0d059888 <CSWTCH.165>:
+ d059888:	0218 021c 000c                              ......
 
-0d05988a <CSWTCH.166>:
- d05988a:	020c 0210 0008                              ......
+0d05988e <CSWTCH.166>:
+ d05988e:	020c 0210 0008                              ......
 
-0d059890 <pinmux_func_table>:
- d059890:	0020 0008 0021 0004 0022 0010 0023 0020      ...!..."...#. .
- d0598a0:	0024 0080 0025 0040 0026 0100 0027 0200     $...%.@.&...'...
- d0598b0:	00ff 00ff                                   ....
+0d059894 <pinmux_func_table>:
+ d059894:	0020 0008 0021 0004 0022 0010 0023 0020      ...!..."...#. .
+ d0598a4:	0024 0080 0025 0040 0026 0100 0027 0200     $...%.@.&...'...
+ d0598b4:	00ff 00ff                                   ....
 
-0d0598b4 <_ctype_>:
- d0598b4:	2000 2020 2020 2020 2020 2828 2828 2028     .         ((((( 
- d0598c4:	2020 2020 2020 2020 2020 2020 2020 2020                     
- d0598d4:	8820 1010 1010 1010 1010 1010 1010 1010      ...............
- d0598e4:	0410 0404 0404 0404 0404 1004 1010 1010     ................
- d0598f4:	1010 4141 4141 4141 0101 0101 0101 0101     ..AAAAAA........
- d059904:	0101 0101 0101 0101 0101 0101 1010 1010     ................
- d059914:	1010 4242 4242 4242 0202 0202 0202 0202     ..BBBBBB........
- d059924:	0202 0202 0202 0202 0202 0202 1010 1010     ................
- d059934:	0020 0000 0000 0000 0000 0000 0000 0000      ...............
+0d0598b8 <_ctype_>:
+ d0598b8:	2000 2020 2020 2020 2020 2828 2828 2028     .         ((((( 
+ d0598c8:	2020 2020 2020 2020 2020 2020 2020 2020                     
+ d0598d8:	8820 1010 1010 1010 1010 1010 1010 1010      ...............
+ d0598e8:	0410 0404 0404 0404 0404 1004 1010 1010     ................
+ d0598f8:	1010 4141 4141 4141 0101 0101 0101 0101     ..AAAAAA........
+ d059908:	0101 0101 0101 0101 0101 0101 1010 1010     ................
+ d059918:	1010 4242 4242 4242 0202 0202 0202 0202     ..BBBBBB........
+ d059928:	0202 0202 0202 0202 0202 0202 1010 1010     ................
+ d059938:	0020 0000 0000 0000 0000 0000 0000 0000      ...............
 	...
 
-0d0599b8 <_global_impure_ptr>:
- d0599b8:	0234 6000 4e49 0046 6e69 0066 414e 004e     4..`INF.inf.NAN.
- d0599c8:	616e 006e 3130 3332 3534 3736 3938 6261     nan.0123456789ab
- d0599d8:	6463 6665                                    cdef.
+0d0599bc <_global_impure_ptr>:
+ d0599bc:	0234 6000 4e49 0046 6e69 0066 414e 004e     4..`INF.inf.NAN.
+ d0599cc:	616e 006e 3130 3332 3534 3736 3938 6261     nan.0123456789ab
+ d0599dc:	6463 6665                                    cdef.
 
-0d0599dd <blanks.1>:
- d0599dd:	2020 2020 2020 2020 2020 2020 2020 2020                     
+0d0599e1 <blanks.1>:
+ d0599e1:	2020 2020 2020 2020 2020 2020 2020 2020                     
 
-0d0599ed <zeroes.0>:
- d0599ed:	3030 3030 3030 3030 3030 3030 3030 3030     0000000000000000
- d0599fd:	202c 7566 636e 6974 6e6f 203a 6100 7373     , function: .ass
- d059a0d:	7265 6974 6e6f 2220 7325 2022 6166 6c69     ertion "%s" fail
- d059a1d:	6465 203a 6966 656c 2220 7325 2c22 6c20     ed: file "%s", l
- d059a2d:	6e69 2065 6425 7325 7325 000a 6e49 6966     ine %d%s%s..Infi
- d059a3d:	696e 7974 4e00 4e61 5200 4545 544e 6d20     nity.NaN.REENT m
- d059a4d:	6c61 6f6c 2063 7573 6363 6565 6564 0064     alloc succeeded.
- d059a5d:	682f 6d6f 2f65 656a 6b6e 6e69 2f73 6f77     /home/jenkins/wo
- d059a6d:	6b72 772f 726f 736b 6170 6563 722f 6473     rk/workspace/rsd
- d059a7d:	2d6b 6572 656c 7361 2d65 6c66 776f 622f     k-release-flow/b
- d059a8d:	6975 646c 622f 6975 646c 612d 6473 2d6b     uild/build-asdk-
- d059a9d:	3031 6e2d 7765 696c 2d62 3634 3332 6e2f     10-newlib-4623/n
- d059aad:	7765 696c 2d62 2e34 2f31 656e 6c77 6269     ewlib-4.1/newlib
- d059abd:	6c2f 6269 2f63 7473 6c64 6269 642f 6f74     /libc/stdlib/dto
- d059acd:	2e61 0063 6142 6c6c 636f 7320 6375 6563     a.c.Balloc succe
- d059add:	6465 6465 5000 534f 5849 2e00 2f00 6f68     eded.POSIX.../ho
- d059aed:	656d 6a2f 6e65 696b 736e 772f 726f 2f6b     me/jenkins/work/
- d059afd:	6f77 6b72 7073 6361 2f65 7372 6b64 722d     workspace/rsdk-r
- d059b0d:	6c65 6165 6573 662d 6f6c 2f77 7562 6c69     elease-flow/buil
- d059b1d:	2f64 7562 6c69 2d64 7361 6b64 312d 2d30     d/build-asdk-10-
- d059b2d:	656e 6c77 6269 342d 3236 2f33 656e 6c77     newlib-4623/newl
- d059b3d:	6269 342d 312e 6e2f 7765 696c 2f62 696c     ib-4.1/newlib/li
- d059b4d:	6362 732f 6474 696c 2f62 706d 6572 2e63     bc/stdlib/mprec.
- d059b5d:	0063                                         c..
+0d0599f1 <zeroes.0>:
+ d0599f1:	3030 3030 3030 3030 3030 3030 3030 3030     0000000000000000
+ d059a01:	202c 7566 636e 6974 6e6f 203a 6100 7373     , function: .ass
+ d059a11:	7265 6974 6e6f 2220 7325 2022 6166 6c69     ertion "%s" fail
+ d059a21:	6465 203a 6966 656c 2220 7325 2c22 6c20     ed: file "%s", l
+ d059a31:	6e69 2065 6425 7325 7325 000a 6e49 6966     ine %d%s%s..Infi
+ d059a41:	696e 7974 4e00 4e61 5200 4545 544e 6d20     nity.NaN.REENT m
+ d059a51:	6c61 6f6c 2063 7573 6363 6565 6564 0064     alloc succeeded.
+ d059a61:	682f 6d6f 2f65 656a 6b6e 6e69 2f73 6f77     /home/jenkins/wo
+ d059a71:	6b72 772f 726f 736b 6170 6563 722f 6473     rk/workspace/rsd
+ d059a81:	2d6b 6572 656c 7361 2d65 6c66 776f 622f     k-release-flow/b
+ d059a91:	6975 646c 622f 6975 646c 612d 6473 2d6b     uild/build-asdk-
+ d059aa1:	3031 6e2d 7765 696c 2d62 3634 3332 6e2f     10-newlib-4623/n
+ d059ab1:	7765 696c 2d62 2e34 2f31 656e 6c77 6269     ewlib-4.1/newlib
+ d059ac1:	6c2f 6269 2f63 7473 6c64 6269 642f 6f74     /libc/stdlib/dto
+ d059ad1:	2e61 0063 6142 6c6c 636f 7320 6375 6563     a.c.Balloc succe
+ d059ae1:	6465 6465 5000 534f 5849 2e00 2f00 6f68     eded.POSIX.../ho
+ d059af1:	656d 6a2f 6e65 696b 736e 772f 726f 2f6b     me/jenkins/work/
+ d059b01:	6f77 6b72 7073 6361 2f65 7372 6b64 722d     workspace/rsdk-r
+ d059b11:	6c65 6165 6573 662d 6f6c 2f77 7562 6c69     elease-flow/buil
+ d059b21:	2f64 7562 6c69 2d64 7361 6b64 312d 2d30     d/build-asdk-10-
+ d059b31:	656e 6c77 6269 342d 3236 2f33 656e 6c77     newlib-4623/newl
+ d059b41:	6269 342d 312e 6e2f 7765 696c 2f62 696c     ib-4.1/newlib/li
+ d059b51:	6362 732f 6474 696c 2f62 706d 6572 2e63     bc/stdlib/mprec.
+ d059b61:	0063 0000 0000                               c......
 
-0d059b60 <p05.0>:
- d059b60:	0005 0000 0019 0000 007d 0000 0000 0000     ........}.......
+0d059b68 <p05.0>:
+ d059b68:	0005 0000 0019 0000 007d 0000 0000 0000     ........}.......
 
-0d059b70 <__mprec_tens>:
- d059b70:	0000 0000 0000 3ff0 0000 0000 0000 4024     .......?......$@
- d059b80:	0000 0000 0000 4059 0000 0000 4000 408f     ......Y@.....@.@
- d059b90:	0000 0000 8800 40c3 0000 0000 6a00 40f8     .......@.....j.@
- d059ba0:	0000 0000 8480 412e 0000 0000 12d0 4163     .......A......cA
- d059bb0:	0000 0000 d784 4197 0000 0000 cd65 41cd     .......A....e..A
- d059bc0:	0000 2000 a05f 4202 0000 e800 4876 4237     ... _..B....vH7B
- d059bd0:	0000 a200 1a94 426d 0000 e540 309c 42a2     ......mB..@..0.B
- d059be0:	0000 1e90 bcc4 42d6 0000 2634 6bf5 430c     .......B..4&.k.C
- d059bf0:	8000 37e0 c379 4341 a000 85d8 3457 4376     ...7y.AC....W4vC
- d059c00:	c800 674e c16d 43ab 3d00 6091 58e4 43e1     ..Ngm..C.=.`.X.C
- d059c10:	8c40 78b5 af1d 4415 ef50 d6e2 1ae4 444b     @..x...DP.....KD
- d059c20:	d592 064d f0cf 4480 4af6 c7e1 2d02 44b5     ..M....D.J...-.D
- d059c30:	9db4 79d9 7843 44ea                         ...yCx.D
+0d059b78 <__mprec_tens>:
+ d059b78:	0000 0000 0000 3ff0 0000 0000 0000 4024     .......?......$@
+ d059b88:	0000 0000 0000 4059 0000 0000 4000 408f     ......Y@.....@.@
+ d059b98:	0000 0000 8800 40c3 0000 0000 6a00 40f8     .......@.....j.@
+ d059ba8:	0000 0000 8480 412e 0000 0000 12d0 4163     .......A......cA
+ d059bb8:	0000 0000 d784 4197 0000 0000 cd65 41cd     .......A....e..A
+ d059bc8:	0000 2000 a05f 4202 0000 e800 4876 4237     ... _..B....vH7B
+ d059bd8:	0000 a200 1a94 426d 0000 e540 309c 42a2     ......mB..@..0.B
+ d059be8:	0000 1e90 bcc4 42d6 0000 2634 6bf5 430c     .......B..4&.k.C
+ d059bf8:	8000 37e0 c379 4341 a000 85d8 3457 4376     ...7y.AC....W4vC
+ d059c08:	c800 674e c16d 43ab 3d00 6091 58e4 43e1     ..Ngm..C.=.`.X.C
+ d059c18:	8c40 78b5 af1d 4415 ef50 d6e2 1ae4 444b     @..x...DP.....KD
+ d059c28:	d592 064d f0cf 4480 4af6 c7e1 2d02 44b5     ..M....D.J...-.D
+ d059c38:	9db4 79d9 7843 44ea                         ...yCx.D
 
-0d059c38 <__mprec_tinytens>:
- d059c38:	89bc 97d8 d2b2 3c9c a733 d5a8 f623 3949     .......<3...#.I9
- d059c48:	a73d 44f4 0ffd 32a5 979d cf8c ba08 255b     =..D...2......[%
- d059c58:	6f43 64ac 0628 0ac8                         Co.d(...
+0d059c40 <__mprec_tinytens>:
+ d059c40:	89bc 97d8 d2b2 3c9c a733 d5a8 f623 3949     .......<3...#.I9
+ d059c50:	a73d 44f4 0ffd 32a5 979d cf8c ba08 255b     =..D...2......[%
+ d059c60:	6f43 64ac 0628 0ac8                         Co.d(...
 
-0d059c60 <__mprec_bigtens>:
- d059c60:	8000 37e0 c379 4341 6e17 b505 b8b5 4693     ...7y.AC.n.....F
- d059c70:	f9f5 e93f 4f03 4d38 1d32 f930 7748 5a82     ..?..O8M2.0.Hw.Z
- d059c80:	bf3c 7f73 4fdd 7515                         <.s..O.u
+0d059c68 <__mprec_bigtens>:
+ d059c68:	8000 37e0 c379 4341 6e17 b505 b8b5 4693     ...7y.AC.n.....F
+ d059c78:	f9f5 e93f 4f03 4d38 1d32 f930 7748 5a82     ..?..O8M2.0.Hw.Z
+ d059c88:	bf3c 7f73 4fdd 7515                         <.s..O.u
 
-0d059c88 <blanks.1>:
- d059c88:	2020 2020 2020 2020 2020 2020 2020 2020                     
+0d059c90 <blanks.1>:
+ d059c90:	2020 2020 2020 2020 2020 2020 2020 2020                     
 
-0d059c98 <zeroes.0>:
- d059c98:	3030 3030 3030 3030 3030 3030 3030 3030     0000000000000000
+0d059ca0 <zeroes.0>:
+ d059ca0:	3030 3030 3030 3030 3030 3030 3030 3030     0000000000000000
 
-0d059ca8 <blanks.1>:
- d059ca8:	2020 2020 2020 2020 2020 2020 2020 2020                     
+0d059cb0 <blanks.1>:
+ d059cb0:	2020 2020 2020 2020 2020 2020 2020 2020                     
 
-0d059cb8 <zeroes.0>:
- d059cb8:	3030 3030 3030 3030 3030 3030 3030 3030     0000000000000000
+0d059cc0 <zeroes.0>:
+ d059cc0:	3030 3030 3030 3030 3030 3030 3030 3030     0000000000000000
 
-0d059cc8 <shell_cmd_table>:
- d059cc8:	7c4d 0d04 063d 0d00 7c4f 0d04 0085 0d00     M|..=...O|......
- d059cd8:	7c52 0d04 01d1 0d00 7c55 0d04 0021 0d00     R|......U|..!...
- d059ce8:	7c5c 0d04 0285 0d00 80cc 0d04 0659 0d00     \|..........Y...
+0d059cd0 <shell_cmd_table>:
+ d059cd0:	7c4d 0d04 063d 0d00 7c4f 0d04 0085 0d00     M|..=...O|......
+ d059ce0:	7c52 0d04 01d1 0d00 7c55 0d04 0021 0d00     R|......U|..!...
+ d059cf0:	7c5c 0d04 0285 0d00 80cc 0d04 0659 0d00     \|..........Y...
 
-0d059cf8 <at_sys_common_items>:
- d059cf8:	80b5 0d04 0701 0d00 80bb 0d04 0ae1 0d00     ................
- d059d08:	80c1 0d04 0755 0d00 80c6 0d04 0775 0d00     ....U.......u...
- d059d18:	80cb 0d04 08d9 0d00 80d3 0d04 0a51 0d00     ............Q...
+0d059d00 <at_sys_common_items>:
+ d059d00:	80b5 0d04 0701 0d00 80bb 0d04 0ae1 0d00     ................
+ d059d10:	80c1 0d04 0755 0d00 80c6 0d04 0775 0d00     ....U.......u...
+ d059d20:	80cb 0d04 08d9 0d00 80d3 0d04 0a51 0d00     ............Q...
 
-0d059d28 <ipc_flashpg_table>:
- d059d28:	0001 0000 4021 2001 0000 0000 0000 0000     ....!@. ........
- d059d38:	0000 0000 0021 0000 0002 0000               ....!.......
+0d059d30 <ipc_flashpg_table>:
+ d059d30:	0001 0000 4021 2001 0000 0000 0000 0000     ....!@. ........
+ d059d40:	0000 0000 0021 0000 0002 0000               ....!.......
 
-0d059d44 <ipc_LPWHP_table>:
- d059d44:	0001 0000 28d9 0d00 0000 0000 0c8d 0d00     .....(..........
+0d059d4c <ipc_LPWHP_table>:
+ d059d4c:	0001 0000 28d9 0d00 0000 0000 0c8d 0d00     .....(..........
 	...
- d059d5c:	0001 0000                                   ....
+ d059d64:	0001 0000                                   ....
 
-0d059d60 <ipc_coex_api_dev_table>:
- d059d60:	0000 0000 b8f5 0d00 0000 0000 0c8d 0d00     ................
- d059d70:	0000 0000 0021 0000 0003 0000               ....!.......
+0d059d68 <ipc_coex_api_dev_table>:
+ d059d68:	0000 0000 b8f5 0d00 0000 0000 0c8d 0d00     ................
+ d059d78:	0000 0000 0021 0000 0003 0000               ....!.......
 
-0d059d7c <ipc_api_dev_table>:
- d059d7c:	0000 0000 d105 0d00 0000 0000 0c8d 0d00     ................
- d059d8c:	0000 0000 0021 0000 0001 0000               ....!.......
+0d059d84 <ipc_api_dev_table>:
+ d059d84:	0000 0000 d105 0d00 0000 0000 0c8d 0d00     ................
+ d059d94:	0000 0000 0021 0000 0001 0000               ....!.......
 
-0d059d98 <ipc_dev_event_table>:
- d059d98:	0000 0000 c8f9 0d00 0000 0000 0c8d 0d00     ................
- d059da8:	0000 0000 0021 0000 0000 0000               ....!.......
+0d059da0 <ipc_dev_event_table>:
+ d059da0:	0000 0000 c8f9 0d00 0000 0000 0c8d 0d00     ................
+ d059db0:	0000 0000 0021 0000 0000 0000               ....!.......
 
-0d059db4 <km4_application_git_rev>:
- d059db4:	6d6b 5f34 7061 6c70 6369 7461 6f69 5f6e     km4_application_
- d059dc4:	6576 5f72 3435 3437 3161 3331 3939 325f     ver_5474a11399_2
- d059dd4:	3230 2f36 3131 332f 2d30 3831 303a 3a30     026/11/30-18:00:
- d059de4:	3330                                         03.
+0d059dbc <km4_application_git_rev>:
+ d059dbc:	6d6b 5f34 7061 6c70 6369 7461 6f69 5f6e     km4_application_
+ d059dcc:	6576 5f72 3336 3062 3066 3839 6333 325f     ver_63b0f0983c_2
+ d059ddc:	3230 2f36 3231 302f 2d34 3631 323a 3a38     026/12/04-16:28:
+ d059dec:	3033                                         30.
 
-0d059de7 <lib_wifi_com_sec_git_rev>:
- d059de7:	696c 5f62 6977 6966 635f 6d6f 735f 6365     lib_wifi_com_sec
- d059df7:	765f 7265 355f 3734 6134 3131 3933 5f39     _ver_5474a11399_
- d059e07:	3032 3632 312f 2f31 3033 312d 3a38 3030     2026/11/30-18:00
- d059e17:	303a 0033                                   :03.
+0d059def <lib_wifi_com_sec_git_rev>:
+ d059def:	696c 5f62 6977 6966 635f 6d6f 735f 6365     lib_wifi_com_sec
+ d059dff:	765f 7265 365f 6233 6630 3930 3338 5f63     _ver_63b0f0983c_
+ d059e0f:	3032 3632 312f 2f32 3430 312d 3a36 3832     2026/12/04-16:28
+ d059e1f:	333a 0030                                   :30.
 
-0d059e1b <__git_ver_table_end__>:
+0d059e23 <__git_ver_table_end__>:
 	...
 
-0d059e1c <__frame_dummy_init_array_entry>:
- d059e1c:	153d 0d04                                   =...
+0d059e24 <__frame_dummy_init_array_entry>:
+ d059e24:	153d 0d04                                   =...
 
-0d059e20 <__do_global_dtors_aux_fini_array_entry>:
- d059e20:	1515 0d04                                   ....
+0d059e28 <__do_global_dtors_aux_fini_array_entry>:
+ d059e28:	1515 0d04                                   ....
 
-0d059e24 <__fini_array_end>:
+0d059e2c <__fini_array_end>:
 	...
 
 Disassembly of section .sram_image2.text.data:
@@ -117495,7 +117495,7 @@ Disassembly of section .sram_image2.text.data:
 200140c8:	2002      	movs	r0, #2
 200140ca:	f000 fafd 	bl	200146c8 <__rtk_log_write_nano_veneer>
 200140ce:	e7fe      	b.n	200140ce <io_assert_failed+0x16>
-200140d0:	0d059737 	.word	0x0d059737
+200140d0:	0d05973b 	.word	0x0d05973b
 200140d4:	0d047943 	.word	0x0d047943
 
 200140d8 <FLASH_UserMode_Exit>:
@@ -117767,7 +117767,7 @@ Disassembly of section .sram_image2.text.data:
 200143b8:	3301      	addmi	r3, #1
 200143ba:	f884 2060 	strbmi.w	r2, [r4, #96]	; 0x60
 200143be:	e7e5      	b.n	2001438c <FLASH_TxData+0xb0>
-200143c0:	0d05976c 	.word	0x0d05976c
+200143c0:	0d059770 	.word	0x0d059770
 200143c4:	2001c01c 	.word	0x2001c01c
 
 200143c8 <FLASH_SetStatus>:
@@ -117890,7 +117890,7 @@ Disassembly of section .sram_image2.text.data:
 20014504:	f895 005c 	ldrbne.w	r0, [r5, #92]	; 0x5c
 20014508:	e7ed      	b.n	200144e6 <FLASH_Erase+0x4e>
 2001450a:	bf00      	nop
-2001450c:	0d05976c 	.word	0x0d05976c
+2001450c:	0d059770 	.word	0x0d059770
 20014510:	2001c01c 	.word	0x2001c01c
 
 20014514 <FLASH_RxBasic>:
