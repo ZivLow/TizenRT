@@ -133,7 +133,7 @@ trble_result_e rtw_ble_combo_set_server_config(trble_server_init_config* init_se
 		return TRBLE_FAIL;
 	}
 
-	if (init_server != NULL || init_server->profile != NULL || init_server->profile_count != 0) {	/* There is valid profile*/
+	if (init_server != NULL && init_server->profile != NULL && init_server->profile_count != 0) {	/* There is valid profile*/
 		server_profile_count = init_server->profile_count;
 		for (int i = 0; i < init_server->profile_count; i++) {
 			if (init_server->profile[i].type == TRBLE_GATT_CHARACT) {
