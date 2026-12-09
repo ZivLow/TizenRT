@@ -406,14 +406,9 @@ trble_result_e rtw_ble_client_read_connected_info(trble_conn_handle conn_handle,
 	}
 
 	rtk_bt_le_conn_info_t conn_info;
+	rtk_bt_le_addr_t conn_addr;
 	bool is_bonded = false;
-	uint8_t bond_size = 0;
 	uint16_t mtu_size = 0;
-
-	if (RTK_BT_OK != rtk_bt_le_sm_get_bond_num(&bond_size)) {
-		BT_LOGE("Get bond number failed! \r\n");
-		return TRBLE_FAIL;
-	}
 
 	if (RTK_BT_OK != rtk_bt_le_gap_get_conn_info((uint8_t)conn_handle, &conn_info)) {
 		BT_LOGE("Get connenct info failed! \r\n");
@@ -425,16 +420,10 @@ trble_result_e rtw_ble_client_read_connected_info(trble_conn_handle conn_handle,
 		return TRBLE_FAIL;
 	}
 
-	rtk_bt_le_bond_info_t* bond_info = (rtk_bt_le_bond_info_t*)osif_mem_alloc(RAM_TYPE_DATA_ON, bond_size * sizeof(rtk_bt_le_bond_info_t));
-	if (!bond_info) {
-		BT_LOGE("Bond info malloc failed! \r\n");
-		return TRBLE_FAIL;
-	}
-	memset(bond_info, 0, bond_size * sizeof(rtk_bt_le_bond_info_t));
-	if (RTK_BT_OK != rtk_bt_le_sm_get_bond_info(bond_info, &bond_size)) {
-		osif_mem_free(bond_info);
-		BT_LOGE("Get bond info failed! \r\n");
-		return TRBLE_FAIL;
+	memcpy(conn_addr.addr_val, conn_info.remote.addr_val, TRBLE_BD_ADDR_MAX_LEN);
+	conn_addr.type = conn_info.remote.type;
+	if (rtk_bt_le_sm_is_device_bonded(&conn_addr)) {
+		is_bonded = true;
 	}
 
 	out_connected_device->conn_handle = conn_handle;
@@ -443,84 +432,44 @@ trble_result_e rtw_ble_client_read_connected_info(trble_conn_handle conn_handle,
 	out_connected_device->conn_info.slave_latency = conn_info.latency;
 	out_connected_device->conn_info.mtu = mtu_size;
 	memcpy(out_connected_device->conn_info.addr.mac, conn_info.remote.addr_val, GAP_BD_ADDR_LEN);
-
-	for (int i = 0; i < bond_size; i++) {
-		if (!memcmp(conn_info.remote.addr_val, bond_info[i].remote_addr.addr_val, GAP_BD_ADDR_LEN)) {
-			is_bonded = true;
-			break;
-		}
-	}
 	out_connected_device->is_bonded = is_bonded;
-
-	if (bond_info)
-		osif_mem_free(bond_info);
 
 	return TRBLE_SUCCESS;
 }
 
-uint8_t *del_bond_addr = NULL;
 trble_result_e rtw_ble_client_delete_bond(trble_addr* addr)
 {
+	uint16_t rtk_ret = RTK_BT_OK;
+	trble_result_e ret = TRBLE_FAIL;
+	rtk_bt_le_addr_t del_addr;
+
 	if (addr == NULL) {
 		BT_LOGE("Invalid input \r\n");
 		return TRBLE_INVALID_ARGS;
 	}
 
-	uint16_t device_count = 0;
-	trble_result_e ret = TRBLE_FAIL;
-	rtk_bt_le_addr_t del_addr;
-	bool bond_addr_found = false;
-
-	del_bond_addr = addr->mac;
-	if (RTK_BT_OK != rtk_bt_le_sm_get_bond_num((uint8_t *)&device_count)) {
-		BT_LOGE("Get bond num failed \r\n");
-	}
-	BT_LOGA("Bonded num : %d \r\n", device_count);
-
-	if (!device_count) {
-		BT_LOGE("No bond device! \r\n");
-		return TRBLE_FAIL;
-	}
-
-	rtk_bt_le_bond_info_t* bond_info = (rtk_bt_le_bond_info_t *)osif_mem_alloc(RAM_TYPE_DATA_ON, device_count * sizeof(rtk_bt_le_bond_info_t));
-	if (!bond_info) {
-		BT_LOGE("Bond info malloc failed \r\n");
-		return TRBLE_FAIL;
-	}
-	memset(bond_info, 0, device_count * sizeof(rtk_bt_le_bond_info_t));
-	if (RTK_BT_OK != rtk_bt_le_sm_get_bond_info(bond_info, (uint8_t *)&device_count)) {
-		BT_LOGE("Get bond info failed \r\n");
-		osif_mem_free(bond_info);
-		return TRBLE_FAIL;
-	}
-
-	for (int i = 0; i < (device_count); i++) {
-		if (!memcmp(bond_info[i].remote_addr.addr_val, addr->mac, TRBLE_BD_ADDR_MAX_LEN)) {
-			del_addr.type = bond_info[i].remote_addr.type;
-			bond_addr_found = true;
-			break;
-		}
-	}
-	if (!bond_addr_found) {
-		BT_LOGE("Bond addr not found! \r\n");
-		osif_mem_free(bond_info);
-		return TRBLE_FAIL;
-	}
-
 	memcpy(del_addr.addr_val, addr->mac, TRBLE_BD_ADDR_MAX_LEN);
+	/* trble_addr_type_e and rtk_bt_le_addr_type_t are different enums, convert the
+	 * same way as the scan whitelist APIs above. */
+	if (addr->type == TRBLE_ADDR_TYPE_PUBLIC) {
+		del_addr.type = RTK_BT_LE_ADDR_TYPE_PUBLIC;
+	} else if ((TRBLE_ADDR_TYPE_RANDOM_STATIC <= addr->type) && (TRBLE_ADDR_TYPE_RANDOM_NON_RESOLVABLE >= addr->type)) {
+		del_addr.type = RTK_BT_LE_ADDR_TYPE_RANDOM;
+	} else {
+		BT_LOGE("Unknown Address Type \r\n");
+		return TRBLE_INVALID_ARGS;
+	}
 
-	if (RTK_BT_OK == rtk_bt_le_sm_delete_bond_device(&del_addr)) {
+	rtk_ret = rtk_bt_le_sm_delete_bond_device(&del_addr);
+	if (RTK_BT_OK == rtk_ret) {
 		BT_LOGA("Success \r\n");
 		ret = TRBLE_SUCCESS;
+	} else if (RTK_BT_ERR_NO_ENTRY == rtk_ret) {
+		BT_LOGE("Bond addr not found! \r\n");
 	} else {
-		BT_LOGE("Delete bonded device failed \r\n");
+		BT_LOGE("Delete bonded device failed: %02x \r\n", rtk_ret);
 	}
-
-	if (bond_info)
-		osif_mem_free(bond_info);
-
 	return ret;
-
 }
 
 trble_result_e rtw_ble_client_delete_bond_all(void)
