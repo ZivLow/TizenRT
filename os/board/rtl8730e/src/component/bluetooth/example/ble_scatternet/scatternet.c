@@ -746,12 +746,13 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 			uint8_t conn_id = 0;
+			uint16_t mtu_size = 0;
 			rtk_bt_le_gap_get_conn_id(conn_ind->conn_handle, &conn_id);
 			conn_link[conn_id].role = conn_ind->role;
 			if (RTK_BT_LE_ROLE_MASTER == conn_ind->role) {
-				BT_LOGA("[APP] GATTC Profiles attach connection success, conn_handle: %d\r\n",
-						conn_ind->conn_handle);
-
+				if (RTK_BT_OK != rtk_bt_le_gap_get_mtu_size(conn_ind->conn_handle, &mtu_size)) {
+					BT_LOGE("[APP] Get mtu size failed \r\n");
+				}
 				/* Store all connection info into conn_link; the connected callback is
 				 * deferred and fired from ble_tizenrt_master_connected_handler() once
 				 * the link has settled (timer timeout or early GATTC/auth activity). */
@@ -764,7 +765,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 				conn_link[conn_id].conn_param.conn_info.slave_latency = conn_ind->conn_latency;
 				conn_link[conn_id].conn_param.conn_info.scan_timeout = scan_timeout;
 				conn_link[conn_id].conn_param.conn_info.is_secured_connect = is_secured;
-				conn_link[conn_id].conn_param.conn_info.mtu = 0;
+				conn_link[conn_id].conn_param.conn_info.mtu = mtu_size;
 				/* Start the settling timer for this master link */
 				ble_tizenrt_master_conn_timer_start(conn_id, conn_ind->conn_interval);
 			} else if (RTK_BT_LE_ROLE_SLAVE == conn_ind->role) {
