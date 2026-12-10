@@ -286,13 +286,11 @@ trble_result_e rtw_ble_client_stop_scan(void)
 		}
 	}
 
- 	if (RTK_BT_OK != rtk_bt_le_gap_stop_scan()) {
+	if (RTK_BT_OK != rtk_bt_le_gap_stop_scan()) {
 		BT_LOGE("Stop scan failed! \r\n");
 		return TRBLE_FAIL;
 	}
-	if (!osif_timer_stop(&scan_filter_tmr_handle)) {
-		BT_LOGE("Scan timer stop fail!! \r\n");
-	}
+
 	return TRBLE_SUCCESS;
 }
 
