@@ -257,7 +257,8 @@ int rtos_timer_start(rtos_timer_t p_handle, uint32_t wait_ms)
 
 	ret = work_queue(LPWORK, timer->work_hdl, os_wrapper_timer_wrapper, (void *)timer, (timer->timeout * TICK_PER_SEC / 1000L));
 	if (ret == -EALREADY) {
-		if (work_cancel(LPWORK, timer->work_hdl) != OK) {
+		ret = work_cancel(LPWORK, timer->work_hdl);
+		if (ret != OK && ret != -ENOENT) {
 			dbg("work cancel fail\n");
 			return FAIL;
 		}
@@ -319,7 +320,8 @@ int rtos_timer_change_period(rtos_timer_t p_handle, uint32_t interval_ms, uint32
 
 	ret = work_queue(LPWORK, timer->work_hdl, os_wrapper_timer_wrapper, (void *)timer, (interval_ms * TICK_PER_SEC / 1000L));
 	if (ret == -EALREADY) {
-		if (work_cancel(LPWORK, timer->work_hdl) != OK) {
+		ret = work_cancel(LPWORK, timer->work_hdl);
+		if (ret != OK && ret != -ENOENT) {
 			dbg("work cancel fail\n");
 			return FAIL;
 		}
