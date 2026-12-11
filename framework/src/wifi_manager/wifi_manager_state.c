@@ -537,12 +537,13 @@ wifi_manager_result_e _handler_on_disconnecting_state(wifimgr_msg_s *msg)
 		if (g_bridge_state.is_on == true) {
 			WIFIMGR_RESET_BRIDGE_STATE();
 			WIFIMGR_CHECK_RESULT(_wifimgr_control_bridge(0), (TAG, "critical error\n"), WIFI_MANAGER_FAIL);
-		}
-#else
-		WIFIMGR_CHECK_RESULT(_wifimgr_run_softap(
-								 (wifi_manager_softap_config_s *)&g_manager_info.softap_config),
-							 (TAG, "run_softap fail\n"), WIFI_MANAGER_FAIL);
+		} else
 #endif
+		{
+			WIFIMGR_CHECK_RESULT(_wifimgr_run_softap(
+									 (wifi_manager_softap_config_s *)&g_manager_info.softap_config),
+								 (TAG, "run_softap fail\n"), WIFI_MANAGER_FAIL);
+		}
 		WIFIMGR_SEND_API_SIGNAL(g_manager_info.api_sig);
 		WIFIMGR_SET_STATE(WIFIMGR_SOFTAP);
 		break;
