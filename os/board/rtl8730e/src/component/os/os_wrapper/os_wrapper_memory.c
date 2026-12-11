@@ -14,13 +14,11 @@
 
 void *rtos_mem_malloc(uint32_t size)
 {
-	void *pbuf = NULL;
-	if ((size & ALIGN_MASK) != 0x00) {
-		size += (ALIGN - (size & ALIGN_MASK));
-	}	
-	pbuf = kmm_memalign(ALIGN, size);
+	size = (size + ALIGN_MASK) & ~ALIGN_MASK;
+
+	void *pbuf = kmm_memalign(ALIGN, size);
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
-	if (pbuf){
+	if (pbuf) {
 		DEBUG_SET_CALLER_ADDR(pbuf);
 	}
 #endif
@@ -29,13 +27,10 @@ void *rtos_mem_malloc(uint32_t size)
 
 void *rtos_mem_zmalloc(uint32_t size)
 {
-	void *pbuf = NULL;
+	size = (size + ALIGN_MASK) & ~ALIGN_MASK;
 
-	if ((size & ALIGN_MASK) != 0x00) {
-		size += (ALIGN - (size & ALIGN_MASK));
-	}
-	pbuf = kmm_memalign(ALIGN, size);
-	if (pbuf){
+	void *pbuf = kmm_memalign(ALIGN, size);
+	if (pbuf) {
 		memset(pbuf, 0, size);
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
 		DEBUG_SET_CALLER_ADDR(pbuf);
