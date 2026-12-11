@@ -151,23 +151,17 @@ uint32_t rtos_task_priority_get(rtos_task_t p_handle)
 
 int rtos_task_priority_set(rtos_task_t p_handle, uint16_t priority)
 {
-	if (!p_handle) {
-		p_handle = rtos_task_handle_get();
-	}
-
+	struct sched_param param;
 	pid_t pid = (pid_t)(uint32_t)p_handle;
-	struct tcb_s *p_tcb = sched_gettcb(pid);
 
-	if (!p_tcb) {
-		dbg("pid %d tcb is NULL\n", pid);
-		return FAIL;
+	priority += SCHED_PRIORITY_DEFAULT;
+	if (priority > SCHED_PRIORITY_MAX || priority < SCHED_PRIORITY_MIN) {
+		priority = SCHED_PRIORITY_DEFAULT;
 	}
+	param.sched_priority = priority;
 
-	priority = priority + SCHED_PRIORITY_DEFAULT;
-	priority = (priority > SCHED_PRIORITY_MAX || priority < SCHED_PRIORITY_MIN)?SCHED_PRIORITY_DEFAULT:priority;
-
-	if (sched_setpriority(p_tcb, priority) != OK) {
-		dbg("sched setpriority fail\n");
+	if (sched_setparam(pid, &param) != OK) {
+		dbg("pid %d sched_setparam fail errno=%d\n", pid, get_errno());
 		return FAIL;
 	}
 
