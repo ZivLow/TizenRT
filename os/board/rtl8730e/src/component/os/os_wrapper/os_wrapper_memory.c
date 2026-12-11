@@ -67,9 +67,6 @@ void *rtos_mem_realloc(void *pbuf, uint32_t size)
 
 void rtos_mem_free(void *pbuf)
 {
-	if (pbuf == NULL) {
-		return;
-	}
 	kmm_free(pbuf);
 }
 
