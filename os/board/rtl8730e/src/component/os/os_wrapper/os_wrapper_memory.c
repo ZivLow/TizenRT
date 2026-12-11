@@ -63,7 +63,26 @@ void *rtos_mem_calloc(uint32_t elementNum, uint32_t elementSize)
 
 void *rtos_mem_realloc(void *pbuf, uint32_t size)
 {
-	return kmm_realloc(pbuf, size);
+	if (pbuf == NULL) {
+		return rtos_mem_malloc(size);
+	}
+
+	if (size == 0) {
+		rtos_mem_free(pbuf);
+		return NULL;
+	}
+
+	void *pnew = rtos_mem_malloc(size);
+	if (pnew) {
+		/* kmm_realloc may not cache line align. Allocate and copy. node->size includes header, so it bounds the old payload. */
+		struct mm_allocnode_s *node = (struct mm_allocnode_s *)((char *)pbuf - SIZEOF_MM_ALLOCNODE);
+		memcpy(pnew, pbuf, MIN(node->size - SIZEOF_MM_ALLOCNODE, size));
+		rtos_mem_free(pbuf);
+#ifdef CONFIG_DEBUG_MM_HEAPINFO
+		DEBUG_SET_CALLER_ADDR(pnew);
+#endif
+	}
+	return pnew;
 }
 
 void rtos_mem_free(void *pbuf)
