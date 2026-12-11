@@ -135,7 +135,7 @@ int rtos_timer_create(rtos_timer_t *pp_handle, const char *p_timer_name, uint32_
 #endif
 
 	timer->timer_hdl = timer;
-	memcpy(timer->timer_name, p_timer_name, TMR_NAME_SIZE);
+	strncpy((char *)timer->timer_name, p_timer_name, sizeof(timer->timer_name) - 1);
 	timer->timer_id = timer_id;
 	timer->timeout = interval_ms;
 	timer->reload = reload;
@@ -230,7 +230,7 @@ int rtos_timer_delete(rtos_timer_t p_handle, uint32_t wait_ms)
 	timer->reload = 0;
 	timer->timeout = 0;
 	timer->timer_id = 0;
-	memset(timer->timer_name, 0, TMR_NAME_SIZE);
+	memset(timer->timer_name, 0, sizeof(timer->timer_name));
 	kmm_free(timer->work_hdl);
 	timer->work_hdl = NULL;
 	kmm_free(timer);
