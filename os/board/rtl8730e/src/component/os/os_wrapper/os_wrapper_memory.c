@@ -46,17 +46,18 @@ void *rtos_mem_zmalloc(uint32_t size)
 
 void *rtos_mem_calloc(uint32_t elementNum, uint32_t elementSize)
 {
-	u32 sz = elementNum * elementSize;
-	if ((sz & ALIGN_MASK) != 0x00) {
-		sz += (ALIGN - (sz & ALIGN_MASK));
+	uint32_t size;
+
+	if (__builtin_mul_overflow(elementNum, elementSize, &size)) {
+		return NULL;
 	}
-	void *pbuf = kmm_memalign(ALIGN, sz);
-	if (pbuf){
-		memset(pbuf, 0, sz);
+
+	void *pbuf = rtos_mem_zmalloc(size);
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
+	if (pbuf) {
 		DEBUG_SET_CALLER_ADDR(pbuf);
-#endif
 	}
+#endif
 	return pbuf;
 }
 
