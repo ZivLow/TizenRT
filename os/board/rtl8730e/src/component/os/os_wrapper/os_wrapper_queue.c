@@ -120,7 +120,7 @@ int rtos_queue_send(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 		}
 	}
 
-	return _SUCCESS;
+	return SUCCESS;
 }
 
 int rtos_queue_send_to_front(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
