@@ -143,8 +143,6 @@ int rtos_timer_create(rtos_timer_t *pp_handle, const char *p_timer_name, uint32_
 	timer->timer_state = TIMER_STATE_IDLE;
 	timer->function = p_timer_callback;
 
-	*pp_handle = timer;
-
 	if (_rtw_timer_mutex == NULL) {
 		irqstate_t flags = enter_critical_section();
 		if (_rtw_timer_mutex == NULL) {
@@ -171,6 +169,8 @@ int rtos_timer_create(rtos_timer_t *pp_handle, const char *p_timer_name, uint32_
 	rtos_mutex_take(_rtw_timer_mutex, 0xFFFFFFFF);
 	rtw_list_insert_head(&(timer_entry->list), &os_wrapper_timer_table);
 	rtos_mutex_give(_rtw_timer_mutex);
+
+	*pp_handle = timer;
 
 	return SUCCESS;
 }
