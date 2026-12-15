@@ -146,6 +146,7 @@ trble_result_e rtw_ble_client_start_scan(void)
 	}
 
 	if (new_state.gap_scan_state != GAP_SCAN_STATE_IDLE) {
+		BT_LOGE("Scan is in invalid state! %d \r\n", new_state.gap_scan_state);
 		return TRBLE_INVALID_STATE;
 	}
 
@@ -169,7 +170,7 @@ void scan_stop_cb(void *arg)
 			BT_LOGE("Stop scan failed! \r\n");
 		}
 	} else {
-		BT_LOGE("Scan is in invalid state! \r\n");
+		BT_LOGE("Scan is in invalid state! %d \r\n", new_state.gap_scan_state);
 	}
 }
 
@@ -203,7 +204,7 @@ trble_result_e rtw_ble_client_start_scan_with_filter(trble_scan_filter* scan_par
 	}
 
 	if (new_state.gap_scan_state != GAP_SCAN_STATE_IDLE) {
-		BT_LOGE("Scan already started!! \r\n");
+		BT_LOGE("Scan already started!! %d \r\n", new_state.gap_scan_state);
 		return TRBLE_INVALID_STATE;
 	}
 	rtk_bt_le_scan_info_filter_param_t scan_info;
@@ -277,6 +278,7 @@ trble_result_e rtw_ble_client_stop_scan(void)
 	}
 
 	if (new_state.gap_scan_state != GAP_SCAN_STATE_SCANNING) {
+		BT_LOGE("Scan not started!! %d \r\n", new_state.gap_scan_state);
 		return TRBLE_INVALID_STATE;
 	}
 
