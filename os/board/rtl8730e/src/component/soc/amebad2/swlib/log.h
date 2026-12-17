@@ -72,7 +72,7 @@ extern rtk_log_tag_t rtk_log_tag_array[LOG_TAG_CACHE_ARRAY_SIZE];
 void rtk_log_array_clear(void);
 rtk_log_level_t rtk_log_level_get(const char *tag);
 int rtk_log_level_set(const char *tag, rtk_log_level_t level);
-int rtk_log_array_print(rtk_log_tag_t *rtk_log_tag_array);
+int rtk_log_array_print(rtk_log_tag_t *tag_array);
 void rtk_log_write(rtk_log_level_t level, const char *tag, const char letter, const char *fmt, ...);
 void rtk_log_write_nano(rtk_log_level_t level, const char *tag, const char letter, const char *fmt, ...);
 //6. Memory dump API
