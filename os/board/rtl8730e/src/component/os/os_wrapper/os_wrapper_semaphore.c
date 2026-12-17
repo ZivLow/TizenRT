@@ -141,6 +141,7 @@ int rtos_sema_give(rtos_sema_t p_handle)
 
 uint32_t rtos_sema_get_count(rtos_sema_t p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;
