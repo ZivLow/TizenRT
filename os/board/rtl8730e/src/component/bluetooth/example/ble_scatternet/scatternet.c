@@ -419,6 +419,7 @@ static void bt_wake_up_host_deinit(void)
 #endif
 #endif
 
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 static void app_server_disconnect(uint16_t conn_handle)
 {
 	simple_ble_srv_disconnect(conn_handle);
@@ -440,11 +441,14 @@ static void app_server_deinit(void)
 	cte_srv_status_deinit();
 #endif
 }
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 
 extern trble_result_e trble_netmgr_fw_reset(void);
 static rtk_bt_evt_cb_ret_t scatternet_gap_app_callback(uint8_t evt_code, void *param, uint32_t len)
 {
+#if !(defined(RTK_BT_5_2_L2C_ECFC_SUPPORT) && RTK_BT_5_2_L2C_ECFC_SUPPORT)
 	(void)param;
+#endif
 	(void)len;
 	rtk_bt_evt_cb_ret_t ret = RTK_BT_EVT_CB_OK;
 
@@ -662,7 +666,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 					scan_res_ind->adv_report.len);
 
 		trble_scanned_device scanned_device;
-		scanned_device.adv_type = scan_res_ind->adv_report.evt_type;
+		scanned_device.adv_type = (trble_adv_type_e)scan_res_ind->adv_report.evt_type;
 		if (TRBLE_ADV_TYPE_SCAN_RSP == scanned_device.adv_type) {
 			memcpy(scanned_device.resp_data, scan_res_ind->adv_report.data, scan_res_ind->adv_report.len);
 			scanned_device.resp_data_length = scan_res_ind->adv_report.len;
@@ -671,7 +675,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 			scanned_device.raw_data_length = scan_res_ind->adv_report.len;
 		}
 		memcpy(scanned_device.addr.mac, scan_res_ind->adv_report.addr.addr_val, RTK_BD_ADDR_LEN);
-		scanned_device.addr.type = scan_res_ind->adv_report.addr.type;
+		scanned_device.addr.type = (trble_addr_type_e)scan_res_ind->adv_report.addr.type;
 		scanned_device.rssi = scan_res_ind->adv_report.rssi;
 		client_init_parm->trble_device_scanned_cb(&scanned_device);
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
@@ -705,7 +709,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 			scanned_device.raw_data_length = scan_res_ind->len;
 		}
 		memcpy(scanned_device.addr.mac, scan_res_ind->addr.addr_val, RTK_BD_ADDR_LEN);
-		scanned_device.addr.type = scan_res_ind->addr.type;
+		scanned_device.addr.type = (trble_addr_type_e)scan_res_ind->addr.type;
 		scanned_device.rssi = scan_res_ind->rssi;
 		client_init_parm->trble_device_scanned_cb(&scanned_device);
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
@@ -759,7 +763,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 				conn_link[conn_id].conn_handle = conn_ind->conn_handle;
 				conn_link[conn_id].conn_param.conn_handle = conn_ind->conn_handle;
 				conn_link[conn_id].conn_param.is_bonded = rtk_bt_le_sm_is_device_bonded(&conn_ind->peer_addr);	/* Check Bond status */
-				conn_link[conn_id].conn_param.conn_info.addr.type = conn_ind->peer_addr.type;
+				conn_link[conn_id].conn_param.conn_info.addr.type = (trble_addr_type_e)conn_ind->peer_addr.type;
 				memcpy(conn_link[conn_id].conn_param.conn_info.addr.mac, conn_ind->peer_addr.addr_val, RTK_BD_ADDR_LEN);
 				conn_link[conn_id].conn_param.conn_info.conn_interval = conn_ind->conn_interval;
 				conn_link[conn_id].conn_param.conn_info.slave_latency = conn_ind->conn_latency;
@@ -1489,6 +1493,7 @@ static rtk_bt_evt_cb_ret_t ble_scatternet_gap_app_callback(uint8_t evt_code, voi
 	return RTK_BT_EVT_CB_OK;
 }
 
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 static uint16_t app_get_gatts_app_id(uint8_t event, void *data)
 {
 	uint16_t app_id = 0xFFFF;
@@ -1526,6 +1531,7 @@ static uint16_t app_get_gatts_app_id(uint8_t event, void *data)
 
 	return app_id;
 }
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 
 static rtk_bt_evt_cb_ret_t ble_scatternet_gatts_app_callback(uint8_t event, void *data, uint32_t len)
 {
@@ -1722,7 +1728,9 @@ int ble_scatternet_main(uint8_t enable)
 {
 	rtk_bt_app_conf_t bt_app_conf = {0};
 	rtk_bt_le_addr_t bd_addr = {(rtk_bt_le_addr_type_t)0, {0}};
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 	bool adv_filter_whitelist = false;
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 	char addr_str[30] = {0};
 	char name[30] = {0};
 #ifndef CONFIG_PLATFORM_TIZENRT_OS
@@ -1804,7 +1812,9 @@ int ble_scatternet_main(uint8_t enable)
 				adv_param.own_addr_type = RTK_BT_LE_ADDR_TYPE_RPA_PUBLIC;
 #endif
 				if (privacy_whitelist) {
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 					adv_filter_whitelist = true;
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 				}
 			}
 		}

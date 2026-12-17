@@ -402,12 +402,12 @@ void ble_tizenrt_free_srv_info(struct rtk_bt_gatt_service *srv_info)
 				uint16_t uuid16 = BT_UUID_16(srv_info->attrs[i].uuid)->val;
 				if (BT_UUID_GATT_CHRC_VAL == uuid16) {
 					struct rtk_bt_gatt_chrc *char_attr_val = (struct rtk_bt_gatt_chrc*)srv_info->attrs[i].user_data;
-					osif_mem_free(char_attr_val->uuid);
+					osif_mem_free((void *)char_attr_val->uuid);
 				}
 				osif_mem_free(srv_info->attrs[i].user_data);
 			}
 			if (srv_info->attrs[i].uuid) {
-				osif_mem_free(srv_info->attrs[i].uuid);
+				osif_mem_free((void *)srv_info->attrs[i].uuid);
 			}
 		}
 	}
@@ -527,8 +527,10 @@ bool setup_ble_char_info(uint8_t service_index, uint8_t character_index, trble_g
 }
 
 
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 static int setup_ble_char_ccc_attr(T_ATTRIB_APPL *attr, uint16_t cccd, uint16_t uuid_length)
 {
+	(void)uuid_length;
 	attr->flags = ATTRIB_FLAG_VALUE_INCL | ATTRIB_FLAG_CCCD_APPL;
 	attr->type_value[0] = LO_WORD(GATT_UUID_CHAR_CLIENT_CONFIG);
 	attr->type_value[1] = HI_WORD(GATT_UUID_CHAR_CLIENT_CONFIG);
@@ -540,6 +542,7 @@ static int setup_ble_char_ccc_attr(T_ATTRIB_APPL *attr, uint16_t cccd, uint16_t 
 	BT_LOGD("CCCD = 0x%x \r\n", cccd);
 	return 0;
 }
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 
 uint32_t switch_perm(uint8_t perm)
 {
@@ -565,6 +568,8 @@ uint32_t switch_perm(uint8_t perm)
 
 	return (read_perm|write_perm);
 }
+
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 static int setup_ble_char_val_attr(T_ATTRIB_APPL *attr, uint8_t *uuid, uint8_t perm, uint16_t uuid_length)
 {
 	attr->permissions = switch_perm(perm);
@@ -589,6 +594,8 @@ static int setup_ble_char_val_attr(T_ATTRIB_APPL *attr, uint8_t *uuid, uint8_t p
 
 static int setup_ble_char_dec_attr(T_ATTRIB_APPL *attr, uint8_t *uuid, uint8_t prop, uint16_t uuid_length)
 {
+	(void)uuid;
+	(void)uuid_length;
 	attr->flags = ATTRIB_FLAG_VALUE_INCL;
 	attr->type_value[0] = LO_WORD(GATT_UUID_CHARACTERISTIC);
 	attr->type_value[1] = HI_WORD(GATT_UUID_CHARACTERISTIC);
@@ -623,6 +630,7 @@ static int setup_ble_service_attr(T_ATTRIB_APPL *attr, uint8_t *uuid, uint16_t u
 	attr->permissions = GATT_PERM_READ;
 	return 0;
 }
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 
 extern uint16_t server_profile_count;
 bool parse_service_table(trble_gatt_t *profile, uint16_t profile_count)
