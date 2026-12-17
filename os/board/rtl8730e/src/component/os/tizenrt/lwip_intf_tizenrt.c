@@ -72,7 +72,7 @@ unsigned char *rltk_wlan_get_ip(int idx)
 	dev_tmp = rtk_get_netdev(idx);
 
 	if (!dev_tmp) {
-		rtw_printf("[rltk_wlan_get_ip] get dev fail\n");
+		ndbg("[%s] get dev fail\n", __FUNCTION__);
 		return NULL;
 	}
 
@@ -87,7 +87,7 @@ unsigned char *rltk_wlan_get_gw(int idx)
 	dev_tmp = rtk_get_netdev(idx);
 
 	if (!dev_tmp) {
-		rtw_printf("[rltk_wlan_get_ip] get dev fail\n");
+		ndbg("[%s] get dev fail\n", __FUNCTION__);
 		return NULL;
 	}
 
@@ -102,7 +102,7 @@ unsigned char *rltk_wlan_get_gwmask(int idx)
 	dev_tmp = rtk_get_netdev(idx);
 
 	if (!dev_tmp) {
-		rtw_printf("[rltk_wlan_get_ip] get dev fail\n");
+		ndbg("[%s] get dev fail\n", __FUNCTION__);
 		return NULL;
 	}
 
