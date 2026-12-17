@@ -386,6 +386,11 @@ void wifi_csi_show(struct csi_report_data *csi_rpt_pkt)
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 static int wifi_csi_thread_stop(void)
 {
+	if (wifi_csi_thread_task == NULL) {
+		RTK_LOGA(NOTAG, "wifi_csi_thread not running\r\n");
+		return RTK_FAIL;
+	}
+
 	if (rtos_task_delete(wifi_csi_thread_task) != RTK_SUCCESS) {
 		RTK_LOGA(NOTAG, "rtos_task_delete(wifi_csi_thread_task) failed\r\n");
 		return RTK_FAIL;
