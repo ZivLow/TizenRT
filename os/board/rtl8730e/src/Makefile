@@ -78,6 +78,10 @@ VPATH += :$(TOPDIR)/arch
 CSRCS += boardctl.c
 endif
 
+# Sources compiled from outside the board-specific tree (board/common, arch).
+# Any shared source must be added to CSRCS above this line.
+SHARED_CSRCS := $(CSRCS)
+
 include Make.defs
 include component/soc/amebad2/fwlib/ram_common/Make.defs
 include component/soc/amebad2/fwlib/ap_peripheral/Make.defs
@@ -245,6 +249,13 @@ all: libboard$(LIBEXT)
 
 $(AOBJS): %$(OBJEXT): %$(ASMEXT)
 	$(call ASSEMBLE, $<, $@)
+
+# apply STRICT_CFLAGS to board-specific sources, not to SHARED_CSRCS
+STRICT_CFLAGS = -Werror -Wall -Wextra -Wunused-function -Wunused-but-set-variable -Wdouble-promotion -Wfloat-equal -Wpointer-arith -Wvla -Walloca -Wnull-dereference -Wduplicated-cond -Wlogical-op -Wshadow -Winit-self
+STRICT_CFLAGS += -Wmissing-noreturn -Wstrict-aliasing=3 -Wstrict-overflow=2 -Warray-bounds=2 -Wjump-misses-init -Wtrampolines -Wvector-operation-performance -Walloc-zero
+STRICT_CFLAGS += -fanalyzer
+SHARED_COBJS = $(SHARED_CSRCS:.c=$(OBJEXT))
+$(filter-out $(SHARED_COBJS),$(COBJS) $(LINKOBJS)): CFLAGS += $(STRICT_CFLAGS)
 
 $(COBJS) $(LINKOBJS): %$(OBJEXT): %.c
 	$(call COMPILE, $<, $@)
