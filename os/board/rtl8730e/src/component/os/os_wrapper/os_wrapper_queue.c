@@ -48,6 +48,7 @@ int rtos_queue_create(rtos_queue_t *pp_handle, uint32_t msg_num, uint32_t msg_si
 
 int rtos_queue_delete(rtos_queue_t p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;
@@ -70,6 +71,7 @@ int rtos_queue_delete(rtos_queue_t p_handle)
 
 uint32_t rtos_queue_message_waiting(rtos_queue_t p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;
@@ -125,6 +127,9 @@ int rtos_queue_send(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 
 int rtos_queue_send_to_front(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 {
+	(void)p_handle;
+	(void)p_msg;
+	(void)wait_ms;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;
@@ -179,6 +184,9 @@ int rtos_queue_receive(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 
 int rtos_queue_peek(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 {
+	(void)p_handle;
+	(void)p_msg;
+	(void)wait_ms;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;

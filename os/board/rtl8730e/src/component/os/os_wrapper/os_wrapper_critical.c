@@ -14,12 +14,14 @@ int rtos_critical_is_in_interrupt(void)
 
 void rtos_critical_enter(uint32_t component_id)
 {
+	(void)component_id;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 }
 
 void rtos_critical_exit(uint32_t component_id)
 {
+	(void)component_id;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 }
