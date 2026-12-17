@@ -218,19 +218,19 @@ void arm_netinitialize(void)
 
 	ameba_nm_dev_wlan0 = amebasmart_register_dev(alloc_size);
 	if (ameba_nm_dev_wlan0 == NULL) {
-		rtw_printf("Failed to register amebasmart netdev\n");
+		nlldbg("Failed to register amebasmart netdev\n");
 	}
 #ifdef CONFIG_ENABLE_HOMELYNK
 	ameba_nm_dev_wlan1 = amebasmart_register_dev(alloc_size);
 	if (ameba_nm_dev_wlan1 == NULL) {
-		rtw_printf("Failed to register amebasmart netdev\n");
+		nlldbg("Failed to register amebasmart netdev\n");
 	}
 #endif //#ifdef CONFIG_ENABLE_HOMELYNK
 #endif
 #if defined(CONFIG_AMEBASMART_BLE) && defined(CONFIG_DRIVERS_BLE)
 	ameba_bm_dev_ble0 = bledev_register(&g_trble_drv_ops);
 	if (ameba_bm_dev_ble0 == NULL) {
-		rtw_printf("Failed to register amebasmart netdev\n");
+		blelldbg("Failed to register amebasmart bledev\n");
 	}
 #endif
 }
