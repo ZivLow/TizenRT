@@ -68,10 +68,10 @@ int rtos_task_create(rtos_task_t *pp_handle, const char *p_name, void (*p_routin
 	   As address has 32-bit integer value, the maximum string length in hex is 8 with 1 null character.*/
 	char routine_addr[9], param_addr[9];
 	char *task_info[3];
+	rtos_task_t local_handle = NULL;
 
 	if (!pp_handle) {
-		dbg("pp_handle is NULL\n");
-		return FAIL;
+		pp_handle = &local_handle;
 	}
 
 	if (*pp_handle) {
