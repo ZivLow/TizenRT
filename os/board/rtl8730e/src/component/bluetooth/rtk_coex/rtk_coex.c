@@ -134,7 +134,10 @@ static void bt_coex_set_profile_info_to_fw(void)
 
 static void bt_coex_setup_check_timer(struct rtk_bt_coex_conn_t *p_conn, uint16_t profile_idx)
 {
-#ifndef CONFIG_PLATFORM_TIZENRT_OS
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+	(void)p_conn;
+	(void)profile_idx;
+#else
 	struct rtk_bt_coex_monitor_node_t *p_monitor_node = NULL;
 
 	if (profile_idx != PROFILE_A2DP && profile_idx != PROFILE_PAN) {
@@ -164,7 +167,10 @@ static void bt_coex_setup_check_timer(struct rtk_bt_coex_conn_t *p_conn, uint16_
 
 static void bt_coex_del_check_timer(struct rtk_bt_coex_conn_t *p_conn, uint16_t profile_idx)
 {
-#ifndef CONFIG_PLATFORM_TIZENRT_OS
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+	(void)p_conn;
+	(void)profile_idx;
+#else
 	struct rtk_bt_coex_monitor_node_t *p_monitor_node = NULL;
 	struct list_head *plist = NULL;
 
@@ -1008,9 +1014,9 @@ static void bt_coex_process_acl_data(uint8_t *pdata, uint16_t len, uint8_t dir)
 	}
 }
 
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 static void bt_coex_monitor_timer_handler(void *arg)
 {
-#ifndef CONFIG_PLATFORM_TIZENRT_OS
 	UNUSED(arg);
 	struct rtk_bt_coex_monitor_node_t *p_monitor = NULL;
 	struct rtk_bt_coex_conn_t *p_conn = NULL;
@@ -1058,8 +1064,8 @@ static void bt_coex_monitor_timer_handler(void *arg)
 
 		plist = plist->next;
 	}
-#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 }
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 
 #if defined(HCI_BT_COEX_SW_MAILBOX) && HCI_BT_COEX_SW_MAILBOX
 static void bt_coex_send_to_coex_driver(void);

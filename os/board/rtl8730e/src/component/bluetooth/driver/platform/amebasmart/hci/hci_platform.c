@@ -203,7 +203,7 @@ static uint8_t hci_platform_read_efuse(void)
 
 	/* Read Logic Efuse */
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
-	if (RTK_FAIL == OTP_LogicalMap_Read(hci_lgc_efuse, HCI_LGC_EFUSE_OFFSET, HCI_LGC_EFUSE_LEN)) {
+	if (_FAIL == OTP_LogicalMap_Read(hci_lgc_efuse, HCI_LGC_EFUSE_OFFSET, HCI_LGC_EFUSE_LEN)) {
 		BT_LOGE("OTP_LogicalMap_Read failed\r\n");
 #else
 	if (RTK_FAIL == OTP_LogicalRead(hci_lgc_efuse, HCI_LGC_EFUSE_OFFSET, HCI_LGC_EFUSE_LEN)) {

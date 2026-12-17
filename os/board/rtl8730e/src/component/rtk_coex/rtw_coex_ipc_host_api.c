@@ -87,7 +87,7 @@ __weak int rtk_coex_ipc_h2c_info_handler(u16 type, u8 *pdata, u16 data_len)
  * @param  none.
  * @return none.
  */
-void coex_ipc_api_host_task(void)
+noreturn_function void coex_ipc_api_host_task(void)
 {
 	struct coex_ipc_dev_req_msg *p_ipc_msg = NULL;
 	int ret = 0;
