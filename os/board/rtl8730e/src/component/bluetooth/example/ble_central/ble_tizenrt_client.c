@@ -74,9 +74,9 @@ trble_result_e rtw_ble_client_scan_whitelist_add(trble_addr *addr)
 	memcpy(op_param.addr.addr_val, addr->mac, GAP_BD_ADDR_LEN);
 	op_param.op = RTK_BT_LE_WHITELIST_ADD;
 	if (addr->type == TRBLE_ADDR_TYPE_PUBLIC) {
-		op_param.addr.type = GAP_REMOTE_ADDR_LE_PUBLIC;		/* Public Address */
+		op_param.addr.type = RTK_BT_LE_ADDR_TYPE_PUBLIC;		/* Public Address */
 	} else if ((TRBLE_ADDR_TYPE_RANDOM_STATIC <= addr->type) && (TRBLE_ADDR_TYPE_RANDOM_NON_RESOLVABLE >= addr->type)) {
-		op_param.addr.type = GAP_REMOTE_ADDR_LE_RANDOM;		/* Random Address */
+		op_param.addr.type = RTK_BT_LE_ADDR_TYPE_RANDOM;		/* Random Address */
 	} else {
 		BT_LOGE("Unknown Address Type \r\n");
 		return TRBLE_FAIL;
@@ -100,9 +100,9 @@ trble_result_e rtw_ble_client_scan_whitelist_delete(trble_addr *addr)
 	memcpy(op_param.addr.addr_val, addr->mac, GAP_BD_ADDR_LEN);
 	op_param.op = RTK_BT_LE_WHITELIST_REMOVE;
 	if (addr->type == TRBLE_ADDR_TYPE_PUBLIC) {
-		op_param.addr.type = GAP_REMOTE_ADDR_LE_PUBLIC;		/* Public Address */
+		op_param.addr.type = RTK_BT_LE_ADDR_TYPE_PUBLIC;		/* Public Address */
 	} else if ((TRBLE_ADDR_TYPE_RANDOM_STATIC <= addr->type) && (TRBLE_ADDR_TYPE_RANDOM_NON_RESOLVABLE >= addr->type)) {
-		op_param.addr.type = GAP_REMOTE_ADDR_LE_RANDOM;		/* Random Address */
+		op_param.addr.type = RTK_BT_LE_ADDR_TYPE_RANDOM;		/* Random Address */
 	} else {
 		BT_LOGE("Unknown Address Type \r\n");
 		return TRBLE_FAIL;
@@ -161,6 +161,7 @@ trble_result_e rtw_ble_client_start_scan(void)
 void *scan_filter_tmr_handle = NULL;
 void scan_stop_cb(void *arg)
 {
+	(void)arg;
 	rtk_bt_le_gap_dev_state_t new_state;
 	//BT_LOGE("Scan duration exhausted \r\n");
 
@@ -177,7 +178,7 @@ void scan_stop_cb(void *arg)
 trble_result_e rtw_ble_client_set_scan(uint16_t scan_interval, uint16_t scan_window, trble_scan_type scan_type)
 {
 	rtk_bt_le_scan_param_t gap_scan_param;
-	gap_scan_param.type = scan_type;
+	gap_scan_param.type = (rtk_bt_le_scan_type_t)scan_type;
 	gap_scan_param.interval = scan_interval;
 	gap_scan_param.window = scan_window;
 	gap_scan_param.own_addr_type = RTK_BT_LE_ADDR_TYPE_PUBLIC;
@@ -325,7 +326,7 @@ trble_result_e rtw_ble_client_connect(trble_conn_info* conn_info, bool is_secure
 
 	rtk_bt_le_create_conn_param_t conn_param;
 	memcpy(conn_param.peer_addr.addr_val, conn_info->addr.mac, GAP_BD_ADDR_LEN);
-	conn_param.peer_addr.type = conn_info->addr.type;
+	conn_param.peer_addr.type = (rtk_bt_le_addr_type_t)conn_info->addr.type;
 	conn_param.conn_interval_max = conn_info->conn_interval;
 	conn_param.conn_interval_min = conn_info->conn_interval;
 	conn_param.conn_latency = conn_info->slave_latency;
@@ -427,7 +428,7 @@ trble_result_e rtw_ble_client_read_connected_info(trble_conn_handle conn_handle,
 	}
 
 	out_connected_device->conn_handle = conn_handle;
-	out_connected_device->conn_info.addr.type = conn_info.remote.type;
+	out_connected_device->conn_info.addr.type = (trble_addr_type_e)conn_info.remote.type;
 	out_connected_device->conn_info.conn_interval = conn_info.interval;
 	out_connected_device->conn_info.slave_latency = conn_info.latency;
 	out_connected_device->conn_info.mtu = mtu_size;
