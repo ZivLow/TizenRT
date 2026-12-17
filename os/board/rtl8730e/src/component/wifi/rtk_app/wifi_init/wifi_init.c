@@ -58,7 +58,6 @@ extern void wifi_set_rom2flash(void);
 
 #define WIFI_STACK_SIZE_INIT ((512 + 768) * 4)
 
-rtos_task_t wifi_init_task;
 /**********************************************************************************************
  *                                WHC host performs wifi init
  *********************************************************************************************/
@@ -133,7 +132,7 @@ void wifi_init_thread(void *param)
 void wifi_init(void)
 {
 	wifi_set_rom2flash();
-	if (rtos_task_create(&wifi_init_task, ((const char *)"wifi_init_thread"), wifi_init_thread, NULL, WIFI_STACK_SIZE_INIT, 5) != RTK_SUCCESS) {
+	if (rtos_task_create(NULL, ((const char *)"wifi_init_thread"), wifi_init_thread, NULL, WIFI_STACK_SIZE_INIT, 5) != RTK_SUCCESS) {
 		RTK_LOGS(TAG_WLAN_DRV, RTK_LOG_ERROR, "wifi_init failed\n");
 	}
 }

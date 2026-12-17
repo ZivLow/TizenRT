@@ -52,8 +52,6 @@ extern void *g_km4_log_queue;
 void * g_km4_log_queue = NULL;
 
 /* --------------------------- Private Variables ---------------------------- */
-static rtos_task_t km4_log_task;
-
 static void rtl8730e_km4_logtask(void)
 {
 	static km4log_msg_t event = { 0 };
@@ -90,7 +88,7 @@ void rtl8730e_km4_logtask_initialize(void)
 
 	if (!initialized) {
 		/* create the log consumption task */
-		if (FAIL == rtos_task_create(&km4_log_task, (const char *)"km4_log_task", (void *)rtl8730e_km4_logtask, NULL, CONFIG_RTL8730E_KM4_LOGTASK_STACK, CONFIG_RTL8730E_KM4_LOGTASK_PRIO)) {
+		if (FAIL == rtos_task_create(NULL, (const char *)"km4_log_task", (void *)rtl8730e_km4_logtask, NULL, CONFIG_RTL8730E_KM4_LOGTASK_STACK, CONFIG_RTL8730E_KM4_LOGTASK_PRIO)) {
 			dbg("Fail to create init km4/np logtask\n");
 			return;
 		}
