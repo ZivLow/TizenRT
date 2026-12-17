@@ -224,7 +224,12 @@ u32 ipc_send_message(u32 IPC_Dir, u8 IPC_ChNum, PIPC_MSG_STRUCT IPC_Msg)
 		break;
 
 	default:
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+		/* TizenRT customization: fix IPCx -Wnull-dereference. Should not come here as assert_param(IS_IPC_DIR_MODE(IPC_Dir)); above should catch it first */
+		return IPC_SEND_TIMEOUT;
+#else
 		break;
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 	}
 
 	if (IPCx->IPC_TX_DATA & (BIT(IPC_ChNum + ipc_shift))) {
