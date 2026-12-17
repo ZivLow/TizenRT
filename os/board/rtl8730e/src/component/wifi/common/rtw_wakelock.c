@@ -48,6 +48,7 @@ void rtw_release_wakelock(void)
 void rtw_wakelock_timeout(u32 timeoutms)
 {
 #if CONFIG_PLATFORM_TIZENRT_OS
+	(void)timeoutms;
   /* TIZEN_RT_NOT_REQUIRED */
 #else
 	if (pmu_yield_os_check()) {

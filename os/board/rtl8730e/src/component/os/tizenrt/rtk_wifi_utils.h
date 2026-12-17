@@ -89,9 +89,6 @@ typedef struct rtw_scan_handler_result {
 
 typedef void (*rtk_network_link_callback_t)(rtk_reason_t *reason);
 
-//typedef rtw_result_t (*rtw_scan_result_handler_t)(rtw_scan_handler_result_t* malloced_scan_result);
-static s32 app_scan_result_handler(unsigned int scanned_AP_num, void *user_data);
-
 extern int8_t WiFiRegisterLinkCallback(rtk_network_link_callback_t link_up, rtk_network_link_callback_t link_down);
 extern int8_t cmd_wifi_on(WiFi_InterFace_ID_t interface_id);
 extern int8_t cmd_wifi_off(void);
