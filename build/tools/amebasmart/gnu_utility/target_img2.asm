@@ -117400,15 +117400,15 @@ Disassembly of section .xip_image2.text:
 
 0d059dbc <km4_application_git_rev>:
  d059dbc:	6d6b 5f34 7061 6c70 6369 7461 6f69 5f6e     km4_application_
- d059dcc:	6576 5f72 3336 3062 3066 3839 6333 325f     ver_63b0f0983c_2
- d059ddc:	3230 2f36 3231 302f 2d34 3631 323a 3a38     026/12/04-16:28:
- d059dec:	3033                                         30.
+ d059dcc:	6576 5f72 3663 3861 6336 6266 6337 325f     ver_c6a86cfb7c_2
+ d059ddc:	3230 2f36 3231 312f 2d37 3131 303a 3a36     026/12/17-11:06:
+ d059dec:	3133                                         31.
 
 0d059def <lib_wifi_com_sec_git_rev>:
  d059def:	696c 5f62 6977 6966 635f 6d6f 735f 6365     lib_wifi_com_sec
- d059dff:	765f 7265 365f 6233 6630 3930 3338 5f63     _ver_63b0f0983c_
- d059e0f:	3032 3632 312f 2f32 3430 312d 3a36 3832     2026/12/04-16:28
- d059e1f:	333a 0030                                   :30.
+ d059dff:	765f 7265 635f 6136 3638 6663 3762 5f63     _ver_c6a86cfb7c_
+ d059e0f:	3032 3632 312f 2f32 3731 312d 3a31 3630     2026/12/17-11:06
+ d059e1f:	333a 0031                                   :31.
 
 0d059e23 <__git_ver_table_end__>:
 	...
