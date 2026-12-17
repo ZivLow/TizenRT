@@ -64,7 +64,7 @@ void os_wrapper_timer_wrapper(void *timer)
 	}
 	rtos_mutex_give(_rtw_timer_mutex);
 
-	if (plist == &os_wrapper_timer_table) {
+	if (plist == &os_wrapper_timer_table || timer_list == NULL) {
 		dbg("find timer_entry fail\n");
 		return;
 	}
@@ -177,6 +177,7 @@ int rtos_timer_create(rtos_timer_t *pp_handle, const char *p_timer_name, uint32_
 
 int rtos_timer_delete(rtos_timer_t p_handle, uint32_t wait_ms)
 {
+	(void)wait_ms;
 	int ret;
 	_list *plist;
 	struct os_wrapper_timer_list *timer;
@@ -241,6 +242,7 @@ int rtos_timer_delete(rtos_timer_t p_handle, uint32_t wait_ms)
 
 int rtos_timer_start(rtos_timer_t p_handle, uint32_t wait_ms)
 {
+	(void)wait_ms;
 	int ret;
 	struct os_wrapper_timer_list *timer;
 
@@ -279,6 +281,7 @@ int rtos_timer_start(rtos_timer_t p_handle, uint32_t wait_ms)
 
 int rtos_timer_stop(rtos_timer_t p_handle, uint32_t wait_ms)
 {
+	(void)wait_ms;
 	struct os_wrapper_timer_list *timer;
 
 	if (p_handle == NULL) {
@@ -304,6 +307,7 @@ int rtos_timer_stop(rtos_timer_t p_handle, uint32_t wait_ms)
 
 int rtos_timer_change_period(rtos_timer_t p_handle, uint32_t interval_ms, uint32_t wait_ms)
 {
+	(void)wait_ms;
 	int ret;
 	struct os_wrapper_timer_list *timer;
 
