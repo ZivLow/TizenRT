@@ -112,6 +112,7 @@ int rtos_task_delete(rtos_task_t p_handle)
 
 int rtos_task_suspend(rtos_task_t p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;
@@ -119,6 +120,7 @@ int rtos_task_suspend(rtos_task_t p_handle)
 
 int rtos_task_resume(rtos_task_t p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 	return FAIL;
@@ -170,6 +172,7 @@ int rtos_task_priority_set(rtos_task_t p_handle, uint16_t priority)
 
 void rtos_create_secure_context(uint32_t size)
 {
+	(void)size;
 	/* TIZEN_RT_NOT_REQUIRED */
 	dbg("%s not implemented\n", __FUNCTION__);
 }

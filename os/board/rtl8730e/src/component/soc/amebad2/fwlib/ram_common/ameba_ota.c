@@ -126,6 +126,8 @@ SBOOT_FAIL:
 
 static int BOOT_LoadSubImage_OTA(SubImgInfo_TypeDef *SubImgInfo, u32 StartAddr, u8 Num, char **ImgName, u8 ErrLog)
 {
+	(void)ErrLog;
+	(void)ImgName;
 	IMAGE_HEADER ImgHdr;
 	u32 DstAddr, Len;
 	u32 i;

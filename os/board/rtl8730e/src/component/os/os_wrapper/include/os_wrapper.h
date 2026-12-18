@@ -181,11 +181,6 @@ typedef void *thread_context;
 #define time_after_eq(a, b)	((long)(a) - (long)(b) >= 0)
 #define time_before_eq(a, b)	time_after_eq(b, a)
 
-extern int rtw_if_wifi_thread(char *name);
-
-int rtw_printf(const char *format,...);
-int rtw_printf_info(const char *format,...);
-
 #if (defined CONFIG_PLATFORM_8711B) || (defined CONFIG_PLATFORM_8721D)
 extern u32 random_seed;
 #endif

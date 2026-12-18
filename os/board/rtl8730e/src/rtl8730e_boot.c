@@ -263,7 +263,7 @@ void board_i2c_initialize(void)
 void board_gpio_initialize(void)
 {
 #ifdef CONFIG_GPIO
-	int i;
+	size_t i;
 	struct gpio_lowerhalf_s *lower;
 
 	struct {
@@ -318,7 +318,7 @@ void amebasmart_mount_partitions(void)
 		return;
 	}
 #elif defined(CONFIG_MTD_W25N)
-	mtd = w25n_initialize(spi);
+	mtd = (struct mtd_dev_s *)w25n_initialize(spi);
 	if (mtd == NULL) {
 		lldbg("w25n Init failed\n");
 		return;

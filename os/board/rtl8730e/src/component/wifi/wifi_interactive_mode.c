@@ -261,6 +261,7 @@ int8_t cmd_wifi_ap(trwifi_softap_config_s *softap_config)
 
 int8_t cmd_wifi_connect(trwifi_ap_config_s *ap_connect_config, void *arg, uint32_t ap_channel)
 {
+	(void)arg;
 	int ret;
 
 	char *ssid;
@@ -330,7 +331,7 @@ int8_t cmd_wifi_connect(trwifi_ap_config_s *ap_connect_config, void *arg, uint32
 	default:
 		while (1) {
 			security_type = _get_ap_security_mode((char *)ssid, &security_type, (u8 *) &ap_channel);
-			if (security_type >= 0)
+			if ((int)security_type >= 0)
 				break;
 
 			security_retry_count++;
@@ -410,6 +411,7 @@ extern int netdev_ifrioctl(FAR struct socket *sock, int cmd, FAR struct ifreq *r
 
 int8_t cmd_wifi_on(WiFi_InterFace_ID_t interface_id)
 {
+	(void)interface_id;
 	struct rtw_wifi_setting setting;
 	wifi_get_setting(STA_WLAN_INDEX, &setting);
 

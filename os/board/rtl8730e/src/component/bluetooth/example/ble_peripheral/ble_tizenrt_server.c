@@ -241,7 +241,7 @@ trble_result_e rtw_ble_server_charact_notify(trble_attr_handle attr_handle, trbl
 
 	param.data = (void *)osif_mem_alloc(0, data_length);
 	if (!param.data) {
-		osif_mem_free(param.data);
+		osif_mem_free((void *)param.data);
 		BT_LOGE("Memory allocation failed \r\n");
 		return TRBLE_FAIL;
 	}
@@ -261,11 +261,11 @@ trble_result_e rtw_ble_server_charact_notify(trble_attr_handle attr_handle, trbl
 	param.seq = 0;
 
 	if (RTK_BT_OK != rtk_bt_gatts_notify(&param)) {
-		osif_mem_free(param.data);
+		osif_mem_free((void *)param.data);
 		BT_LOGE("Send notify fail \r\n");
 		return TRBLE_FAIL;
 	}
-	osif_mem_free(param.data);
+	osif_mem_free((void *)param.data);
 	return TRBLE_SUCCESS;
 }
 
@@ -286,7 +286,7 @@ trble_result_e rtw_ble_server_charact_indicate(trble_attr_handle attr_handle, tr
 
 	param.data = (void *)osif_mem_alloc(0, data_length);
 	if (!param.data) {
-		osif_mem_free(param.data);
+		osif_mem_free((void *)param.data);
 		BT_LOGE("Memory allocation failed \r\n");
 		return TRBLE_FAIL;
 	}
@@ -306,11 +306,11 @@ trble_result_e rtw_ble_server_charact_indicate(trble_attr_handle attr_handle, tr
 	param.seq = 0;
 
 	if (RTK_BT_OK != rtk_bt_gatts_indicate(&param)) {
-		osif_mem_free(param.data);
+		osif_mem_free((void *)param.data);
 		BT_LOGE("Send indication fail \r\n");
 		return TRBLE_FAIL;
 	}
-	osif_mem_free(param.data);
+	osif_mem_free((void *)param.data);
 	return TRBLE_SUCCESS;
 }
 
@@ -650,7 +650,7 @@ trble_result_e rtw_ble_server_start_adv(void)
 	rtk_bt_le_adv_param_t adv_param;
 	adv_param.interval_min = rtw_ble_server_adv_interval;
 	adv_param.interval_max = rtw_ble_server_adv_interval;
-	adv_param.type = rtw_ble_server_adv_type;
+	adv_param.type = (rtk_bt_le_adv_type_t)rtw_ble_server_adv_type;
 	adv_param.own_addr_type = RTK_BT_LE_ADDR_TYPE_PUBLIC;
 	adv_param.channel_map = RTK_BT_LE_ADV_CHNL_ALL;
 	adv_param.filter_policy = RTK_BT_LE_ADV_FILTER_ALLOW_SCAN_ANY_CON_ANY;
@@ -833,7 +833,7 @@ trble_result_e rtw_ble_server_get_bonded_device(trble_bonded_device_list_s* bond
 	*device_count = bond_num;
 	for (int i = 0; i < bond_num; i++) {
 		memcpy(bonded_device_list[i].bd_addr.mac, bond_info[i].remote_addr.addr_val, TRBLE_BD_ADDR_MAX_LEN);
-		bonded_device_list[i].bd_addr.type = bond_info[i].remote_addr.type;
+		bonded_device_list[i].bd_addr.type = (trble_addr_type_e)bond_info[i].remote_addr.type;
 		BT_LOGD("bond_dev[%d]: bd 0x%02x%02x%02x%02x%02x%02x, addr_type %d \r\n",
 						i,
 						bonded_device_list[i].bd_addr.mac[5],

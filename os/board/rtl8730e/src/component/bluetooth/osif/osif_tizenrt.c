@@ -187,6 +187,7 @@ bool osif_task_delete(void *p_handle)
 /****************************************************************************/
 bool osif_task_suspend(void *p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	BT_LOGE("%s not implemented \r\n", __FUNCTION__);
 	return false;
@@ -197,6 +198,7 @@ bool osif_task_suspend(void *p_handle)
 /****************************************************************************/
 bool osif_task_resume(void *p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	BT_LOGE("%s not implemented \r\n", __FUNCTION__);
 	return false;
@@ -311,6 +313,8 @@ void osif_signal_deinit(void)
 /****************************************************************************/
 bool osif_task_signal_send(void *p_handle, uint32_t signal)
 {
+	(void)p_handle;
+	(void)signal;
 	return osif_sem_give(osif_sig_handle);
 }
 
@@ -319,6 +323,7 @@ bool osif_task_signal_send(void *p_handle, uint32_t signal)
 /****************************************************************************/
 bool osif_task_signal_recv(uint32_t *p_handle, uint32_t wait_ms)
 {
+	(void)p_handle;
 	return osif_sem_take(osif_sig_handle, wait_ms);
 }
 
@@ -327,6 +332,7 @@ bool osif_task_signal_recv(uint32_t *p_handle, uint32_t wait_ms)
 /****************************************************************************/
 bool osif_task_signal_clear(void *p_handle)
 {
+	(void)p_handle;
 	/* TIZEN_RT_NOT_REQUIRED */
 	BT_LOGE("%s not implemented \r\n", __FUNCTION__);
 	return false;
@@ -359,6 +365,7 @@ void osif_unlock(uint32_t flags)
 /****************************************************************************/
 bool osif_sem_create(void **pp_handle, uint32_t init_count, uint32_t max_count)
 {
+	(void)max_count;
 	sem_t *sem;
 
 	if (!pp_handle) {
@@ -728,6 +735,9 @@ bool osif_msg_recv(void *p_handle, void *p_msg, uint32_t wait_ms)
 /****************************************************************************/
 bool osif_msg_peek(void *p_handle, void *p_msg, uint32_t wait_ms)
 {
+	(void)p_handle;
+	(void)p_msg;
+	(void)wait_ms;
 	/* TIZEN_RT_NOT_REQUIRED */
 	BT_LOGE("%s not implemented \r\n", __FUNCTION__);
 	return false;
@@ -738,6 +748,7 @@ bool osif_msg_peek(void *p_handle, void *p_msg, uint32_t wait_ms)
 /****************************************************************************/
 void *osif_mem_alloc(RAM_TYPE ram_type, size_t size)
 {
+	(void)ram_type;
 	u8 *pbuf = kmm_malloc(size);
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
 	if (pbuf) {
@@ -752,6 +763,7 @@ void *osif_mem_alloc(RAM_TYPE ram_type, size_t size)
 /****************************************************************************/
 void *osif_mem_aligned_alloc(RAM_TYPE ram_type, size_t size, uint8_t alignment)
 {
+	(void)ram_type;
 	if ((size & OSIF_ALIGN_MASK) != 0x00) {
 		size += (OSIF_ALIGN - (size & OSIF_ALIGN_MASK));
 	}
@@ -786,6 +798,7 @@ void osif_mem_aligned_free(void *p_block)
 /****************************************************************************/
 size_t osif_mem_peek(RAM_TYPE ram_type)
 {
+	(void)ram_type;
 	/* Trace log uses the API, may ignore it if difficult to implement */
 	/* TIZEN_RT_NOT_REQUIRED */
 	BT_LOGE("%s not implemented \r\n", __FUNCTION__);
@@ -1134,6 +1147,7 @@ bool osif_timer_dump(void)
 /****************************************************************************/
 void osif_create_secure_context(uint32_t size)
 {
+	(void)size;
 	/* TIZEN_RT_NOT_REQUIRED */
 	BT_LOGE("%s not implemented \r\n", __FUNCTION__);
 }

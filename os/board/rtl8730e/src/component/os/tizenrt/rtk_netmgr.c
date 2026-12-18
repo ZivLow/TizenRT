@@ -74,10 +74,11 @@ struct trwifi_ops g_trwifi_drv_ops = {
 };
 
 static trwifi_scan_list_s *g_scan_list;
-static int g_scan_num;
+static uint32_t g_scan_num;
 extern struct netdev *ameba_nm_dev_wlan0;
 extern struct netdev *ameba_nm_dev_wlan1;
 static s32 app_scan_result_handler_legacy(rtw_scan_handler_result_t *malloced_scan_result);
+static s32 app_scan_result_handler(unsigned int scanned_AP_num, void *user_data);
 #ifndef CONFIG_ENABLE_HOMELYNK
 int softap_flag = 0;
 #endif //#ifndef CONFIG_ENABLE_HOMELYNK
@@ -95,7 +96,7 @@ struct ap_scan_list {
 };
 typedef struct ap_scan_list ap_scan_list_s;
 
-static int valid_ch_list[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 149, 153, 157, 161, 165};
+static unsigned int valid_ch_list[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 149, 153, 157, 161, 165};
 static int valid_ch_list_size = sizeof(valid_ch_list)/sizeof(valid_ch_list[0]);
 static ap_scan_list_s *saved_scan_list = NULL;
 static uint32_t scan_number = 0;
@@ -104,6 +105,7 @@ static _mutex scanlistbusy;	//protects shared variables saved_scan_list,scan_num
 
 static void _scan_timer_handler(void *FunctionContext)
 {
+	(void)FunctionContext;
 	vddbg("scan Timer expired : release saved scan list\r\n");
 
 	rtos_mutex_take(scanlistbusy, MUTEX_WAIT_TIMEOUT);
@@ -157,8 +159,9 @@ static int save_scan_list(trwifi_scan_list_s *p_scan_list)
 		scan_number++;
 	}
 
-	if (scan_number != g_scan_num)
+	if (scan_number != g_scan_num) {
 		vddbg("Total scan list temp = %d, g_scan = %d\n", scan_number, g_scan_num);
+	}
 	rtos_mutex_give(scanlistbusy);
 
 	return RTK_SUCCESS;
@@ -360,6 +363,7 @@ trwifi_result_e wifi_netmgr_utils_deinit(struct netdev *dev)
 
 trwifi_result_e wifi_netmgr_utils_scan_ap(struct netdev *dev, trwifi_scan_config_s *config)
 {
+	(void)dev;
 	g_scan_num = 0;
 	g_scan_list = NULL;
 	char *channel_list = NULL;
@@ -440,9 +444,10 @@ trwifi_result_e wifi_netmgr_utils_scan_ap(struct netdev *dev, trwifi_scan_config
 
 trwifi_result_e wifi_netmgr_utils_scan_multi_ap(struct netdev *dev, trwifi_scan_multi_configs_s *config)
 {
+	(void)dev;
 	g_scan_num = 0;
 	g_scan_list = NULL;
-	int i = 0;
+	unsigned int i = 0;
 	int j = 0;
 	char ch_valid = 0;
 	char scan_all_ch = 0;
@@ -534,6 +539,7 @@ trwifi_result_e wifi_netmgr_utils_scan_multi_ap(struct netdev *dev, trwifi_scan_
 
 trwifi_result_e wifi_netmgr_utils_connect_ap(struct netdev *dev, trwifi_ap_config_s *ap_connect_config, void *arg)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_INVALID_ARGS;
 	if (!ap_connect_config) {
 		return wuret;
@@ -546,7 +552,7 @@ trwifi_result_e wifi_netmgr_utils_connect_ap(struct netdev *dev, trwifi_ap_confi
 
 	rtos_mutex_take(scanlistbusy, MUTEX_WAIT_TIMEOUT);
 	if (scan_number) {
-		int i;
+		uint32_t i;
 		for (i = 0 ; i < scan_number ; i++) {
 			if ((strncmp(saved_scan_list[i].ssid, ap_connect_config->ssid, ap_connect_config->ssid_length) == 0)
 				&& (ap_connect_config->ssid_length == saved_scan_list[i].ssid_length)
@@ -578,6 +584,8 @@ trwifi_result_e wifi_netmgr_utils_connect_ap(struct netdev *dev, trwifi_ap_confi
 
 trwifi_result_e wifi_netmgr_utils_disconnect_ap(struct netdev *dev, void *arg)
 {
+	(void)arg;
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 	int ret = cmd_wifi_disconnect();
 	if (ret == RTK_STATUS_SUCCESS) {
@@ -592,6 +600,7 @@ trwifi_result_e wifi_netmgr_utils_disconnect_ap(struct netdev *dev, void *arg)
 
 trwifi_result_e wifi_netmgr_utils_get_signal_quality(struct netdev *dev, trwifi_signal_quality *signal_quality)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_INVALID_ARGS;
 	int ret;
 
@@ -666,6 +675,7 @@ trwifi_result_e wifi_netmgr_utils_get_signal_quality(struct netdev *dev, trwifi_
 
 trwifi_result_e wifi_netmgr_utils_get_info(struct netdev *dev, trwifi_info *wifi_info)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_INVALID_ARGS;
 	if (wifi_info) {
 		wuret = TRWIFI_FAIL;
@@ -712,6 +722,7 @@ trwifi_result_e wifi_netmgr_utils_get_info(struct netdev *dev, trwifi_info *wifi
 
 trwifi_result_e wifi_netmgr_utils_get_wpa_supplicant_state(struct netdev *dev, trwifi_wpa_states *wpa_supplicant_state)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 	int key_mgmt = 0;
 	u8 previous_join_status;
@@ -759,6 +770,7 @@ trwifi_result_e wifi_netmgr_utils_get_wpa_supplicant_state(struct netdev *dev, t
 
 trwifi_result_e wifi_netmgr_utils_get_driver_info(struct netdev *dev, trwifi_driver_info *driver_info)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_SUCCESS;
 	char lib_ver[64];
 	if (wifi_get_lib_version(lib_ver) != RTK_FAIL){
@@ -772,6 +784,7 @@ trwifi_result_e wifi_netmgr_utils_get_driver_info(struct netdev *dev, trwifi_dri
 
 trwifi_result_e wifi_netmgr_utils_start_softap(struct netdev *dev, trwifi_softap_config_s *softap_config)
 {
+	(void)dev;
 	int i = 0;
 	int ch_valid = 0;
 
@@ -812,6 +825,7 @@ trwifi_result_e wifi_netmgr_utils_start_softap(struct netdev *dev, trwifi_softap
 
 trwifi_result_e wifi_netmgr_utils_start_sta(struct netdev *dev)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_SUCCESS;
 
 #ifndef CONFIG_ENABLE_HOMELYNK
@@ -823,6 +837,7 @@ trwifi_result_e wifi_netmgr_utils_start_sta(struct netdev *dev)
 
 trwifi_result_e wifi_netmgr_utils_stop_softap(struct netdev *dev)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 	int ret;
 	if (wifi_is_running(SOFTAP_WLAN_INDEX)) {
@@ -844,6 +859,8 @@ trwifi_result_e wifi_netmgr_utils_stop_softap(struct netdev *dev)
 
 trwifi_result_e wifi_netmgr_utils_set_autoconnect(struct netdev *dev, uint8_t check)
 {
+	(void)check;
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 	int ret = RTK_STATUS_SUCCESS; //TODO: Force result to success as autoreconnect is bypassed for now
 //	ret = wifi_set_autoreconnect(check);
@@ -858,6 +875,7 @@ trwifi_result_e wifi_netmgr_utils_set_autoconnect(struct netdev *dev, uint8_t ch
 
 trwifi_result_e wifi_netmgr_utils_set_bridge(struct netdev *dev, uint8_t control)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_SUCCESS;
 	if (control) {
 		g_bridge_on = TRUE;
@@ -870,6 +888,7 @@ trwifi_result_e wifi_netmgr_utils_set_bridge(struct netdev *dev, uint8_t control
 
 trwifi_result_e wifi_netmgr_utils_disable_11ax_mode(struct netdev *dev, uint8_t disable)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 	u8 connect_status = RTW_JOINSTATUS_UNKNOWN;
 	if (wifi_get_join_status(&connect_status) != RTK_SUCCESS) {
@@ -893,6 +912,7 @@ trwifi_result_e wifi_netmgr_utils_disable_11ax_mode(struct netdev *dev, uint8_t 
 
 trwifi_result_e wifi_netmgr_utils_ioctl(struct netdev *dev, trwifi_msg_s *msg)
 {
+	(void)dev;
 	if (msg->cmd == TRWIFI_MSG_SET_POWERMODE) {
 		int *mode = (int *)msg->data;
 		int lps_mode;
@@ -913,6 +933,7 @@ trwifi_result_e wifi_netmgr_utils_ioctl(struct netdev *dev, trwifi_msg_s *msg)
 
 trwifi_result_e wifi_netmgr_utils_set_chplan(struct netdev *dev, uint8_t chplan)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 
 	u8 connect_status = RTW_JOINSTATUS_UNKNOWN;
@@ -938,6 +959,7 @@ trwifi_result_e wifi_netmgr_utils_set_chplan(struct netdev *dev, uint8_t chplan)
 
 trwifi_result_e wifi_netmgr_utils_get_disconn_reason(struct netdev *dev, int *deauth_reason)
 {
+	(void)dev;
 	trwifi_result_e wuret = TRWIFI_FAIL;
 	*deauth_reason = wifi_get_last_reason();
 	wuret = TRWIFI_SUCCESS;
@@ -1103,7 +1125,7 @@ static s32 app_scan_result_handler_legacy(rtw_scan_handler_result_t *malloced_sc
 			g_scan_num = 1;
 		} else {
 			trwifi_scan_list_s *cur = g_scan_list;
-			int idx;
+			uint32_t idx;
 			for (idx = 1; idx < g_scan_num; idx++) {
 				cur = cur->next;
 			}
@@ -1117,8 +1139,9 @@ static s32 app_scan_result_handler_legacy(rtw_scan_handler_result_t *malloced_sc
 		trwifi_scan_list_s *p_scan_list = g_scan_list;
 
 		res = save_scan_list(p_scan_list);
-		if (res != RTK_SUCCESS)
+		if (res != RTK_SUCCESS) {
 			vddbg("\r\nFail to malloc scan_list\r\n");
+		}
 		TRWIFI_POST_SCANEVENT(ameba_nm_dev_wlan0, LWNL_EVT_SCAN_DONE, (void *)g_scan_list);
 		_free_scanlist();
 		if (g_scan_list) {

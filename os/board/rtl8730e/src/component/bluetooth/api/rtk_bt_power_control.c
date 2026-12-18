@@ -85,9 +85,9 @@ _WEAK void hci_platform_force_uart_rts(bool op)
 	(void) op;
 }
 
+#ifdef CONFIG_PM
 static bool rtk_bt_get_wakelock_status(void)
 {
-#ifdef CONFIG_PM
 	uint32_t lock_status = pmu_get_wakelock_status();
 	BT_LOGD("[BT_PS] lock_status = 0x%x\r\n", lock_status);
 
@@ -96,9 +96,9 @@ static bool rtk_bt_get_wakelock_status(void)
 	} else {
 		return false;   //Already release bt wake lock
 	}
-#endif //#ifdef CONFIG_PM
 	return false;       //Already acquire bt wake lock
 }
+#endif //#ifdef CONFIG_PM
 
 void rtk_bt_release_wakelock(void)
 {
@@ -124,6 +124,7 @@ void rtk_bt_acquire_wakelock(void)
 #endif //#ifdef CONFIG_PM
 }
 
+#ifdef CONFIG_PM
 static void rtk_bt_enable_bt_wake_host(void)
 {
 	if (irq_get_pending(BT_WAKE_HOST_IRQ)) {
@@ -188,6 +189,7 @@ static uint32_t rtk_bt_wake_host_irq_handler(void *data)
 
 	return 1;
 }
+#endif //#ifdef CONFIG_PM
 
 void rtk_bt_power_save_init(rtk_bt_ps_callback p_suspend_callback, rtk_bt_ps_callback p_resume_callback)
 {
@@ -198,6 +200,9 @@ void rtk_bt_power_save_init(rtk_bt_ps_callback p_suspend_callback, rtk_bt_ps_cal
 	pmu_register_sleep_callback(PMU_BT_DEVICE, (PSM_HOOK_FUN)rtk_bt_suspend, NULL, (PSM_HOOK_FUN)rtk_bt_resume, NULL);
 
 	InterruptRegister((IRQ_FUN)rtk_bt_wake_host_irq_handler, BT_WAKE_HOST_IRQ, (u32)NULL, INT_PRI_LOWEST);
+#else
+	(void)p_suspend_callback;
+	(void)p_resume_callback;
 #endif //#ifdef CONFIG_PM
 }
 

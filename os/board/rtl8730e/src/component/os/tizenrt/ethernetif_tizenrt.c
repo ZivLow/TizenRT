@@ -95,6 +95,7 @@ extern int softap_flag;
  */
 err_t low_level_output(struct netdev *dev, uint8_t *data, uint16_t dlen)
 {
+	(void)dev;
 	struct eth_drv_sg sg_list[MAX_ETH_DRV_SG];
 	int sg_len = 0;
 	int ret = 0;
