@@ -136,7 +136,7 @@ static int save_scan_list(trwifi_scan_list_s *p_scan_list)
 	rtw_set_timer(&(scan_timer), SCAN_TIMER_DURATION);
 
 	scan_number	 = 0;
-	saved_scan_list = (ap_scan_list_s *)rtos_mem_malloc(sizeof(ap_scan_list_s) * g_scan_num);
+	saved_scan_list = (ap_scan_list_s *)rtos_mem_zmalloc(sizeof(ap_scan_list_s) * g_scan_num);
 	if (saved_scan_list == NULL) {
 		if (scan_timer.timer_hdl != NULL) {
 			rtw_cancel_timer(&(scan_timer));
@@ -382,7 +382,7 @@ trwifi_result_e wifi_netmgr_utils_scan_ap(struct netdev *dev, trwifi_scan_config
 
 		if (ch_valid) {
 			/* If Channel Information is given by User */
-			channel_list = (char *)malloc(1); //only do 1 channel instead of multiple channels for now
+			channel_list = (char *)rtos_mem_zmalloc(1); //only do 1 channel instead of multiple channels for now
 			if (!channel_list) {
 				printf("[ATWs]ERROR: Can't malloc memory for channel list\n\r");
 				return TRWIFI_FAIL;
@@ -420,7 +420,7 @@ trwifi_result_e wifi_netmgr_utils_scan_ap(struct netdev *dev, trwifi_scan_config
 
 		if (wifi_scan_networks(&scan_param, 0) != RTK_SUCCESS) {
 			if (channel_list) {
-				free(channel_list);
+				rtos_mem_free(channel_list);
 			}
 			return TRWIFI_FAIL;
 		}
@@ -433,7 +433,7 @@ trwifi_result_e wifi_netmgr_utils_scan_ap(struct netdev *dev, trwifi_scan_config
 
 	nvdbg("[RTK] WIFi Scan success\n");
 	if (channel_list) {
-		free(channel_list);
+		rtos_mem_free(channel_list);
 	}
 	return TRWIFI_SUCCESS;
 }
