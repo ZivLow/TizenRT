@@ -62,7 +62,7 @@ extern void *bt_log_mtx;
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 void rtk_tizenrt_bt_log_level(uint8_t level);
-void rtk_tizenrt_bt_print(uint8_t level, const char *fmt, ...);
+void rtk_tizenrt_bt_print(uint8_t level, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 #define BT_LOGA(fmt,...)  rtk_tizenrt_bt_print(BT_LOG_LEVEL_ALWAYS, fmt, ##__VA_ARGS__)
 #define BT_LOGE(fmt,...)  rtk_tizenrt_bt_print(BT_LOG_LEVEL_ERROR, fmt, ##__VA_ARGS__)
 #define BT_LOGD(fmt,...)  rtk_tizenrt_bt_print(BT_LOG_LEVEL_DEBUG, fmt, ##__VA_ARGS__)
@@ -73,7 +73,12 @@ void rtk_tizenrt_bt_print(uint8_t level, const char *fmt, ...);
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 
 /* [60344458] 01 02 0a 0b ...*/
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+void rtk_tizenrt_bt_dumpd(const char *str, void *buf, uint16_t len);
+#define BT_DUMPD(_str, _buf, _len) rtk_tizenrt_bt_dumpd(_str, _buf, _len)
+#else
 #define BT_DUMPD(_str, _buf, _len) BT_BUF_PRINT(BT_LOG_LEVEL_DEBUG, _str, _buf, _len)
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 /* 01 02 0a 0b ...*/
 #define BT_DUMPA(_str, _buf, _len) rtk_bt_log_dump(1, _str, _buf, _len)
 /* 0201 0b0a ...*/

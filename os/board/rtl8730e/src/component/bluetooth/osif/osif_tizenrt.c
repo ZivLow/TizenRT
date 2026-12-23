@@ -175,7 +175,7 @@ bool osif_task_delete(void *p_handle)
 	pid_t pid = (pid_t) ((uint32_t) p_handle);
 
 	if (task_delete(pid) != OK) {
-		BT_LOGE("Delete task 0x%x fail \r\n", p_handle);
+		BT_LOGE("Delete task 0x%x fail \r\n", (unsigned int)p_handle);
 		return _FAIL;
 	}
 
@@ -615,7 +615,7 @@ bool osif_msg_queue_delete(void *p_handle)
 
 	if (mq_close((mqd_t) p_handle) != OK) {
 		ret = get_errno();
-		BT_LOGE("mq 0x%x close fail: %d \r\n", p_handle, ret);
+		BT_LOGE("mq 0x%x close fail: %d \r\n", (unsigned int)p_handle, ret);
 		return _FAIL;
 	}
 

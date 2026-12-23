@@ -47,6 +47,7 @@ void rtk_bt_log_deinit(void)
 #endif
 }
 
+#ifndef CONFIG_PLATFORM_TIZENRT_OS
 void rtk_bt_log_dump(uint8_t unit, const char *str, void *buf, uint16_t len)
 {
 	int i = 0;
@@ -93,6 +94,7 @@ void rtk_bt_log_dumphex(const char *str, void *buf, uint16_t len, bool reverse)
 	RTK_LOGS(NOTAG, RTK_LOG_ALWAYS, "\r\n");
 	BT_LOG_MUTEX_GIVE
 }
+#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
 
 void rtk_bt_fw_log_open(void)
 {
@@ -151,17 +153,83 @@ void rtk_tizenrt_bt_log_level(uint8_t level)
 void rtk_tizenrt_bt_print(uint8_t level, const char *fmt, ...)
 {
 	if (level <= bt_log_level) {
-		u8 tmp_buffer[256] = { 0 };
+		u8 tmp_buffer[256];
 		va_list arglist;
+		int n;
 
 		va_start(arglist, fmt);
-		vsnprintf((char *)tmp_buffer, sizeof(tmp_buffer), fmt, arglist);
+		n = vsnprintf((char *)tmp_buffer, sizeof(tmp_buffer), fmt, arglist);
 		va_end(arglist);
+
+		if (n >= (int)sizeof(tmp_buffer)) {
+			/* Cut message: keep a line ending so the next log does not join this line. */
+			memcpy(tmp_buffer + sizeof(tmp_buffer) - 3, "\r\n", 3);
+		}
 
 		if (osif_task_context_check()) {
 			dbg_noarg("%s", tmp_buffer);
 		} else {
 			lldbg_noarg("%s", tmp_buffer);
+		}
+	}
+}
+
+/* One print call per row rather than per byte, so other logs are less likely to split a row. */
+static void rtk_tizenrt_bt_dump_rows(uint8_t level, uint8_t unit, int num, bool show_addr, const char *str, void *buf, uint16_t len)
+{
+	char line[64];	/* widest row: 16 x "xx " */
+	int pos = 0;
+
+	if (level > bt_log_level || !buf || !len) {
+		return;
+	}
+
+	for (int i = 0; i < len; i++) {
+		uint8_t *p = (uint8_t *)buf + i * unit;
+
+		if (show_addr && pos == 0) {
+			pos = snprintf(line, sizeof(line), "[%08x] ", (unsigned int)(uintptr_t)p);
+		}
+		if (unit == 4) {
+			pos += snprintf(line + pos, sizeof(line) - pos, "%08x ", (unsigned int)_LE_TO_U32(p));
+		} else if (unit == 2) {
+			pos += snprintf(line + pos, sizeof(line) - pos, "%04x ", _LE_TO_U16(p));
+		} else {
+			pos += snprintf(line + pos, sizeof(line) - pos, "%02x ", *p);
+		}
+		if ((i + 1) % num == 0 || (i + 1) == len) {
+			bool first = i < num;
+
+			rtk_tizenrt_bt_print(level, "%s%s%s\r\n", first ? str : "", first && show_addr ? "\r\n" : "", line);
+			pos = 0;
+		}
+	}
+}
+
+void rtk_bt_log_dump(uint8_t unit, const char *str, void *buf, uint16_t len)
+{
+	rtk_tizenrt_bt_dump_rows(BT_LOG_LEVEL_ALWAYS, unit, 16 / unit, false, str, buf, len);
+}
+
+void rtk_tizenrt_bt_dumpd(const char *str, void *buf, uint16_t len)
+{
+	rtk_tizenrt_bt_dump_rows(BT_LOG_LEVEL_DEBUG, 1, 8, true, str, buf, len);
+}
+
+void rtk_bt_log_dumphex(const char *str, void *buf, uint16_t len, bool reverse)
+{
+	char line[65];	/* 32 bytes per print call */
+	int pos = 0;
+
+	if (!buf || !len) {
+		return;
+	}
+
+	for (int i = 0; i < len; i++) {
+		pos += snprintf(line + pos, sizeof(line) - pos, "%02x", *((uint8_t *)buf + (reverse ? len - 1 - i : i)));
+		if ((i + 1) % 32 == 0 || (i + 1) == len) {
+			BT_LOGD("%s%s%s", i < 32 ? str : "", line, (i + 1) == len ? "\r\n" : "");
+			pos = 0;
 		}
 	}
 }

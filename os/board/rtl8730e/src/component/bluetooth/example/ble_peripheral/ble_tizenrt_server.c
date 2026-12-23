@@ -35,7 +35,8 @@ extern TIZENERT_SRV_DATABASE tizenrt_ble_srv_database[7];
 trble_result_e rtw_ble_server_init(trble_server_init_config* init_parm)
 {
 	if (init_parm == NULL || init_parm->profile == NULL || init_parm->profile_count == 0) {
-		BT_LOGE("Invalid parameters 0x%x 0x%x %d \r\n", init_parm, init_parm->profile, init_parm->profile_count);
+		BT_LOGE("Invalid parameters 0x%x 0x%x %d \r\n", (unsigned int)init_parm,
+				init_parm ? (unsigned int)init_parm->profile : 0, init_parm ? init_parm->profile_count : 0);
 		return TRBLE_INVALID_ARGS;
 	}
 
