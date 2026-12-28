@@ -32,6 +32,7 @@
 #include "lwip/ip4_addr.h"
 #include "lwip/tcpip.h"
 #include "rtk_wifi_utils.h"
+#include <tinyara/net/net.h>
 #include <tinyara/net/if/wifi.h>
 #include <netutils/netlib.h>
 #include <net/if.h>
@@ -116,7 +117,7 @@ static int _find_ap_from_scan_buf(char *target_ssid, void *user_data, int ap_num
 		return -1;
 	}
 
-	if (wifi_get_scan_records((unsigned int *)&ap_num, scanned_AP_list) < 0) {
+	if (wifi_get_scan_records((u32 *)&ap_num, scanned_AP_list) < 0) {
 		rtos_mem_free((void *)scanned_AP_list);
 		return -1;
 	}
@@ -265,7 +266,7 @@ int8_t cmd_wifi_connect(trwifi_ap_config_s *ap_connect_config, void *arg, uint32
 	int ret;
 
 	char *ssid;
-	unsigned int security_type;
+	u32 security_type;
 	char *password;
 	int ssid_len;
 	int password_len;

@@ -74,11 +74,11 @@ struct trwifi_ops g_trwifi_drv_ops = {
 };
 
 static trwifi_scan_list_s *g_scan_list;
-static uint32_t g_scan_num;
+static unsigned int g_scan_num;
 extern struct netdev *ameba_nm_dev_wlan0;
 extern struct netdev *ameba_nm_dev_wlan1;
 static s32 app_scan_result_handler_legacy(rtw_scan_handler_result_t *malloced_scan_result);
-static s32 app_scan_result_handler(unsigned int scanned_AP_num, void *user_data);
+static s32 app_scan_result_handler(u32 scanned_AP_num, void *user_data);
 #ifndef CONFIG_ENABLE_HOMELYNK
 int softap_flag = 0;
 #endif //#ifndef CONFIG_ENABLE_HOMELYNK
@@ -99,7 +99,7 @@ typedef struct ap_scan_list ap_scan_list_s;
 static unsigned int valid_ch_list[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 149, 153, 157, 161, 165};
 static int valid_ch_list_size = sizeof(valid_ch_list)/sizeof(valid_ch_list[0]);
 static ap_scan_list_s *saved_scan_list = NULL;
-static uint32_t scan_number = 0;
+static unsigned int scan_number = 0;
 static _timer scan_timer;
 static _mutex scanlistbusy;	//protects shared variables saved_scan_list,scan_number and scan_timer
 
@@ -177,7 +177,7 @@ static void _free_scanlist(void)
 	g_scan_num = 0;
 }
 
-static s32 app_scan_result_handler(unsigned int scanned_AP_num, void *user_data)
+static s32 app_scan_result_handler(u32 scanned_AP_num, void *user_data)
 {
 	/* To avoid gcc warnings */
 	(void) user_data;
@@ -546,7 +546,7 @@ trwifi_result_e wifi_netmgr_utils_connect_ap(struct netdev *dev, trwifi_ap_confi
 	}
 
 	int ret;
-	uint32_t ap_channel;
+	unsigned int ap_channel;
 	wuret = TRWIFI_FAIL;
 	ap_channel = 0;
 
