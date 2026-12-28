@@ -1002,7 +1002,7 @@ uint32_t ftl_secure_save_to_storage(void *pdata_tmp, uint16_t offset, uint16_t s
 	
 	ret = ameba_ftl_save_to_storage(tmp_buff, pdata_tmp, offset, size);
 	if (ret != FTL_WRITE_SUCCESS) {
-		FTL_PRINTF(FTL_LEVEL_INFO, "[ftl] ameba_ftl_save_to_storage ret: %x \n", ret);
+		FTL_PRINTF(FTL_LEVEL_INFO, "[ftl] ameba_ftl_save_to_storage ret: %lx \n", ret);
 	}
 
 	kmm_free(tmp_buff);
@@ -1016,7 +1016,7 @@ uint32_t ftl_secure_load_from_storage(void *pdata_tmp, uint16_t offset, uint16_t
 
 	ret = ameba_ftl_load_from_storage(pdata_tmp, offset, size);
 	if (ret != FTL_READ_SUCCESS) {
-		FTL_PRINTF(FTL_LEVEL_INFO, "[ftl] ameba_ftl_load_from_storage ret: %x \n", ret);
+		FTL_PRINTF(FTL_LEVEL_INFO, "[ftl] ameba_ftl_load_from_storage ret: %lx \n", ret);
 	}
 
 	return ret;
@@ -1452,7 +1452,7 @@ uint32_t ftl_init(uint32_t u32PageStartAddr, uint8_t pagenum)
 #if defined(CONFIG_AMEBASMART_TRUSTZONE) && (FTL_SECURE == 1)
 		uint32_t ret = ftl_secure_init();
 		if (0 != ret) {
-			FTL_PRINTF(FTL_LEVEL_ERROR, "ftl_secure_init fail, ret: %d!", ret);
+			FTL_PRINTF(FTL_LEVEL_ERROR, "ftl_secure_init fail, ret: %lu!", ret);
 		}
 #endif
 	ftl_getstatusbits();

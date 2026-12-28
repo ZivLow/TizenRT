@@ -62,7 +62,7 @@ extern void *bt_log_mtx;
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 void rtk_tizenrt_bt_log_level(uint8_t level);
-void rtk_tizenrt_bt_print(uint8_t level, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+void rtk_tizenrt_bt_print(uint8_t level, const char *fmt, ...);
 #define BT_LOGA(fmt,...)  rtk_tizenrt_bt_print(BT_LOG_LEVEL_ALWAYS, fmt, ##__VA_ARGS__)
 #define BT_LOGE(fmt,...)  rtk_tizenrt_bt_print(BT_LOG_LEVEL_ERROR, fmt, ##__VA_ARGS__)
 #define BT_LOGD(fmt,...)  rtk_tizenrt_bt_print(BT_LOG_LEVEL_DEBUG, fmt, ##__VA_ARGS__)
