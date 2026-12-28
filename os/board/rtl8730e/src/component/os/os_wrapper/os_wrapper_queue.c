@@ -8,11 +8,12 @@
 #include "ameba.h"
 #include "os_wrapper.h"
 #include <fcntl.h>
-#include "../kernel/mqueue/mqueue.h"
+#include <tinyara/fs/fs.h>
+#include <tinyara/mqueue.h>
 
 int rtos_queue_create(rtos_queue_t *pp_handle, uint32_t msg_num, uint32_t msg_size)
 {
-	mqd_t pmqd;
+	struct file *queue;
 	/* The following character array of size 9 is used to store pointer address in hex represented as ascii.
 	   As address has 32-bit integer value, the maximum string length in hex is 8 with 1 null character.*/
 	char mq_name[9];
@@ -30,18 +31,30 @@ int rtos_queue_create(rtos_queue_t *pp_handle, uint32_t msg_num, uint32_t msg_si
 	}
 
 	attr.mq_maxmsg = msg_num;
-	attr.mq_msgsize = msg_size > MQ_MAX_BYTES? MQ_MAX_BYTES : msg_size;
+	attr.mq_msgsize = msg_size > CONFIG_MQ_MAXMSGSIZE? CONFIG_MQ_MAXMSGSIZE : msg_size;
 
 	itoa((int) pp_handle, mq_name, 16);
 
-	pmqd = mq_open((const char *) mq_name, O_RDWR | O_CREAT, 0666, &attr);
-	if (pmqd == (mqd_t) ERROR) {
-		ret = get_errno();
-		dbg("mq open fail: %d\n", ret);
+	queue = (struct file *)kmm_zalloc(sizeof(struct file));
+	if (queue == NULL) {
+		dbg("alloc msg queue fail\n");
 		return FAIL;
 	}
 
-	*pp_handle = pmqd;
+	ret = file_mq_open(queue, (const char *) mq_name, O_RDWR | O_CREAT, 0666, &attr);
+	if (ret < 0) {
+		dbg("mq open fail: %d\n", ret);
+		kmm_free(queue);
+		return FAIL;
+	}
+
+	/* The queue is only reached through the handle, so remove the name now to let close free it */
+	ret = file_mq_unlink(mq_name);
+	if (ret < 0) {
+		dbg("mq unlink fail: %d\n", ret);
+	}
+
+	*pp_handle = queue;
 
 	return SUCCESS;
 }
@@ -92,11 +105,19 @@ uint32_t rtos_queue_message_waiting(rtos_queue_t p_handle)
 int rtos_queue_send(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 {
 	/* Below implementation is based on osif */
-	int prio = MQ_PRIO_MAX;
+	struct file *queue = (struct file *)p_handle;
+	struct mq_attr attr;
+	int prio = MQ_PRIO_MAX - 1;
 	int ret;
 
 	if (!p_handle) {
 		dbg("p_handle is NULL\n");
+		return FAIL;
+	}
+
+	ret = file_mq_getattr(queue, &attr);
+	if (ret < 0) {
+		dbg("mq getattr fail: %d\n", ret);
 		return FAIL;
 	}
 
@@ -109,14 +130,14 @@ int rtos_queue_send(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 			ts.tv_sec ++;
 			ts.tv_nsec -= NSEC_PER_SEC;
 		}
-		if (mq_timedsend((mqd_t) p_handle, p_msg, ((mqd_t) p_handle)->msgq->maxmsgsize, prio, &ts) != OK) {
-			ret = get_errno();
+		ret = file_mq_timedsend(queue, p_msg, attr.mq_msgsize, prio, &ts);
+		if (ret < 0) {
 			dbg("mq time send fail: %d\n", ret);
 			return FAIL;
 		}
 	} else {
-		if (mq_send((mqd_t) p_handle, p_msg, ((mqd_t) p_handle)->msgq->maxmsgsize, prio) != OK) {
-			ret = get_errno();
+		ret = file_mq_send(queue, p_msg, attr.mq_msgsize, prio);
+		if (ret < 0) {
 			dbg("mq send fail: %d\n", ret);
 			return FAIL;
 		}
@@ -137,7 +158,9 @@ int rtos_queue_send_to_front(rtos_queue_t p_handle, void *p_msg, uint32_t wait_m
 
 int rtos_queue_receive(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 {
-	int prio;
+	struct file *queue = (struct file *)p_handle;
+	struct mq_attr attr;
+	unsigned int prio;
 	int ret;
 
 	if (!p_handle) {
@@ -145,14 +168,17 @@ int rtos_queue_receive(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 		return FAIL;
 	}
 
+	ret = file_mq_getattr(queue, &attr);
+	if (ret < 0) {
+		dbg("mq getattr fail: %d\n", ret);
+		return FAIL;
+	}
+
 	if (rtos_critical_is_in_interrupt() == true) {
 		DEBUGASSERT(wait_ms == RTOS_TIMEOUT_NONE);
 
-		irqstate_t flags = tizenrt_critical_enter();
-		FAR struct mqueue_msg_s *mqmsg = mq_waitreceive((mqd_t)p_handle);
-		tizenrt_critical_exit(flags);
-		mq_doreceive((mqd_t)p_handle, mqmsg, p_msg, &prio);
-		return SUCCESS;
+		ret = file_mq_receive(queue, p_msg, attr.mq_msgsize, &prio);
+		return ret < 0 ? FAIL : SUCCESS;
 	}
 
 	if (wait_ms != RTOS_MAX_TIMEOUT) {
@@ -164,16 +190,16 @@ int rtos_queue_receive(rtos_queue_t p_handle, void *p_msg, uint32_t wait_ms)
 			ts.tv_sec ++;
 			ts.tv_nsec -= NSEC_PER_SEC;
 		}
-		if (mq_timedreceive((mqd_t) p_handle, p_msg, ((mqd_t) p_handle)->msgq->maxmsgsize, &prio, &ts) == ERROR) {
-			ret = get_errno();
-			if (ETIMEDOUT != ret) {
+		ret = file_mq_timedreceive(queue, p_msg, attr.mq_msgsize, &prio, &ts);
+		if (ret < 0) {
+			if (-ETIMEDOUT != ret) {
 				dbg("mq time receive fail errno: %d\n", ret);
 			}
 			return FAIL;
 		}
 	} else {
-		if (mq_receive((mqd_t) p_handle, p_msg, ((mqd_t) p_handle)->msgq->maxmsgsize, &prio) == ERROR) {
-			ret = get_errno();
+		ret = file_mq_receive(queue, p_msg, attr.mq_msgsize, &prio);
+		if (ret < 0) {
 			dbg("mq receive fail: %d\n", ret);
 			return FAIL;
 		}

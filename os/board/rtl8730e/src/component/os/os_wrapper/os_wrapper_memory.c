@@ -69,9 +69,8 @@ void *rtos_mem_realloc(void *pbuf, uint32_t size)
 
 	void *pnew = rtos_mem_malloc(size);
 	if (pnew) {
-		/* kmm_realloc may not cache line align. Allocate and copy. node->size includes header, so it bounds the old payload. */
-		struct mm_allocnode_s *node = (struct mm_allocnode_s *)((char *)pbuf - SIZEOF_MM_ALLOCNODE);
-		memcpy(pnew, pbuf, MIN(node->size - SIZEOF_MM_ALLOCNODE, size));
+		/* kmm_realloc may not cache line align. Allocate and copy. */
+		memcpy(pnew, pbuf, MIN(kmm_malloc_size(pbuf), size));
 		rtos_mem_free(pbuf);
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
 		DEBUG_SET_CALLER_ADDR(pnew);
@@ -88,12 +87,8 @@ void rtos_mem_free(void *pbuf)
 uint32_t rtos_mem_get_free_heap_size(void)
 {
 	struct mallinfo heap_info;
-#ifdef CONFIG_CAN_PASS_STRUCTS
 	/* Check kernel heap */
 	heap_info = kmm_mallinfo();
-#else
-	(void)kmm_mallinfo(&heap_info);
-#endif
 	return heap_info.fordblks;
 }
 

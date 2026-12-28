@@ -87,8 +87,8 @@ int rtos_task_create(rtos_task_t *pp_handle, const char *p_name, void (*p_routin
 	priority = priority + SCHED_PRIORITY_DEFAULT;
 	priority = (priority > SCHED_PRIORITY_MAX || priority < SCHED_PRIORITY_MIN)?SCHED_PRIORITY_DEFAULT:priority;
 
-	pid = kernel_thread(p_name, priority, (int)stack_size_in_byte, wrapper_thread, (char *const *)task_info);
-	if (pid == ERROR) {
+	pid = kthread_create(p_name, priority, (int)stack_size_in_byte, wrapper_thread, (char *const *)task_info);
+	if (pid < 0) {
 		dbg("%s create fail\n", p_name);
 		return FAIL;
 	}
@@ -135,7 +135,7 @@ int rtos_task_yield(void)
 
 rtos_task_t rtos_task_handle_get(void)
 {
-	return (rtos_task_t)((uint32_t)getpid());
+	return (rtos_task_t)((uint32_t)_SCHED_GETTID());
 }
 
 uint32_t rtos_task_priority_get(rtos_task_t p_handle)

@@ -5,12 +5,9 @@
  */
 
 #include <stdio.h>
-#include <pthread.h>
+#include <tinyara/mutex.h>
 #include "ameba.h"
 #include "os_wrapper.h"
-#ifdef CONFIG_PM
-#include <tinyara/pm/pm.h>
-#endif
 
 /* Static implementation only in FreeRTOS */
 int rtos_mutex_create_static(rtos_mutex_t *pp_handle)
@@ -35,7 +32,7 @@ int rtos_mutex_recursive_delete_static(rtos_mutex_t p_handle)
 
 int rtos_mutex_create(rtos_mutex_t *pp_handle)
 {
-	sem_t *sem;
+	mutex_t *mutex;
 
 	if (up_interrupt_context()) {
 		lldbg("cannot create mutex in interrupt context\n");
@@ -47,24 +44,23 @@ int rtos_mutex_create(rtos_mutex_t *pp_handle)
 		return FAIL;
 	}
 
-	sem = (sem_t *)kmm_zalloc(sizeof(sem_t));
-	if (sem == NULL) {
-		dbg("alloc sem_t fail\n");
+	mutex = (mutex_t *)kmm_zalloc(sizeof(mutex_t));
+	if (mutex == NULL) {
+		dbg("alloc mutex_t fail\n");
 		return FAIL;
 	}
 
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
-	DEBUG_SET_CALLER_ADDR(sem);
+	DEBUG_SET_CALLER_ADDR(mutex);
 #endif
 
-	if (sem_init(sem, 0, 1) != OK) {
-		kmm_free((void *)sem);
-		dbg("sem init fail\n");
+	if (nxmutex_init(mutex) != OK) {
+		kmm_free(mutex);
+		dbg("mutex init fail\n");
 		return FAIL;
 	}
 
-	sem->flags |= FLAGS_SEM_MUTEX;
-	*pp_handle = sem;
+	*pp_handle = mutex;
 
 	return SUCCESS;
 }
@@ -81,8 +77,8 @@ int rtos_mutex_delete(rtos_mutex_t p_handle)
 		return FAIL;
 	}
 
-	if (sem_destroy((sem_t *)p_handle) != OK) {
-		dbg("sema destroy fail\n");
+	if (nxmutex_destroy((mutex_t *)p_handle) != OK) {
+		dbg("mutex destroy fail\n");
 		return FAIL;
 	}
 
@@ -93,6 +89,9 @@ int rtos_mutex_delete(rtos_mutex_t p_handle)
 
 int rtos_mutex_take(rtos_mutex_t p_handle, uint32_t wait_ms)
 {
+	mutex_t *mutex = (mutex_t *)p_handle;
+	int ret;
+
 	if (up_interrupt_context()) {
 		lldbg("cannot take mutex in interrupt context\n");
 		return FAIL;
@@ -103,35 +102,17 @@ int rtos_mutex_take(rtos_mutex_t p_handle, uint32_t wait_ms)
 		return FAIL;
 	}
 
-	sem_t *sem = (sem_t *)p_handle;
-
-	if (wait_ms != MUTEX_WAIT_TIMEOUT) {
-		struct timespec ts;
-		if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {
-			dbg("clock_gettime failed errno=%d\r\n", get_errno());
-			return FAIL;
-		}
-
-		ts.tv_sec += wait_ms / MSEC_PER_SEC;
-		ts.tv_nsec += (wait_ms % MSEC_PER_SEC) * NSEC_PER_MSEC;
-		if (ts.tv_nsec >= NSEC_PER_SEC) {
-			ts.tv_sec += ts.tv_nsec / NSEC_PER_SEC;
-			ts.tv_nsec %= NSEC_PER_SEC;
-		}
-
-		while (sem_timedwait(sem, &ts) != OK) {
-			if (get_errno() != EINTR) {
-				dbg("Sema timedwait 0x%x ms failed errno=%d\r\n", wait_ms, get_errno());
-				return FAIL;
-			}
-		}
+	if (wait_ms == MUTEX_WAIT_TIMEOUT) {
+		ret = nxmutex_lock(mutex);
+	} else if (wait_ms == RTOS_TIMEOUT_NONE) {
+		ret = nxmutex_trylock(mutex);
 	} else {
-		while (sem_wait(sem) != OK) {
-			if (get_errno() != EINTR) {
-				dbg("Sema wait failed errno=%d\r\n", get_errno());
-				return FAIL;
-			}
-		}
+		ret = nxmutex_timedlock(mutex, wait_ms);
+	}
+
+	if (ret != OK) {
+		dbg("mutex take 0x%x ms fail ret=%d\n", wait_ms, ret);
+		return FAIL;
 	}
 
 	return SUCCESS;
@@ -139,6 +120,9 @@ int rtos_mutex_take(rtos_mutex_t p_handle, uint32_t wait_ms)
 
 int rtos_mutex_give(rtos_mutex_t p_handle)
 {
+	mutex_t *mutex = (mutex_t *)p_handle;
+	int ret;
+
 	if (up_interrupt_context()) {
 		lldbg("cannot give mutex in interrupt context\n");
 		return FAIL;
@@ -149,8 +133,16 @@ int rtos_mutex_give(rtos_mutex_t p_handle)
 		return FAIL;
 	}
 
-	if (sem_post((sem_t *) p_handle) != OK) {
-		dbg("sema post fail\n");
+	/* The kernel does not catch an unlock by a non-holder when no task is waiting on the mutex */
+	if (!nxmutex_is_hold(mutex)) {
+		dbg("mutex is not held by the caller\n");
+		DEBUGPANIC();
+		return FAIL;
+	}
+
+	ret = nxmutex_unlock(mutex);
+	if (ret != OK) {
+		dbg("mutex unlock fail ret=%d\n", ret);
 		return FAIL;
 	}
 
@@ -159,8 +151,7 @@ int rtos_mutex_give(rtos_mutex_t p_handle)
 
 int rtos_mutex_recursive_create(rtos_mutex_t *pp_handle)
 {
-	pthread_mutex_t *mutex;
-	pthread_mutexattr_t attr;
+	rmutex_t *rmutex;
 	int ret;
 
 	if (up_interrupt_context()) {
@@ -173,43 +164,24 @@ int rtos_mutex_recursive_create(rtos_mutex_t *pp_handle)
 		return FAIL;
 	}
 
-	mutex = kmm_zalloc(sizeof(*mutex));
-	if (!mutex) {
+	rmutex = (rmutex_t *)kmm_zalloc(sizeof(rmutex_t));
+	if (rmutex == NULL) {
 		dbg("alloc recursive mutex failed\n");
 		return FAIL;
 	}
 
 #ifdef CONFIG_DEBUG_MM_HEAPINFO
-	DEBUG_SET_CALLER_ADDR(mutex);
+	DEBUG_SET_CALLER_ADDR(rmutex);
 #endif
 
-	ret = pthread_mutexattr_init(&attr);
-	if (ret != OK) {
-		dbg("recursive mutex attr init failed ret=%d\n", ret);
-		kmm_free(mutex);
-		return FAIL;
-	}
-
-	ret = pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE);
-	if (ret == OK) {
-		ret = pthread_mutex_init(mutex, &attr);
-	}
-
+	ret = nxrmutex_init(rmutex);
 	if (ret != OK) {
 		dbg("recursive mutex init failed ret=%d\n", ret);
-		if (pthread_mutexattr_destroy(&attr) != OK) {
-			dbg("recursive mutex attr destroy failed\n");
-		}
-		kmm_free(mutex);
+		kmm_free(rmutex);
 		return FAIL;
 	}
 
-	ret = pthread_mutexattr_destroy(&attr);
-	if (ret != OK) {
-		dbg("recursive mutex attr destroy failed ret=%d\n", ret);
-	}
-
-	*pp_handle = mutex;
+	*pp_handle = rmutex;
 
 	return SUCCESS;
 }
@@ -228,7 +200,7 @@ int rtos_mutex_recursive_delete(rtos_mutex_t p_handle)
 		return FAIL;
 	}
 
-	ret = pthread_mutex_destroy(p_handle);
+	ret = nxrmutex_destroy((rmutex_t *)p_handle);
 	if (ret != OK) {
 		dbg("recursive mutex destroy failed ret=%d\n", ret);
 		return FAIL;
@@ -241,6 +213,7 @@ int rtos_mutex_recursive_delete(rtos_mutex_t p_handle)
 
 int rtos_mutex_recursive_take(rtos_mutex_t p_handle, uint32_t wait_ms)
 {
+	rmutex_t *rmutex = (rmutex_t *)p_handle;
 	int ret;
 
 	if (up_interrupt_context()) {
@@ -254,35 +227,11 @@ int rtos_mutex_recursive_take(rtos_mutex_t p_handle, uint32_t wait_ms)
 	}
 
 	if (wait_ms == MUTEX_WAIT_TIMEOUT) {
-		ret = pthread_mutex_lock(p_handle);
+		ret = nxrmutex_lock(rmutex);
 	} else if (wait_ms == RTOS_TIMEOUT_NONE) {
-		ret = pthread_mutex_trylock(p_handle);
+		ret = nxrmutex_trylock(rmutex);
 	} else {
-#ifdef CONFIG_PM
-		struct pm_domain_s *pm_domain = pm_domain_register("RTOS_MUTEX");
-		if (pm_domain == NULL) {
-			pmdbg("pm_domain_register fail errno=%d\n", get_errno());
-			return FAIL;
-		}
-		if (pm_suspend(pm_domain) != OK) {
-			pmdbg("pm_suspend fail errno=%d\n", get_errno());
-			return FAIL;
-		}
-#endif //#ifdef CONFIG_PM
-		/* TizenRT lacks pthread_mutex_timedlock(), so poll instead */
-		uint32_t start = rtos_time_get_current_system_time_ms();
-		do {
-			ret = pthread_mutex_trylock(p_handle);
-			if (ret != EBUSY) {
-				break;
-			}
-			rtos_time_delay_ms(1);
-		} while (RTOS_TIME_GET_PASSING_TIME_MS(start) < wait_ms);
-#ifdef CONFIG_PM
-		if (pm_resume(pm_domain) != OK) {
-			pmdbg("pm_resume fail errno=%d\n", get_errno());
-		}
-#endif //#ifdef CONFIG_PM
+		ret = nxrmutex_timedlock(rmutex, wait_ms);
 	}
 
 	if (ret != OK) {
@@ -295,6 +244,7 @@ int rtos_mutex_recursive_take(rtos_mutex_t p_handle, uint32_t wait_ms)
 
 int rtos_mutex_recursive_give(rtos_mutex_t p_handle)
 {
+	rmutex_t *rmutex = (rmutex_t *)p_handle;
 	int ret;
 
 	if (up_interrupt_context()) {
@@ -307,7 +257,14 @@ int rtos_mutex_recursive_give(rtos_mutex_t p_handle)
 		return FAIL;
 	}
 
-	ret = pthread_mutex_unlock(p_handle);
+	/* nxrmutex_unlock() does not check the caller, so a non-holder would lower the owner's lock count */
+	if (!nxrmutex_is_hold(rmutex)) {
+		dbg("recursive mutex is not held by the caller\n");
+		DEBUGPANIC();
+		return FAIL;
+	}
+
+	ret = nxrmutex_unlock(rmutex);
 	if (ret != OK) {
 		dbg("recursive mutex unlock failed ret=%d\n", ret);
 		return FAIL;

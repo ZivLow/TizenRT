@@ -30,13 +30,12 @@ extern "C" {
 /////////////////////////////////////////////////////////////TizenRT service header start
 #include "dlist.h"
 
-#include <queue.h>
+#include <tinyara/queue.h>
 #include <sched.h>
 #include <semaphore.h>
 #include <signal.h>
 #include <stdio.h>
 #include <sys/types.h>
-#include <threads.h>
 #include <tinyara/clock.h>
 #include <tinyara/wqueue.h>
 
@@ -45,7 +44,7 @@ extern "C" {
 #include <tinyara/arch.h>
 #include <tinyara/irq.h>
 #include <tinyara/kmalloc.h>
-#include <tinyara/time.h>
+#include <time.h>
 
 #include <assert.h>
 #include <errno.h>

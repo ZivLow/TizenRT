@@ -26,7 +26,8 @@ int rtos_sema_delete_static(rtos_sema_t p_handle)
 
 int rtos_sema_create(rtos_sema_t *pp_handle, uint32_t init_count, uint32_t max_count)
 {
-	(void) max_count;
+	DEBUGASSERT(max_count > 0);
+
 	sem_t *sem;
 
 	if (!pp_handle) {
@@ -53,6 +54,12 @@ int rtos_sema_create(rtos_sema_t *pp_handle, uint32_t init_count, uint32_t max_c
 	/* Disable priority inheritance for signaling semaphores */
 	if (sem_setprotocol(sem, SEM_PRIO_NONE) != OK) {
 		dbg("sem set protocol fail\n");
+	}
+#endif
+
+#ifdef CONFIG_CUSTOM_SEMAPHORE_MAXVALUE
+	if (nxsem_setmaxvalue(sem, MIN(max_count, SEM_VALUE_MAX)) != OK) {
+		dbg("sem set maxvalue fail\n");
 	}
 #endif
 

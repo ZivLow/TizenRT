@@ -5,6 +5,7 @@
  ******************************************************************************/
 #include <os_wrapper.h>
 #include <stdio.h>
+#include "gic.h"
 
 /* Refer to ecos bsd tcpip codes */
 static int _rtw_arc4random(void)
@@ -153,16 +154,22 @@ void irq_disable(IRQn_Type IrqNum)
 
 void irq_clear_pending(IRQn_Type IrqNum)
 {
-	up_clear_pending_irq(IrqNum + AMEBASMART_IRQ_FIRST);
+	int irq = IrqNum + AMEBASMART_IRQ_FIRST;
+
+	putreg32(GIC_ICDICPR_INT(irq), GIC_ICDICPR(irq));
 }
 
 void irq_set_pending(IRQn_Type IrqNum)
 {
 	/*cannot Set-pending bits for SGIs*/
-	up_set_pending_irq(IrqNum + AMEBASMART_IRQ_FIRST);
+	int irq = IrqNum + AMEBASMART_IRQ_FIRST;
+
+	putreg32(GIC_ICDISPR_INT(irq), GIC_ICDISPR(irq));
 }
 
 uint32_t irq_get_pending(IRQn_Type IrqNum)
 {
-	return up_irq_is_pending(IrqNum + AMEBASMART_IRQ_FIRST);
+	int irq = IrqNum + AMEBASMART_IRQ_FIRST;
+
+	return (getreg32(GIC_ICDISPR(irq)) & GIC_ICDISPR_INT(irq)) != 0;
 }

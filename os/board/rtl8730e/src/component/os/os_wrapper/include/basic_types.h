@@ -10,6 +10,10 @@
 
 #include <stdint.h>
 #include <stddef.h> /* for size_t */
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+/* NuttX stdbool.h defines bool as _Bool, so it has to come before the fallback typedef below */
+#include <stdbool.h>
+#endif
 #include "rtk_status.h"
 #define PLATFORM_LITTLE_ENDIAN                  0
 #define PLATFORM_BIG_ENDIAN                     1
