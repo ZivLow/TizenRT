@@ -195,7 +195,7 @@ void sys_log_uart_off(void)
   * @param  c: Pointer to ADC parameter c.
   * @retval none
   */
-void sys_adc_calibration(u8 write, u16 *a, u16 *b, u16 *c)
+noreturn_function void sys_adc_calibration(u8 write, u16 *a, u16 *b, u16 *c)
 {
 	/* To avoid gcc warnings */
 	(void) write;
@@ -223,7 +223,7 @@ void sys_reset(void)
   * @brief  Vector reset.
   * @retval none
   */
-void sys_cpu_reset(void)
+noreturn_function void sys_cpu_reset(void)
 {
 	DBG_8195A("Ameba-D2 not support sys_cpu_reset function!\n");
 	assert_param(0);

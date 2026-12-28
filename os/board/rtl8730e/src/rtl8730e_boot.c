@@ -167,7 +167,7 @@ void board_i2s_initialize(void)
 #ifdef CONFIG_AUDIO_I2SCHAR
 	i2schar_devinit();
 #endif
-#ifdef CONFIG_PM
+#if defined(CONFIG_PM) && defined(CONFIG_AUDIO)
 	i2s_pminitialize();
 #endif
 #endif

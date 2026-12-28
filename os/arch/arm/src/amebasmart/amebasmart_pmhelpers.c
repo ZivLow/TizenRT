@@ -43,6 +43,7 @@
 #include <tinyara/irq.h>
 
 #ifdef CONFIG_PM
+#include <debug.h>
 #include <tinyara/pm/pm.h>
 #include "amebasmart_config.h"
 #include "arch_timer.h"
