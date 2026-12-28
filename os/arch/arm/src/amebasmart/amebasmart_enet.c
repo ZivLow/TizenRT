@@ -230,7 +230,7 @@ void arm_netinitialize(void)
 #if defined(CONFIG_AMEBASMART_BLE) && defined(CONFIG_DRIVERS_BLE)
 	ameba_bm_dev_ble0 = bledev_register(&g_trble_drv_ops);
 	if (ameba_bm_dev_ble0 == NULL) {
-		blelldbg("Failed to register amebasmart bledev\n");
+		nlldbg("Failed to register amebasmart bledev\n");
 	}
 #endif
 }

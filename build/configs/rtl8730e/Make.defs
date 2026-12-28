@@ -130,7 +130,7 @@ ARCHCCMAJOR = ${shell echo $(ARCHCCVERSION) | cut -d'.' -f1}
 ARCHCCMINOR = ${shell echo $(ARCHCCVERSION) | cut -d'.' -f2}
 
 ifeq ($(CONFIG_DEBUG_SYMBOLS),y)
-  ARCHOPTIMIZATION = -g
+  ARCHOPTIMIZATION += -g
 endif
 
 ifneq ($(CONFIG_DEBUG_NOOPT),y)

@@ -416,11 +416,7 @@ void board_late_initialize(void)
 #ifdef CONFIG_AMEBASMART_USBDEVICE
 	usb_initialize();
 #endif
-#ifdef CONFIG_AMEBASMART_BLE
-	/* The KM4 log task uses the queues of the BLE OS layer (osif) */
-
 	rtl8730e_km4_logtask_initialize();
-#endif
 
 	/* init console */
 #ifndef CONFIG_PLATFORM_TIZENRT_OS

@@ -92,13 +92,13 @@ typedef void (*rtk_network_link_callback_t)(rtk_reason_t *reason);
 extern int8_t WiFiRegisterLinkCallback(rtk_network_link_callback_t link_up, rtk_network_link_callback_t link_down);
 extern int8_t cmd_wifi_on(WiFi_InterFace_ID_t interface_id);
 extern int8_t cmd_wifi_off(void);
-extern int wifi_scan_networks(struct rtw_scan_param *scan_param, unsigned char block);
+extern s32 wifi_scan_networks(struct rtw_scan_param *scan_param, u8 block);
 extern int8_t cmd_wifi_connect(trwifi_ap_config_s *ap_connect_config, void *arg, uint32_t ap_channel);
-extern int wifi_get_mac_address(int idx, struct rtw_mac *mac, u8 efuse);
+extern s32 wifi_get_mac_address(s32 idx, struct rtw_mac *mac, u8 efuse);
 extern int wifi_is_connected_to_ap(void);
 extern int wifi_get_rssi(int *pRSSI);
 extern int8_t cmd_wifi_ap(trwifi_softap_config_s *softap_config);
-extern int wifi_set_autoreconnect(uint8_t mode);
+extern s32 wifi_set_autoreconnect(u8 mode);
 
 #endif
 

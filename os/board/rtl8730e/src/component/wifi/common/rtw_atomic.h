@@ -19,7 +19,23 @@
 #ifndef __RTW_ATOMIC_H_
 #define __RTW_ATOMIC_H_
 
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+#define STDATOMIC
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
+
 #if defined(STDATOMIC)
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+/* atomic_t, atomic_read() and atomic_set() come from the NuttX header */
+#include <tinyara/atomic.h>
+#define ATOMIC_T atomic_t
+/* <stdatomic.h> provides these, except with CONFIG_LIBC_ARCH_ATOMIC */
+#ifndef atomic_store
+#define atomic_store(v, i) atomic_set(v, i)
+#endif
+#ifndef atomic_load
+#define atomic_load(v) atomic_read(v)
+#endif
+#else
 //#include <stdatomic.h>
 #ifndef __cplusplus
 #include <stdatomic.h>
@@ -36,6 +52,7 @@
 #define atomic_read(v)  atomic_load(v)
 #undef atomic_set
 #define atomic_set(v,i) atomic_store(v, i)
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 #else
 
 /* old implement */

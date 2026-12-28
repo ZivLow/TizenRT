@@ -101,7 +101,7 @@ static void rtw_sta_wait_valid_ip_pm_suspend_tmr_hdl(void *arg)
 				&& (*(u32 *)ip != 0xFFFFFFFF)
 				&& (*(u32 *)ip != IP_ADDR_INVALID);
 
-	if (valid_ip || domain == NULL || domain->wdog == NULL) {
+	if (valid_ip || domain == NULL || !WDOG_ISACTIVE(&domain->wdog)) {
 		rtw_del_timer(&wait_valid_ip_timer);
 		if (domain != NULL) {
 			pm_timedsuspend(domain, 0);
