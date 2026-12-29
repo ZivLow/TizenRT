@@ -371,7 +371,11 @@ void wifi_csi_show(struct csi_report_data *csi_rpt_pkt)
 	RTK_LOGA(NOTAG, "# rxsc             = %d\r\n", csi_rpt_info->rxsc);
 	RTK_LOGA(NOTAG, "# csi_valid        = %d\r\n", csi_rpt_info->csi_valid);
 
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+	RTK_LOGA(NOTAG, "[CH INFO] csi raw data: len = %lu[%lu]\r\n", csi_rpt_info->csi_data_length, csi_rpt_pkt->length);
+#else
 	RTK_LOGA(NOTAG, "[CH INFO] csi raw data: len = %d[%d]\r\n", csi_rpt_info->csi_data_length, csi_rpt_pkt->length);
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 
 	buff_tmp = (u64 *)(csi_rpt_info->csi_data);
 	print_len = csi_rpt_info->csi_data_length >> 3;
