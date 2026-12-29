@@ -60,6 +60,9 @@ static void wifi_csi_buffer_deinit(void)
 		rtos_mutex_give(g_csi_rpt_q_priv.csi_rpt_q_mutex);
 
 		rtos_mutex_delete_static(g_csi_rpt_q_priv.csi_rpt_q_mutex);
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+		g_csi_rpt_q_priv.csi_rpt_q_mutex = NULL;
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 	}
 }
 
@@ -209,9 +212,11 @@ void example_wifi_csi_report_cb(u8 *evt_info)
 static void wifi_csi_thread(void *param)
 {
 	(void)param;
-#ifndef CONFIG_PLATFORM_TIZENRT_OS
+#ifdef CONFIG_PLATFORM_TIZENRT_OS
+	memset(&act_param, 0, sizeof(act_param));
+#else
 	struct rtw_csi_action_parm act_param = {0};
-#endif //#ifndef CONFIG_PLATFORM_TIZENRT_OS
+#endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
 	struct csi_report_data	*csi_rpt_pkt = NULL;
 #ifndef CONFIG_PLATFORM_TIZENRT_OS
 	unsigned char assoc_ap_mac[6] = {0xa4, 0x39, 0xb3, 0xa4, 0xbe, 0x2d};  /* need modify to mac address of associated AP when sta mode */
@@ -338,10 +343,8 @@ done:
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
 	RTK_LOGA(NOTAG, "wifi_csi_thread exit\r\n");
 	wifi_csi_thread_task = NULL;
-	exit(EXIT_SUCCESS);
-#else
-	rtos_task_delete(NULL);
 #endif //#ifdef CONFIG_PLATFORM_TIZENRT_OS
+	rtos_task_delete(NULL);
 }
 
 void wifi_csi_show(struct csi_report_data *csi_rpt_pkt)
@@ -384,24 +387,37 @@ void wifi_csi_show(struct csi_report_data *csi_rpt_pkt)
 }
 
 #ifdef CONFIG_PLATFORM_TIZENRT_OS
-static int wifi_csi_thread_stop(void)
+static void wifi_csi_thread_stop(void *param)
 {
+	(void)param;
+
 	if (wifi_csi_thread_task == NULL) {
 		RTK_LOGA(NOTAG, "wifi_csi_thread not running\r\n");
-		return RTK_FAIL;
+		return;
 	}
 
 	if (rtos_task_delete(wifi_csi_thread_task) != RTK_SUCCESS) {
-		RTK_LOGA(NOTAG, "rtos_task_delete(wifi_csi_thread_task) failed\r\n");
-		return RTK_FAIL;
+		RTK_LOGA(NOTAG, "rtos_task_delete(wifi_csi_thread) failed\r\n");
+		return;
 	}
 
-	wifi_csi_thread_task = NULL;
+	/* The delete is deferred, so wait until the thread is gone before freeing what it uses */
+	int retry = 100;	/* 100 x 10 ms = 1 s */
+	struct sched_param sched;
+	while (sched_getparam((pid_t)(uint32_t)wifi_csi_thread_task, &sched) == OK) {
+		if (retry-- == 0) {
+			RTK_LOGA(NOTAG, "wifi_csi_thread did not exit\r\n");
+			return;
+		}
+		rtos_time_delay_ms(10);
+	}
 
-	/* first peer device csi disable */
-	act_param.act = RTW_CSI_ACT_EN;  /* csi dis */
-	act_param.enable = 0;
-	wifi_csi_config(&act_param);
+	if (act_param.enable) {
+		/* first peer device csi disable */
+		act_param.act = RTW_CSI_ACT_EN;  /* csi dis */
+		act_param.enable = 0;
+		wifi_csi_config(&act_param);
+	}
 
 	// /* second peer device csi disable */
 	//......
@@ -411,11 +427,12 @@ static int wifi_csi_thread_stop(void)
 
 	if (wc_ready_sema) {
 		rtos_sema_delete(wc_ready_sema);
+		wc_ready_sema = NULL;
 	}
 
 	RTK_LOGA(NOTAG, "wifi_csi_thread_stop success\r\n");
-
-	return RTK_SUCCESS;
+	wifi_csi_thread_task = NULL;
+	rtos_task_delete(NULL);
 }
 
 #ifdef CONFIG_BUILD_KERNEL
@@ -424,13 +441,14 @@ int main(int argc, FAR char *argv[])
 int wificsi_main(int argc, char *argv[])
 #endif
 {
-	if (argc == 1 || (argc == 2 && strncmp(argv[1], "start", strlen("start") + 1) == 0)) {
+	if (argc == 1 || (argc == 2 && strncmp(argv[1], "start", sizeof("start")) == 0)) {
 		if (rtos_task_create(&wifi_csi_thread_task, ((const char *)"wifi_csi_thread"), wifi_csi_thread, NULL, 1024 * 4, 1) != RTK_SUCCESS) {
 			RTK_LOGA(NOTAG, "%s rtos_task_create(wifi_csi_thread_task) failed\r\n", __FUNCTION__);
 			return RTK_FAIL;
 		}
-	} else if (argc == 2 && strncmp(argv[1], "stop", strlen("stop") + 1) == 0) {
-		if (wifi_csi_thread_stop() != RTK_SUCCESS) {
+	} else if (argc == 2 && strncmp(argv[1], "stop", sizeof("stop")) == 0) {
+		if (rtos_task_create(NULL, ((const char *)"wifi_csi_stop"), wifi_csi_thread_stop, NULL, 1024 * 4, 2) != RTK_SUCCESS) {
+			RTK_LOGA(NOTAG, "%s rtos_task_create(wifi_csi_thread_stop) failed\r\n", __FUNCTION__);
 			return RTK_FAIL;
 		}
 	}
