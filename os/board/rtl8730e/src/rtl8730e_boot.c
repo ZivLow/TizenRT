@@ -70,6 +70,9 @@
 #ifdef CONFIG_FLASH_PARTITION
 #include <tinyara/mtd/mtd.h>
 #endif
+#ifdef CONFIG_SPI
+#include <tinyara/spi/spi.h>
+#endif
 #ifdef CONFIG_PRODCONFIG
 #include <tinyara/prodconfig.h>
 #include <sys/types.h>
@@ -172,6 +175,10 @@ void board_i2s_initialize(void)
 #endif
 #endif
 }
+
+#if defined(CONFIG_SECOND_FLASH_PARTITION) && defined(CONFIG_MTD_JEDEC)
+FAR struct mtd_dev_s *jedec_initialize(FAR struct spi_dev_s *dev);
+#endif
 
 void board_spi_initialize(void)
 {
