@@ -74,7 +74,7 @@ endif
 # boardctl support
 ifeq ($(CONFIG_LIB_BOARDCTL),y)
 DEPPATH += --dep-path $(TOPDIR)/board
-VPATH += :$(TOPDIR)/board
+vpath %.c $(TOPDIR)/board
 CSRCS += boardctl.c
 endif
 
